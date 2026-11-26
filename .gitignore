@@ -1,0 +1,6 @@
+# Local credentials/configuration
+config.local.js
+
+# Python test/build artifacts
+__pycache__/
+*.py[cod]

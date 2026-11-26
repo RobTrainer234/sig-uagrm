@@ -1,0 +1,7 @@
+{
+  "type": "FeatureCollection",
+  "name": "UAGRM field-surveyed bathrooms and parking",
+  "license": "Project team field data; add source/permission details before redistribution",
+  "notes": "Empty starter collection. Add only locations verified by the team; see README.md.",
+  "features": []
+}

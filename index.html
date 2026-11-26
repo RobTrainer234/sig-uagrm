@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa SIG UAGRM · baños y estacionamientos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">SISTEMA DE INFORMACIÓN GEOGRÁFICA · PROTOTIPO</p>
+        <h1>Mapa SIG UAGRM</h1>
+        <p class="subtitle">Baños y estacionamientos · datos de campo del equipo</p>
+      </div>
+      <span class="status-pill"><span></span> CONTORNOS PENDIENTES DE VALIDACIÓN</span>
+    </header>
+
+    <section class="workspace" aria-label="Mapa y capas SIG">
+      <aside class="panel">
+        <p class="section-kicker">RECINTOS</p>
+        <button class="site-button active" type="button" data-site="central">
+          <span class="site-number">01</span><span><strong>Campus y módulos</strong><small>Santa Cruz · UV-32 / UV-13</small></span>
+        </button>
+        <button class="site-button" type="button" data-site="finor">
+          <span class="site-number">02</span><span><strong>FINOR</strong><small>Montero · punto OSM, sin perímetro</small></span>
+        </button>
+
+        <div class="divider"></div>
+        <p class="section-kicker">CAPAS GEOGRÁFICAS</p>
+        <label class="layer-toggle"><input type="checkbox" id="show-boundaries" checked><span class="swatch boundary"></span><span><strong>Contorno de recintos</strong><small>UV-32 y UV-13</small></span></label>
+        <label class="layer-toggle"><input type="checkbox" id="show-buildings" checked><span class="swatch building"></span><span><strong>Edificios de referencia</strong><small>Huella OSM, no oficial</small></span></label>
+        <label class="layer-toggle"><input type="checkbox" id="show-pathways"><span class="swatch pathways"></span><span><strong>Senderos internos</strong><small>Vías peatonales OSM</small></span></label>
+        <label class="layer-toggle"><input type="checkbox" id="show-bathrooms" checked><span class="swatch bathroom"></span><span><strong>Baños</strong><small id="bathroom-count">Aún sin datos relevados</small></span></label>
+        <label class="layer-toggle"><input type="checkbox" id="show-parking" checked><span class="swatch parking"></span><span><strong>Estacionamientos</strong><small id="parking-count">Aún sin datos relevados</small></span></label>
+
+        <div class="divider"></div>
+        <label class="map-style-label" for="map-style">FONDO DEL MAPA</label>
+        <select id="map-style" aria-label="Estilo del mapa">
+          <option value="gis" selected>Solo capas SIG</option>
+          <option value="roadmap">Mapa de calles</option>
+          <option value="satellite">Satélite</option>
+        </select>
+
+        <div class="divider"></div>
+        <p class="section-kicker">RELEVAMIENTO DE CAMPO</p>
+        <div class="survey-actions">
+          <button type="button" class="action-button primary" id="add-bathroom">＋ Marcar baño</button>
+          <button type="button" class="action-button parking-action" id="add-parking">＋ Dibujar parqueo</button>
+          <button type="button" class="action-button secondary" id="locate-me">◎ Usar mi ubicación como inicio</button>
+          <button type="button" class="action-button secondary" id="pick-origin">＋ Elegir inicio en mapa</button>
+          <button type="button" class="text-button clear-route" id="clear-route" disabled>Quitar ruta</button>
+          <small id="origin-status" class="origin-status">Origen no definido</small>
+          <button type="button" class="action-button secondary" id="finish-parking" disabled hidden>Cerrar polígono</button>
+          <button type="button" class="action-button secondary" id="cancel-survey" hidden>Cancelar marcado</button>
+          <div id="survey-hint" class="survey-hint" hidden></div>
+          <div class="file-actions">
+            <button type="button" class="text-button" id="export-data">Exportar GeoJSON</button>
+            <button type="button" class="text-button" id="import-data">Importar y combinar</button>
+            <input type="file" id="import-file" accept=".json,.geojson,application/geo+json,application/json" hidden>
+          </div>
+        </div>
+
+        <div class="route-note">El recorrido usa senderos peatonales OSM. Si falta conexión o el camino está cerrado, verificá la ruta en terreno.</div>
+        <div class="notice">
+          <strong>Fuentes y precisión</strong>
+          <p>Los límites y edificios centrales provienen de OpenStreetMap y son una referencia comunitaria. No representan un plano oficial. FINOR está marcado como punto; su perímetro falta.</p>
+        </div>
+        <div class="legend-note">Atribución de datos: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors · ODbL</a></div>
+      </aside>
+      <div class="map-wrap">
+        <div id="map" role="application" aria-label="Mapa interactivo SIG de la UAGRM"></div>
+        <div id="map-status" class="map-status" role="status">Cargando mapa…</div>
+        <div class="map-caption"><span class="live-dot"></span> Seleccioná capas para mostrar información geográfica</div>
+      </div>
+    </section>
+
+    <section class="inventory" aria-labelledby="inventory-title">
+      <div class="inventory-heading">
+        <div><p class="section-kicker">TABLA DE INFRAESTRUCTURA</p><h2 id="inventory-title">Baños y estacionamientos relevados</h2></div>
+        <label class="filter-label" for="record-filter">Mostrar
+          <select id="record-filter"><option value="all">Todos</option><option value="bathroom">Baños</option><option value="parking">Estacionamientos</option></select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nombre / referencia</th><th>Categoría</th><th>Recinto</th><th>Tipo de geometría</th><th>Accesibilidad</th><th>Fecha</th><th></th></tr></thead>
+          <tbody id="inventory-body"><tr><td colspan="7" class="empty-row">Todavía no hay ubicaciones relevadas. Usá “Marcar baño” o “Dibujar parqueo”.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="storage-note">Los registros se guardan en este navegador. Exportalos y compartilos con el grupo para consolidar los relevamientos de distintos celulares.</p>
+    </section>
+
+    <footer><span>Prototipo académico · baños y estacionamientos</span><span>Verificá las ubicaciones y atributos en terreno antes de usarlos.</span></footer>
+  </main>
+
+  <dialog id="facility-dialog" class="survey-dialog">
+    <form id="facility-form">
+      <div class="dialog-heading"><div><p class="section-kicker">NUEVO REGISTRO</p><h2 id="dialog-title">Agregar ubicación</h2></div><button id="close-dialog" class="close-button" type="button" aria-label="Cerrar">×</button></div>
+      <p id="geometry-summary" class="geometry-summary"></p>
+      <label>Nombre o referencia<input id="facility-name" name="name" required maxlength="100" placeholder="Ej. Baño módulo 201"></label>
+      <label>Recinto<select id="facility-site" name="site" required>
+        <option value="UV-13">Módulos · UV-13</option><option value="UV-32">Campus · UV-32</option><option value="FINOR">FINOR · Montero</option><option value="otro">Otro recinto (por validar)</option>
+      </select></label>
+      <label>Accesibilidad<select id="facility-accessibility" name="accessibility"><option value="unknown">No verificada</option><option value="yes">Accesible</option><option value="no">No accesible</option></select></label>
+      <label>Observaciones<textarea id="facility-notes" name="notes" rows="3" maxlength="300" placeholder="Solo información comprobada en campo"></textarea></label>
+      <div class="dialog-actions"><button type="button" id="discard-facility" class="action-button secondary">Cancelar</button><button type="submit" class="action-button primary">Guardar registro</button></div>
+    </form>
+  </dialog>
+
+  <script src="config.local.js"></script>
+  <script src="survey-data.js"></script>
+  <script src="routing.js"></script>
+  <script src="app.js"></script>
+  <script>
+    window.gm_authFailure = function () {
+      const status = document.getElementById('map-status');
+      status.textContent = 'Google Maps rechazó la clave. Revisá facturación, Maps JavaScript API y restricciones de dominio.';
+      status.classList.add('error');
+    };
+    (function loadGoogleMaps() {
+      const key = window.GOOGLE_MAPS_API_KEY;
+      const status = document.getElementById('map-status');
+      if (!key || key === 'PEGAR_LA_API_KEY_AQUI') {
+        status.textContent = 'Falta la clave en config.local.js';
+        status.classList.add('error');
+        return;
+      }
+      const script = document.createElement('script');
+      const source = new URL('https://maps.googleapis.com/maps/api/js');
+      source.searchParams.set('key', key);
+      source.searchParams.set('callback', 'initMap');
+      source.searchParams.set('loading', 'async');
+      source.searchParams.set('v', 'weekly');
+      script.src = source.toString();
+      script.async = true;
+      script.onerror = function () {
+        status.textContent = 'No se pudo cargar Google Maps. Revisá conexión, clave y configuración del proyecto.';
+        status.classList.add('error');
+      };
+      document.head.appendChild(script);
+    })();
+  </script>
+</body>
+</html>
