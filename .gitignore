@@ -7,3 +7,16 @@ config.local.js
 # Python test/build artifacts
 __pycache__/
 *.py[cod]
+
+# Local GIS sources and working materials (see README)
+/DATOS DE SIG/
+/proyecto_sigseven_UAGRM/
+/levantamiento/
+/design/
+/stitch_sig_campus_uagrm_ui_ux/
+/odd/
+/Diseno-BD-SIG-UAGRM.docx
+/Diseno-BD-SIG-UAGRM.pdf
+/PROYECTO DE SIG 2026.pdf
+/WhatsApp Audio 2026-11-26 at 22.11.51.mp4
+/nul
