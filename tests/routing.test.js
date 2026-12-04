@@ -40,3 +40,32 @@ test('ignores non-line and malformed GeoJSON features', () => {
   const graph = Routing.buildGraph(mixed);
   assert.ok(graph.nodes.size >= 4);
 });
+
+test('snaps to a connected network node instead of an isolated nearer stub', () => {
+  const network = { type: 'FeatureCollection', features: [
+    // Isolated stub right next to the start point
+    { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[-63.0000, -17.0000], [-63.0001, -17.0000]] } },
+    // Connected network a bit farther away (about 55 m) that reaches the destination
+    { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[-63.0000, -17.0005], [-63.0030, -17.0005]] } }
+  ] };
+  const route = Routing.routeBetween(network, [-63.00002, -17.00001], [-63.0030, -17.0005], { maxSnapDistanceMeters: 150 });
+  assert.ok(route.distanceMeters > 0);
+  assert.ok(route.coordinates.some(([lng, lat]) => lng === -63.0030 && lat === -17.0005));
+});
+
+test('prefers nearby pathways and avoids snapping across building footprints', () => {
+  const network = { type: 'FeatureCollection', features: [
+    { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[-63.0000, -17.0000], [-63.0000, -17.0010], [-63.0012, -17.0010]] } }
+  ] };
+  const buildingObstacle = {
+    type: 'Feature',
+    properties: { name: 'Edificio Central' },
+    geometry: { type: 'Polygon', coordinates: [[[-63.0008, -17.0003], [-63.0004, -17.0003], [-63.0004, -17.0007], [-63.0008, -17.0007], [-63.0008, -17.0003]]] }
+  };
+  const route = Routing.routeBetween(network, [-63.00005, -17.00005], [-63.0012, -17.0010], {
+    maxSnapDistanceMeters: 200,
+    buildings: [buildingObstacle]
+  });
+  assert.ok(route.snappedStartMeters < 20);
+  assert.ok(route.coordinates.some(([lng, lat]) => lng === -63.0000 && lat === -17.0010));
+});

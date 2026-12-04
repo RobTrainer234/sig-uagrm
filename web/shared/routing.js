@@ -39,15 +39,150 @@
     });
     return { nodes, adjacency };
   }
-  function nearestNode(graph, coordinate, maximumDistance) {
+  function pointInRing(point, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+      const hit = ((yi > point[1]) !== (yj > point[1])) && point[0] < (xj - xi) * (point[1] - yi) / ((yj - yi) || Number.EPSILON) + xi;
+      if (hit) inside = !inside;
+    }
+    return inside;
+  }
+  function buildingRings(feature) {
+    const geometry = feature?.geometry;
+    if (geometry?.type === 'Polygon') return geometry.coordinates || [];
+    if (geometry?.type === 'MultiPolygon') return (geometry.coordinates || []).flat(1);
+    return [];
+  }
+  function pointInBuilding(point, feature) {
+    return buildingRings(feature).some((ring, index) => index % 2 === 0 && pointInRing(point, ring));
+  }
+  function orient(a, b, c) {
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  }
+  function onSegment(a, b, c) {
+    return c[0] >= Math.min(a[0], b[0]) - 1e-12 && c[0] <= Math.max(a[0], b[0]) + 1e-12 &&
+      c[1] >= Math.min(a[1], b[1]) - 1e-12 && c[1] <= Math.max(a[1], b[1]) + 1e-12;
+  }
+  function segmentsIntersect(a, b, c, d) {
+    const o1 = orient(a, b, c), o2 = orient(a, b, d);
+    const o3 = orient(c, d, a), o4 = orient(c, d, b);
+    if ((o1 > 0 && o2 < 0 || o1 < 0 && o2 > 0) && (o3 > 0 && o4 < 0 || o3 < 0 && o4 > 0)) return true;
+    if (Math.abs(o1) <= 1e-12 && onSegment(a, b, c)) return true;
+    if (Math.abs(o2) <= 1e-12 && onSegment(a, b, d)) return true;
+    if (Math.abs(o3) <= 1e-12 && onSegment(c, d, a)) return true;
+    if (Math.abs(o4) <= 1e-12 && onSegment(c, d, b)) return true;
+    return false;
+  }
+  function prepareObstacles(buildings) {
+    return (buildings || []).map(feature => {
+      const rings = buildingRings(feature);
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      rings.forEach(ring => ring.forEach(pt => {
+        if (pt[0] < minX) minX = pt[0];
+        if (pt[1] < minY) minY = pt[1];
+        if (pt[0] > maxX) maxX = pt[0];
+        if (pt[1] > maxY) maxY = pt[1];
+      }));
+      return { feature, rings, minX, minY, maxX, maxY };
+    }).filter(item => Number.isFinite(item.minX));
+  }
+  function segmentCrossesObstacle(a, b, obstacle) {
+    const sMinX = Math.min(a[0], b[0]), sMaxX = Math.max(a[0], b[0]);
+    const sMinY = Math.min(a[1], b[1]), sMaxY = Math.max(a[1], b[1]);
+    if (sMaxX < obstacle.minX || sMinX > obstacle.maxX || sMaxY < obstacle.minY || sMinY > obstacle.maxY) return false;
+    return obstacle.rings.some(ring => {
+      for (let i = 1; i < ring.length; i += 1) {
+        if (segmentsIntersect(a, b, ring[i - 1], ring[i])) return true;
+      }
+      return false;
+    });
+  }
+  function segmentCrossesAny(a, b, obstacles, ignoredSet) {
+    for (const obstacle of obstacles) {
+      if (ignoredSet && ignoredSet.has(obstacle.feature)) continue;
+      if (segmentCrossesObstacle(a, b, obstacle)) return true;
+    }
+    return false;
+  }
+  function connectedComponents(graph) {
+    const componentOf = new Map();
+    let nextId = 0;
+    for (const startKey of graph.nodes.keys()) {
+      if (componentOf.has(startKey)) continue;
+      const id = nextId++;
+      const stack = [startKey];
+      componentOf.set(startKey, id);
+      while (stack.length) {
+        const current = stack.pop();
+        for (const neighbor of (graph.adjacency.get(current) || new Map()).keys()) {
+          if (!componentOf.has(neighbor)) {
+            componentOf.set(neighbor, id);
+            stack.push(neighbor);
+          }
+        }
+      }
+    }
+    return componentOf;
+  }
+  function bridgeNearbyComponents(graph, maxGapMeters, obstacles) {
+    if (!(maxGapMeters > 0)) return;
+    const keys = Array.from(graph.nodes.keys());
+    const componentOf = connectedComponents(graph);
+    for (let i = 0; i < keys.length; i += 1) {
+      const k1 = keys[i];
+      const c1 = graph.nodes.get(k1);
+      const comp1 = componentOf.get(k1);
+      for (let j = i + 1; j < keys.length; j += 1) {
+        const k2 = keys[j];
+        if (comp1 === componentOf.get(k2)) continue;
+        const c2 = graph.nodes.get(k2);
+        const distance = distanceMeters(c1, c2);
+        if (distance > maxGapMeters) continue;
+        if (obstacles.length && segmentCrossesAny(c1, c2, obstacles)) continue;
+        graph.adjacency.get(k1).set(k2, Math.min(distance, graph.adjacency.get(k1).get(k2) ?? Infinity));
+        graph.adjacency.get(k2).set(k1, Math.min(distance, graph.adjacency.get(k2).get(k1) ?? Infinity));
+      }
+    }
+  }
+  function candidateNodes(graph, coordinate, maximumDistance, componentOf, obstacles, ignoredObstacles) {
     if (!validCoordinate(coordinate)) throw new Error('Start or destination has invalid coordinates.');
-    let nearest = null;
+    const clean = [];
+    const fallback = [];
+    let nearestDistance = Infinity;
     graph.nodes.forEach((candidate, key) => {
       const distance = distanceMeters(coordinate, candidate);
-      if (!nearest || distance < nearest.distanceMeters) nearest = { key, coordinate: candidate, distanceMeters: distance };
+      if (distance < nearestDistance) nearestDistance = distance;
+      if (distance <= maximumDistance) {
+        const entry = { key, coordinate: candidate, distanceMeters: distance, componentId: componentOf.get(key) };
+        if (obstacles.length && segmentCrossesAny(coordinate, candidate, obstacles, ignoredObstacles)) {
+          fallback.push(entry);
+        } else {
+          clean.push(entry);
+        }
+      }
     });
-    if (!nearest || nearest.distanceMeters > maximumDistance) throw new Error('Start or destination is too far from mapped paths.');
-    return nearest;
+    if ((!clean.length && !fallback.length) || nearestDistance > maximumDistance) {
+      throw new Error('Start or destination is too far from mapped paths.');
+    }
+    const chosen = clean.length ? clean : fallback;
+    chosen.sort((a, b) => a.distanceMeters - b.distanceMeters);
+    return chosen;
+  }
+  function topByComponent(candidates, maxLocalSnap = 60, perCompLimit = 12, minSpacingMeters = 10) {
+    const byComp = new Map();
+    for (const item of candidates) {
+      if (!byComp.has(item.componentId)) {
+        byComp.set(item.componentId, [item]);
+      } else {
+        const list = byComp.get(item.componentId);
+        if (item.distanceMeters <= maxLocalSnap && list.length < perCompLimit) {
+          const farEnough = list.every(existing => distanceMeters(existing.coordinate, item.coordinate) >= minSpacingMeters);
+          if (farEnough) list.push(item);
+        }
+      }
+    }
+    return byComp;
   }
   function heapPush(heap, item) {
     heap.push(item);
@@ -106,9 +241,40 @@
     const graph = buildGraph(collection);
     if (!graph.nodes.size) throw new Error('No pedestrian paths are available in this area.');
     const maximum = Number.isFinite(options.maxSnapDistanceMeters) ? options.maxSnapDistanceMeters : 150;
-    const start = nearestNode(graph, origin, maximum);
-    const end = nearestNode(graph, destination, maximum);
-    const route = shortestPath(graph, start.key, end.key);
+    const obstacles = prepareObstacles(options.buildings);
+    const bridgeGapMeters = Number.isFinite(options.bridgeGapMeters) ? options.bridgeGapMeters : 20;
+    bridgeNearbyComponents(graph, bridgeGapMeters, obstacles);
+
+    const originIgnored = new Set((options.buildings || []).filter(b => pointInBuilding(origin, b)));
+    const destIgnored = new Set((options.buildings || []).filter(b => pointInBuilding(destination, b)));
+    const componentOf = connectedComponents(graph);
+    const startCandidates = candidateNodes(graph, origin, maximum, componentOf, obstacles, originIgnored);
+    const endCandidates = candidateNodes(graph, destination, maximum, componentOf, obstacles, destIgnored);
+    const startByComp = topByComponent(startCandidates);
+    const endByComp = topByComponent(endCandidates);
+    const directDistance = distanceMeters(origin, destination);
+
+    let bestChoice = null;
+    for (const [compId, starts] of startByComp.entries()) {
+      const ends = endByComp.get(compId);
+      if (!ends) continue;
+      for (const start of starts) {
+        for (const end of ends) {
+          const route = shortestPath(graph, start.key, end.key);
+          if (route.keys.length < 2 && directDistance > 40) continue;
+          const totalMeters = route.distanceMeters + start.distanceMeters + end.distanceMeters;
+          const weightedScore = route.distanceMeters + (start.distanceMeters + end.distanceMeters) * 2.5;
+          if (!bestChoice || weightedScore < bestChoice.weightedScore) {
+            bestChoice = { start, end, route, totalMeters, weightedScore };
+          }
+        }
+      }
+    }
+    if (!bestChoice) {
+      throw new Error('There is no connected path between the selected locations.');
+    }
+
+    const { start, end, route, totalMeters } = bestChoice;
     const coordinates = [[origin[0], origin[1]]];
     route.keys.forEach(key => {
       const coordinate = graph.nodes.get(key);
@@ -119,7 +285,7 @@
     if (keyFor(last) !== keyFor(destination)) coordinates.push([destination[0], destination[1]]);
     return {
       coordinates,
-      distanceMeters: route.distanceMeters + start.distanceMeters + end.distanceMeters,
+      distanceMeters: totalMeters,
       snappedStartMeters: start.distanceMeters,
       snappedDestinationMeters: end.distanceMeters
     };
