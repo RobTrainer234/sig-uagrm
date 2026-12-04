@@ -237,6 +237,10 @@ test('rectangle overlay moves a handle and saves projected closed polygon withou
   const runtime = makeRuntime();
   const { context, elements, writes, created } = runtime;
   vm.runInContext('map = google.maps.Map(); fieldSurvey = SurveyData.emptyCollection(); bindControls();', context);
+  elements.get('add-bathroom').click();
+  vm.runInContext('handleMapClick({ latLng: { lng: () => -63.194, lat: () => -17.776 } })', context);
+  assert.equal(elements.get('bathroom-fields').hidden, false);
+  elements.get('discard-facility').click();
   elements.get('add-rectangle-parking').click();
   const surface = created.find(element => element.className === 'rectangle-surface');
   assert.ok(surface);
@@ -255,6 +259,7 @@ test('rectangle overlay moves a handle and saves projected closed polygon withou
   elements.get('confirm-polygon-edit').click();
   assert.equal(vm.runInContext('temporaryShape instanceof google.maps.Polygon', context), true);
   assert.equal(elements.get('facility-dialog').open, true);
+  assert.equal(elements.get('bathroom-fields').hidden, true);
   elements.get('facility-name').value = 'Parqueo rectangular'; elements.get('facility-site').value = 'UV-13';
   elements.get('facility-form').dispatch('submit');
   assert.equal(writes.length, 1);

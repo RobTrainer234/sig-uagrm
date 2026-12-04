@@ -1123,6 +1123,7 @@ function reopenParkingDialog() {
 }
 function refreshDialogInterpretation(freehand = false, preserveInputs = false) {
   const isParking = pendingGeometry?.type === 'Polygon';
+  document.getElementById('bathroom-fields').hidden = pendingGeometry?.type !== 'Point';
   const card = document.getElementById('interpretation-card');
   const parkingFields = document.getElementById('parking-fields');
   const list = document.getElementById('interpretation-list');
@@ -1234,7 +1235,6 @@ function openFacilityDialog(category, freehand = false, existingFeature = null) 
   const form = document.getElementById('facility-form');
   form.dataset.category = category;
   form.dataset.freehand = freehand ? 'true' : 'false';
-  document.getElementById('bathroom-fields').hidden = category !== 'bathroom';
   document.getElementById('facility-bathroom-floors').value = category === 'bathroom'
     ? String(existingFeature?.properties.building_floor_count ?? '')
     : '';
