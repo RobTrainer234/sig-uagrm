@@ -2,6 +2,20 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const SurveyData = require('../web/shared/survey-data.js');
 
+test('the numeric floor count survives a GeoJSON round trip and determines the bathroom total', () => {
+  const feature = SurveyData.createFacility({
+    category: 'bathroom', name: 'Baños del edificio', site: 'UV-13',
+    geometry: { type: 'Point', coordinates: [-63.195, -17.776] },
+    building_floor_count: SurveyData.parseBuildingFloorCount('5')
+  });
+  const exported = JSON.stringify({ type: 'FeatureCollection', features: [feature] });
+  const [imported] = SurveyData.validateCollection(JSON.parse(exported)).features;
+  assert.equal(SurveyData.bathroomFloorSummary(imported.properties.building_floor_count),
+    'Total en el edificio: 5 baños (1 por piso)');
+  assert.equal(SurveyData.parseBuildingFloorCount(''), undefined);
+  assert.throws(() => SurveyData.parseBuildingFloorCount('0'), /cantidad entera/);
+});
+
 const options = { idFactory: () => 'survey-1', dateFactory: () => '2026-10-01' };
 
 test('creates a bathroom point with human-readable attributes and survey provenance', () => {

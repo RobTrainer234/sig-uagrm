@@ -43,7 +43,8 @@ function makeParkingRuntime() {
     'import-file', 'record-filter', 'inventory-body', 'survey-hint', 'origin-status',
     'facility-dialog', 'dialog-kicker', 'dialog-title', 'geometry-summary', 'interpretation-card',
     'interpretation-list', 'interpretation-warnings', 'parking-fields', 'entrance-summary',
-    'use-suggested-name', 'adjust-polygon', 'pick-parking-entrance', 'bathroom-count', 'parking-count'
+    'use-suggested-name', 'adjust-polygon', 'pick-parking-entrance', 'bathroom-count', 'parking-count',
+    'bathroom-fields', 'facility-bathroom-floors', 'bathroom-floors-summary'
   ];
   const elements = new Map(ids.map(id => [id, makeElement(id, {
     checked: id !== 'show-pathways',

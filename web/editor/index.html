@@ -161,6 +161,13 @@
         <option value="FINE">FINE · San Julián</option>
         <option value="otro">Otro recinto (por validar)</option>
       </select></label>
+      <div id="bathroom-fields" hidden>
+        <label>Cantidad de pisos del edificio (opcional)
+          <input id="facility-bathroom-floors" name="building_floor_count" type="number" min="1" step="1" inputmode="numeric" aria-describedby="bathroom-floors-help bathroom-floors-summary" placeholder="Ej. 3">
+        </label>
+        <p id="bathroom-floors-help" class="geometry-summary">Se cuenta un baño por piso.</p>
+        <p id="bathroom-floors-summary" class="geometry-summary" aria-live="polite"></p>
+      </div>
       <div id="parking-fields" class="parking-fields" hidden>
         <div class="parking-fields-grid">
           <label>Tipo de parqueo
@@ -194,11 +201,11 @@
   </dialog>
 
   <script src="config.local.js"></script>
-  <script src="survey-data.js"></script>
+  <script src="survey-data.js?v=bathroom-floors-2"></script>
   <script src="routing.js"></script>
   <script src="freehand.js"></script>
   <script src="polygon-interpreter.js"></script>
-  <script src="app.js?v=polygon-deform-2"></script>
+  <script src="app.js?v=bathroom-floors-2"></script>
   <script>
     window.gm_authFailure = function () {
       const status = document.getElementById('map-status');

@@ -17,7 +17,7 @@ class AppRouteContract(unittest.TestCase):
         self.assertIn('UagrmRouting.routeBetween(pathwayData', app)
         self.assertNotIn('DirectionsService', app)
         self.assertNotIn('Routes API', app)
-        app_script = 'src="app.js?v=polygon-deform-2"'
+        app_script = 'src="app.js?v=bathroom-floors-2"'
         self.assertIn(app_script, html)
         self.assertIn('href="styles.css?v=polygon-deform-2"', html)
         self.assertLess(html.index('src="routing.js"'), html.index(app_script))

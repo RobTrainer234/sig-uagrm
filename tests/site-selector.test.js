@@ -34,11 +34,21 @@ function makeElement(id, extra = {}) {
 
 function makeRuntime(savedSurvey = null, projectionReady = true, projectionFailure = false) {
   const ids = ['map-wrap', 'drawing-layer', 'map', 'map-status', 'show-boundaries', 'show-buildings', 'show-pathways', 'show-bathrooms', 'show-parking', 'map-style', 'add-bathroom', 'add-parking', 'add-freehand-parking', 'add-rectangle-parking', 'finish-parking', 'cancel-survey', 'locate-me', 'pick-origin', 'clear-route', 'facility-form', 'facility-name', 'facility-site', 'facility-accessibility', 'facility-notes', 'discard-facility', 'close-dialog', 'export-data', 'import-data', 'import-file', 'record-filter', 'inventory-body', 'finish-parking', 'survey-hint', 'origin-status', 'facility-dialog', 'bathroom-count', 'parking-count', 'confirm-polygon-edit', 'deform-rectangle'];
+  ids.push('bathroom-fields', 'facility-bathroom-floors', 'bathroom-floors-summary');
   const created = [];
   const elements = new Map(ids.map(id => [id, makeElement(id, { checked: id !== 'show-pathways', value: id === 'map-style' ? 'gis' : id === 'record-filter' ? 'all' : '', rect: id === 'map' ? { left: 0, top: 0, width: 800, height: 600 } : undefined })]));
   const sites = ['CAMPUS', 'MODULOS', 'FINOR', 'FICH', 'FIVC', 'FINI', 'FAICHI', 'FINE'].map(site => makeElement(`site-${site}`, { dataset: { site } }));
   const added = [];
   const fits = [];
+  const mapEvents = {};
+  const layerEvents = {};
+  const popup = { opens: 0, setContent() {}, setPosition() {}, open() { this.opens++; }, close() {} };
+  const markers = [];
+  class Marker {
+    constructor(options) { Object.assign(this, options); this.events = {}; markers.push(this); }
+    addListener(name, handler) { this.events[name] = handler; }
+    setMap(value) { this.map = value; }
+  }
   const boundsClass = class {
     constructor() { this.points = []; }
     extend(point) { this.points.push(point); }
@@ -50,11 +60,11 @@ function makeRuntime(savedSurvey = null, projectionReady = true, projectionFailu
     data: {
       added,
       addGeoJson(collection) { collection.features.forEach(feature => added.push(feature)); return collection.features; },
-      remove() {}, setStyle(style) { this.style = style; this.styleCalls = (this.styleCalls || 0) + 1; }, addListener() {}
+      remove() {}, setStyle(style) { this.style = style; this.styleCalls = (this.styleCalls || 0) + 1; }, addListener(name, handler) { layerEvents[name] = handler; }
     },
     fitBounds(bounds, padding) { fits.push({ bounds, padding }); },
     getCenter() { return { lat: () => -17.7762, lng: () => -63.194 }; },
-    setCenter() {}, setZoom() {}, setOptions(options) { Object.assign(this.options, options); }, addListener() {}
+    setCenter() {}, setZoom() {}, setOptions(options) { Object.assign(this.options, options); }, addListener(name, handler) { mapEvents[name] = handler; }
   };
   let projectionAvailable = projectionReady;
   let projectionOverlay;
@@ -89,11 +99,13 @@ function makeRuntime(savedSurvey = null, projectionReady = true, projectionFailu
     SurveyData: require(path.join(root, 'web', 'shared', 'survey-data.js')), Freehand: require(path.join(root, 'web', 'shared', 'freehand.js')),
     window: {}, crypto: { randomUUID: () => 'test-id' }
   };
+  context.google.maps.Marker = Marker;
+  context.google.maps.InfoWindow = function () { return popup; };
   context.window = context;
   vm.createContext(context);
   vm.runInContext(app, context, { filename: 'app.js' });
   return {
-    context, elements, sites, added, fits, map, writes, created,
+    context, elements, sites, added, fits, map, writes, created, mapEvents, layerEvents, popup, markers,
     setProjectionReady(value) { projectionAvailable = value; if (value) projectionOverlay?.draw?.(); },
     getStoredSurvey: () => storedSurvey ? JSON.parse(storedSurvey) : null
   };
@@ -328,6 +340,64 @@ test('projection overlay failure does not abort ordinary map startup', async () 
   vm.runInContext('fieldSurvey = SurveyData.emptyCollection(); bindControls(); startSurvey(\'parking\')', runtime.context);
   assert.equal(runtime.map.options.gestureHandling, undefined, 'ordinary click mode does not lock gestures');
   assert.equal(runtime.writes.length, 0);
+});
+
+test('Marcar baño captures a point on a GIS feature and saves it locally', async () => {
+  const { context, elements, layerEvents, mapEvents, markers, popup, getStoredSurvey, writes } = makeRuntime();
+  await vm.runInContext('initMap()', context);
+  const point = [-63.1945, -17.7765];
+  const event = {
+    latLng: { lng: () => point[0], lat: () => point[1] },
+    feature: { forEachProperty(callback) { callback('Edificio de prueba', 'name'); } },
+    stop() {}
+  };
+  layerEvents.click(event);
+  assert.equal(popup.opens, 1, 'normal clicks still show feature details');
+  elements.get('add-bathroom').click();
+  layerEvents.click(event);
+  assert.equal(elements.get('facility-dialog').open, true, 'clicking a GIS feature opens the bathroom form');
+  assert.equal(popup.opens, 1, 'no feature popup while capturing');
+  mapEvents.click({ latLng: { lng: () => -63.19, lat: () => -17.77 } });
+  elements.get('facility-name').value = 'Baño de prueba';
+  elements.get('facility-site').value = 'UV-13';
+  const floors = elements.get('facility-bathroom-floors');
+  assert.equal(elements.get('bathroom-fields').hidden, false);
+  floors.value = '5';
+  floors.dispatch('input');
+  assert.equal(elements.get('bathroom-floors-summary').textContent, 'Total en el edificio: 5 baños (1 por piso)');
+  elements.get('facility-form').dispatch('submit');
+  const saved = getStoredSurvey().features.find(feature => feature.properties.name === 'Baño de prueba');
+  assert.equal(saved.properties.category, 'bathroom');
+  assert.equal(saved.properties.building_floor_count, 5);
+  assert.deepEqual(saved.geometry, { type: 'Point', coordinates: point });
+  assert.equal(elements.get('facility-dialog').open, false);
+  layerEvents.click(event);
+  assert.equal(popup.opens, 2);
+
+  const badge = markers.find(marker => marker.title === 'Estacionamiento de la facultad' && marker.map);
+  elements.get('add-bathroom').click();
+  badge.events.click(event);
+  assert.equal(elements.get('facility-dialog').open, true, 'parking badges also allow bathroom capture');
+  assert.equal(popup.opens, 2);
+  const draft = markers.at(-1);
+  elements.get('facility-dialog').dispatch('cancel');
+  assert.equal(draft.map, null, 'cancel removes the temporary pin');
+  assert.equal(writes.length, 1, 'cancel creates no new record');
+  badge.events.click(event);
+  assert.equal(popup.opens, 3);
+
+  const row = elements.get('inventory-body').children.find(row => row.children[0].textContent === 'Baño de prueba');
+  const edit = row.children[6].children[3];
+  elements.get('inventory-body').dispatch('click', { target: { closest: () => edit } });
+  assert.equal(floors.value, '5');
+  floors.value = '2.5';
+  floors.dispatch('input');
+  assert.match(elements.get('bathroom-floors-summary').textContent, /cantidad entera/);
+  elements.get('facility-form').dispatch('submit');
+  assert.equal(writes.length, 1, 'invalid floor counts do not overwrite the saved record');
+  floors.value = '1';
+  elements.get('facility-form').dispatch('submit');
+  assert.equal(getStoredSurvey().features.find(feature => feature.properties.id === saved.properties.id).properties.building_floor_count, 1);
 });
 
 test('loadAllData and selector clicks work with local startup stubs and retain survey behavior', async () => {

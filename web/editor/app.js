@@ -134,6 +134,7 @@ function buildFeatureInfoHtml(properties) {
     properties.parking_type && `Tipo: ${parkingTypeLabel(properties.parking_type)}`,
     properties.capacity ? `Capacidad: ${properties.capacity} plazas` : (properties.estimated_capacity ? `Capacidad estimada: ~${properties.estimated_capacity} plazas` : ''),
     properties.accessibility && `Accesibilidad: ${accessibilityLabel(properties.accessibility)}`,
+    properties.category === 'bathroom' && SurveyData.bathroomFloorSummary(properties.building_floor_count),
     properties.notes,
     properties.verification && `Verificación: ${properties.verification}`,
     properties.survey_date && `Relevado: ${properties.survey_date}`
@@ -144,11 +145,18 @@ function buildFeatureInfoHtml(properties) {
   return `<div class="popup-title">${escapeHtml(title)}</div><div class="popup-meta">${rows}<div>${source}</div></div>`;
 }
 function showFeatureInfo(event) {
+  if (handleBathroomOverlayClick(event)) return;
   const properties = {};
   event.feature.forEachProperty((value, name) => { properties[name] = value; });
   infoWindow.setContent(buildFeatureInfoHtml(properties));
   infoWindow.setPosition(event.latLng);
   infoWindow.open({ map });
+}
+function handleBathroomOverlayClick(event) {
+  if (surveyMode !== 'bathroom') return false;
+  event?.stop?.();
+  handleMapClick(event);
+  return true;
 }
 async function loadCollection(url) {
   const response = await fetch(url);
@@ -304,8 +312,13 @@ function bindControls() {
   document.getElementById('pick-origin').addEventListener('click', startOriginSelection);
   document.getElementById('clear-route').addEventListener('click', clearRoute);
   document.getElementById('facility-form').addEventListener('submit', saveFacility);
+  document.getElementById('facility-bathroom-floors').addEventListener('input', updateBathroomFloorSummary);
   document.getElementById('discard-facility').addEventListener('click', closeFacilityDialog);
   document.getElementById('close-dialog').addEventListener('click', closeFacilityDialog);
+  document.getElementById('facility-dialog').addEventListener('cancel', event => {
+    event.preventDefault();
+    closeFacilityDialog();
+  });
   document.getElementById('export-data').addEventListener('click', exportSurvey);
   document.getElementById('import-data').addEventListener('click', () => document.getElementById('import-file').click());
   document.getElementById('import-file').addEventListener('change', importSurvey);
@@ -329,6 +342,7 @@ function handleDrawingKeyDown(event) {
   }
 }
 function handleMapClick(event) {
+  if (!event?.latLng) return;
   if (surveyMode === 'origin') {
     setOrigin([event.latLng.lng(), event.latLng.lat()], 'Punto marcado en el mapa');
     finishSurveyMode();
@@ -342,8 +356,9 @@ function handleMapClick(event) {
     return;
   }
   if (surveyMode === 'bathroom') {
+    if (document.getElementById('facility-dialog').open) return;
     pendingGeometry = { type: 'Point', coordinates: [event.latLng.lng(), event.latLng.lat()] };
-    temporaryShape = new google.maps.Marker({ map, position: event.latLng, icon: markerSymbol('#416bd1', 'B'), title: 'Baño pendiente de guardar' });
+    temporaryShape = new google.maps.Marker({ map, position: event.latLng, icon: markerSymbol('#416bd1', 'B'), title: 'Baño pendiente de guardar', clickable: false });
     openFacilityDialog('bathroom');
   } else if (surveyMode === 'parking') {
     pendingParking.push(event.latLng);
@@ -458,6 +473,7 @@ function startSurvey(category) {
   surveyMode = category;
   document.getElementById('cancel-survey').hidden = false;
   if (category === 'bathroom') {
+    infoWindow?.close?.();
     setHint('Tocá el mapa en la entrada del baño. Podés mover o acercar el mapa antes de marcar.');
   } else if (category === 'parking-freehand') {
     setHint('Mantené presionado y trazá el perímetro completo. Al soltar se cierra, se interpreta y se previsualiza.');
@@ -1197,6 +1213,18 @@ function verificationFormValue(value) {
   return value === 'Verificado en terreno' || value === 'field-survey'
     ? 'Verificado en terreno' : 'No verificado en campo';
 }
+function updateBathroomFloorSummary() {
+  const input = document.getElementById('facility-bathroom-floors');
+  const summary = document.getElementById('bathroom-floors-summary');
+  try {
+    if (input.validity?.badInput) throw new Error('Indicá una cantidad entera de pisos, de 1 en adelante.');
+    summary.textContent = SurveyData.bathroomFloorSummary(SurveyData.parseBuildingFloorCount(input.value));
+    input.setAttribute('aria-invalid', 'false');
+  } catch (error) {
+    summary.textContent = error.message;
+    input.setAttribute('aria-invalid', 'true');
+  }
+}
 function openFacilityDialog(category, freehand = false, existingFeature = null) {
   const isEditing = Boolean(existingFeature);
   document.getElementById('dialog-kicker').textContent = isEditing ? 'EDITAR REGISTRO' : 'NUEVO REGISTRO';
@@ -1206,6 +1234,11 @@ function openFacilityDialog(category, freehand = false, existingFeature = null) 
   const form = document.getElementById('facility-form');
   form.dataset.category = category;
   form.dataset.freehand = freehand ? 'true' : 'false';
+  document.getElementById('bathroom-fields').hidden = category !== 'bathroom';
+  document.getElementById('facility-bathroom-floors').value = category === 'bathroom'
+    ? String(existingFeature?.properties.building_floor_count ?? '')
+    : '';
+  updateBathroomFloorSummary();
 
   if (existingFeature) {
     const p = existingFeature.properties;
@@ -1252,6 +1285,9 @@ function saveFacility(event) {
       notes: document.getElementById('facility-notes').value,
       geometry: pendingGeometry
     };
+    if (category === 'bathroom') {
+      input.building_floor_count = SurveyData.parseBuildingFloorCount(document.getElementById('facility-bathroom-floors').value);
+    }
     if (category === 'parking') {
       input.parking_type = document.getElementById('facility-parking-type').value;
       if (Number.isInteger(capacityValue) && capacityValue > 0) input.capacity = capacityValue;
@@ -1275,6 +1311,15 @@ function saveFacility(event) {
       }
     }
     let feature = SurveyData.createFacility(input);
+    if (existing && category === 'bathroom') {
+      const properties = { ...existing.properties, ...feature.properties };
+      for (const key of ['source', 'survey_date', 'verification']) {
+        if (Object.hasOwn(existing.properties, key)) properties[key] = existing.properties[key];
+        else delete properties[key];
+      }
+      if (input.building_floor_count === undefined) delete properties.building_floor_count;
+      feature = SurveyData.validateFeature({ ...feature, properties });
+    }
     if (existing && category === 'parking') {
       const properties = { ...existing.properties, ...feature.properties };
       const keepOriginal = ['source', 'survey_date'];
@@ -1292,7 +1337,7 @@ function saveFacility(event) {
       if (pendingEntrance === null && !Array.isArray(existing.properties.entrance_coordinates)) delete properties.entrance_coordinates;
       feature = SurveyData.validateFeature({ ...feature, properties });
     }
-    if ((isFreehand || isRectangle) && pendingEntrance === null) {
+    if (category === 'parking' && (isFreehand || isRectangle) && pendingEntrance === null) {
       delete feature.properties.entrance_coordinates;
       if (!existing) {
         feature.properties.source = 'Trazado sobre mapa';
@@ -1308,7 +1353,7 @@ function saveFacility(event) {
     finishSurveyMode();
     focusFeature(feature);
     showStatus(existing
-      ? 'Parqueo actualizado en este navegador.'
+      ? 'Registro actualizado en este navegador.'
       : 'Ubicación guardada en este navegador. Exportá el GeoJSON para compartirla.', 'success');
   } catch (error) {
     showStatus(error.message, 'error');
@@ -1409,7 +1454,8 @@ function refreshFieldLayer() {
       zIndex: 7
     });
     if (typeof badge.addListener === 'function') {
-      badge.addListener('click', () => {
+      badge.addListener('click', event => {
+        if (handleBathroomOverlayClick(event)) return;
         infoWindow.setContent(buildFeatureInfoHtml(feature.properties));
         infoWindow.setPosition(position);
         infoWindow.open({ map });

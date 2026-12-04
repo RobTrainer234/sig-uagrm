@@ -96,7 +96,23 @@
   function renderResults(items, emptyMessage) {
     const list = $('results-list'); while (list.firstChild) list.removeChild(list.firstChild); $('result-count').textContent = `${items.length} resultado(s)`;
     if (!items.length) { const empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = emptyMessage || 'No hay registros que coincidan. Probá otra búsqueda, capa o estado.'; list.appendChild(empty); return; }
-    items.forEach(item => { const p = item.feature.properties || {}; const article = document.createElement('article'); article.className = 'result'; const heading = document.createElement('strong'); heading.textContent = p.name || labelFor(item.feature); article.appendChild(heading); const meta = document.createElement('span'); meta.className = 'badge'; meta.textContent = labelFor(item.feature); article.appendChild(meta); const access = document.createElement('span'); access.className = 'badge'; access.textContent = ACCESS_LABEL[p.accessibility] || ACCESS_LABEL.unknown; article.appendChild(access); const detail = document.createElement('p'); const distance = item.distanceMeters == null ? 'Distancia desconocida' : `≈ ${Math.round(item.distanceMeters)} m en línea recta`; detail.textContent = `${p.site || 'Recinto no especificado'} · ${distance}`; article.appendChild(detail); const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Enfocar en mapa'; button.addEventListener('click', () => showRecord(item.feature)); article.appendChild(button); if (p.notes) { const note = document.createElement('p'); note.className = 'hint'; note.textContent = p.notes; article.appendChild(note); } list.appendChild(article); });
+    items.forEach(item => {
+      const p = item.feature.properties || {};
+      const article = document.createElement('article'); article.className = 'result';
+      const heading = document.createElement('strong'); heading.textContent = p.name || labelFor(item.feature); article.appendChild(heading);
+      const meta = document.createElement('span'); meta.className = 'badge'; meta.textContent = labelFor(item.feature); article.appendChild(meta);
+      const access = document.createElement('span'); access.className = 'badge'; access.textContent = ACCESS_LABEL[p.accessibility] || ACCESS_LABEL.unknown; article.appendChild(access);
+      const detail = document.createElement('p');
+      const distance = item.distanceMeters == null ? 'Distancia desconocida' : `≈ ${Math.round(item.distanceMeters)} m en línea recta`;
+      detail.textContent = `${p.site || 'Recinto no especificado'} · ${distance}`; article.appendChild(detail);
+      if (p.category === 'bathroom') {
+        const floors = SurveyData.bathroomFloorSummary(p.building_floor_count);
+        if (floors) { const summary = document.createElement('p'); summary.textContent = floors; article.appendChild(summary); }
+      }
+      const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Enfocar en mapa'; button.addEventListener('click', () => showRecord(item.feature)); article.appendChild(button);
+      if (p.notes) { const note = document.createElement('p'); note.className = 'hint'; note.textContent = p.notes; article.appendChild(note); }
+      list.appendChild(article);
+    });
   }
   function applyQuery() {
     const query = $('search').value.trim();

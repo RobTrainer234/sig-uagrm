@@ -40,6 +40,17 @@
     return { type: 'Polygon', coordinates: [ring] };
   }
   function samePair(a, b) { return a[0] === b[0] && a[1] === b[1]; }
+  function validateBuildingFloorCount(count) {
+    if (!Number.isSafeInteger(count) || count < 1) fail('Indicá una cantidad entera de pisos, de 1 en adelante.');
+    return count;
+  }
+  function parseBuildingFloorCount(value) {
+    return value === '' ? undefined : validateBuildingFloorCount(Number(value));
+  }
+  function bathroomFloorSummary(count) {
+    if (!Number.isSafeInteger(count) || count < 1) return '';
+    return `Total en el edificio: ${count} ${count === 1 ? 'baño' : 'baños'} (1 por piso)`;
+  }
   function validateFeature(feature) {
     if (!feature || feature.type !== 'Feature' || !feature.properties) fail('Each record must be a GeoJSON Feature with properties.');
     const p = feature.properties;
@@ -48,7 +59,11 @@
     if (typeof p.name !== 'string' || !p.name.trim()) fail('Each record needs a name.');
     if (typeof p.site !== 'string' || !p.site.trim()) fail('Each record needs a campus or site.');
     const geometry = normalizeGeometry(p.category, feature.geometry);
-    return { type: 'Feature', properties: { ...p, name: p.name.trim() }, geometry };
+    const properties = { ...p, name: p.name.trim() };
+    if (p.category === 'bathroom' && Object.hasOwn(p, 'building_floor_count')) {
+      properties.building_floor_count = validateBuildingFloorCount(p.building_floor_count);
+    }
+    return { type: 'Feature', properties, geometry };
   }
   function validateCollection(collection) {
     if (!collection || collection.type !== 'FeatureCollection' || !Array.isArray(collection.features)) {
@@ -81,6 +96,9 @@
       source: typeof input.source === 'string' && input.source.trim() ? input.source.trim() : 'field-survey',
       verification: typeof input.verification === 'string' && input.verification.trim() ? input.verification.trim() : 'field-survey'
     };
+    if (input.category === 'bathroom' && input.building_floor_count !== undefined) {
+      properties.building_floor_count = input.building_floor_count;
+    }
     if (input.category === 'parking') {
       if (input.entrance_coordinates === null) {
         // Explicitly omitted (e.g. remote map-drawn parking without verified entrance)
@@ -126,5 +144,5 @@
       features: []
     };
   }
-  return { createFacility, validateFeature, validateCollection, mergeCollections, emptyCollection };
+  return { createFacility, validateFeature, validateCollection, mergeCollections, emptyCollection, parseBuildingFloorCount, bathroomFloorSummary };
 });
