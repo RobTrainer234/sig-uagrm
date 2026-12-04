@@ -4,33 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mapa SIG UAGRM · baños y estacionamientos</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=polygon-deform-2">
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
-      <div>
-        <p class="eyebrow">SISTEMA DE INFORMACIÓN GEOGRÁFICA · PROTOTIPO</p>
-        <h1>Mapa SIG UAGRM</h1>
+      <div class="brand-block">
+        <p class="eyebrow">EDITOR DE RELEVAMIENTO · SIG UAGRM</p>
+        <h1>Editor SIG UAGRM</h1>
         <p class="subtitle">Baños y estacionamientos · datos de campo del equipo</p>
       </div>
-      <span class="status-pill"><span></span> CONTORNOS PENDIENTES DE VALIDACIÓN</span>
+      <div class="topbar-actions">
+        <a class="consultation-link" href="consulta.html" target="_blank" rel="noopener noreferrer">Abrir consulta pública <span aria-hidden="true">↗</span></a>
+        <span class="status-pill"><span></span> CONTORNOS PENDIENTES DE VALIDACIÓN</span>
+      </div>
     </header>
 
     <section class="workspace" aria-label="Mapa y capas SIG">
       <aside class="panel">
         <p class="section-kicker">RECINTOS</p>
-        <button class="site-button active" type="button" data-site="central">
-          <span class="site-number">01</span><span><strong>Campus y módulos</strong><small>Santa Cruz · UV-32 / UV-13</small></span>
+        <button class="site-button active" type="button" data-site="CAMPUS">
+          <span class="site-number">01</span><span><strong>Campus Universitario</strong><small>Santa Cruz · perímetro fuente SIG</small></span>
         </button>
-        <button class="site-button" type="button" data-site="finor">
-          <span class="site-number">02</span><span><strong>FINOR</strong><small>Montero · punto OSM, sin perímetro</small></span>
+        <button class="site-button" type="button" data-site="MODULOS">
+          <span class="site-number">02</span><span><strong>Módulos Universitarios</strong><small>Santa Cruz · perímetro fuente SIG</small></span>
+        </button>
+        <button class="site-button" type="button" data-site="FINOR">
+          <span class="site-number">03</span><span><strong>FINOR</strong><small>Montero · perímetro fuente SIG</small></span>
+        </button>
+        <button class="site-button" type="button" data-site="FICH">
+          <span class="site-number">04</span><span><strong>FICH</strong><small>Camiri · perímetro fuente SIG</small></span>
+        </button>
+        <button class="site-button" type="button" data-site="FIVC">
+          <span class="site-number">05</span><span><strong>FIVC</strong><small>Vallegrande · perímetro fuente SIG</small></span>
+        </button>
+        <button class="site-button" type="button" data-site="FINI">
+          <span class="site-number">06</span><span><strong>FINI</strong><small>Yapacaní · perímetro fuente SIG</small></span>
+        </button>
+        <button class="site-button" type="button" data-site="FAICHI">
+          <span class="site-number">07</span><span><strong>FAICHI</strong><small>San Ignacio · perímetro fuente SIG</small></span>
+        </button>
+        <button class="site-button" type="button" data-site="FINE">
+          <span class="site-number">08</span><span><strong>FINE</strong><small>San Julián · perímetro fuente SIG</small></span>
         </button>
 
         <div class="divider"></div>
         <p class="section-kicker">CAPAS GEOGRÁFICAS</p>
-        <label class="layer-toggle"><input type="checkbox" id="show-boundaries" checked><span class="swatch boundary"></span><span><strong>Contorno de recintos</strong><small>UV-32 y UV-13</small></span></label>
-        <label class="layer-toggle"><input type="checkbox" id="show-buildings" checked><span class="swatch building"></span><span><strong>Edificios de referencia</strong><small>Huella OSM, no oficial</small></span></label>
+        <label class="layer-toggle"><input type="checkbox" id="show-boundaries" checked><span class="swatch boundary"></span><span><strong>Contorno de recintos</strong><small>8 perímetros SIG UAGRM</small></span></label>
+        <label class="layer-toggle"><input type="checkbox" id="show-buildings" checked><span class="swatch building"></span><span><strong>Edificios UAGRM</strong><small>225 huellas de la GDB · EPSG:32720 reproyectadas a WGS84</small></span></label>
         <label class="layer-toggle"><input type="checkbox" id="show-pathways"><span class="swatch pathways"></span><span><strong>Senderos internos</strong><small>Vías peatonales OSM</small></span></label>
         <label class="layer-toggle"><input type="checkbox" id="show-bathrooms" checked><span class="swatch bathroom"></span><span><strong>Baños</strong><small id="bathroom-count">Aún sin datos relevados</small></span></label>
         <label class="layer-toggle"><input type="checkbox" id="show-parking" checked><span class="swatch parking"></span><span><strong>Estacionamientos</strong><small id="parking-count">Aún sin datos relevados</small></span></label>
@@ -47,11 +68,14 @@
         <p class="section-kicker">RELEVAMIENTO DE CAMPO</p>
         <div class="survey-actions">
           <button type="button" class="action-button primary" id="add-bathroom">＋ Marcar baño</button>
-          <button type="button" class="action-button parking-action" id="add-parking">＋ Dibujar parqueo</button>
+          <button type="button" class="action-button parking-action" id="add-parking">＋ Dibujar parqueo por puntos</button>
+          <button type="button" class="action-button parking-action" id="add-freehand-parking" disabled aria-pressed="false">＋ Dibujar a mano alzada</button>
+          <button type="button" class="action-button parking-action" id="add-rectangle-parking">＋ Dibujar rectángulo</button>
           <button type="button" class="action-button secondary" id="locate-me">◎ Usar mi ubicación como inicio</button>
           <button type="button" class="action-button secondary" id="pick-origin">＋ Elegir inicio en mapa</button>
           <button type="button" class="text-button clear-route" id="clear-route" disabled>Quitar ruta</button>
           <small id="origin-status" class="origin-status">Origen no definido</small>
+          <button type="button" class="action-button secondary" id="undo-parking-point" hidden>↩ Deshacer punto</button>
           <button type="button" class="action-button secondary" id="finish-parking" disabled hidden>Cerrar polígono</button>
           <button type="button" class="action-button secondary" id="cancel-survey" hidden>Cancelar marcado</button>
           <div id="survey-hint" class="survey-hint" hidden></div>
@@ -65,12 +89,27 @@
         <div class="route-note">El recorrido usa senderos peatonales OSM. Si falta conexión o el camino está cerrado, verificá la ruta en terreno.</div>
         <div class="notice">
           <strong>Fuentes y precisión</strong>
-          <p>Los límites y edificios centrales provienen de OpenStreetMap y son una referencia comunitaria. No representan un plano oficial. FINOR está marcado como punto; su perímetro falta.</p>
+          <p>Los ocho perímetros y las 225 huellas de edificios provienen de la GDB del proyecto SIG UAGRM; conservan fuente, verificación y observaciones. Los senderos internos siguen siendo referencia comunitaria OSM, no un plano oficial.</p>
         </div>
-        <div class="legend-note">Atribución de datos: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors · ODbL</a></div>
+        <div class="legend-note">Atribución OSM (senderos internos y referencias centrales heredadas): <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors · ODbL</a>. Perímetros y edificios: fuente SIG UAGRM, estado/verificación conservados. Los senderos OSM solo cubren la zona central UV-13/UV-32; no se añaden rutas para las nuevas sedes.</div>
       </aside>
-      <div class="map-wrap">
+      <div class="map-wrap" id="map-wrap">
         <div id="map" role="application" aria-label="Mapa interactivo SIG de la UAGRM"></div>
+        <div id="drawing-layer" aria-hidden="true"></div>
+        <div id="drawing-toolbar" class="drawing-toolbar" hidden>
+          <div class="drawing-toolbar-info">
+            <span id="draw-mode-badge" class="draw-mode-badge">PARQUEO</span>
+            <span id="draw-metrics" class="draw-metrics">Tocá el mapa para marcar vértices</span>
+          </div>
+          <div class="drawing-toolbar-actions">
+            <button type="button" class="toolbar-btn" id="toggle-satellite-draw" title="Alternar entre Satélite y capas SIG">Satélite</button>
+            <button type="button" class="toolbar-btn" id="toolbar-undo-vertex" disabled hidden>Deshacer</button>
+            <button type="button" class="toolbar-btn primary" id="toolbar-finish-parking" disabled hidden>Cerrar y marcar</button>
+            <button type="button" class="toolbar-btn" id="deform-rectangle" hidden>Deformar polígono</button>
+            <button type="button" class="toolbar-btn primary" id="confirm-polygon-edit" hidden>Confirmar polígono</button>
+            <button type="button" class="toolbar-btn danger" id="toolbar-cancel-draw">Cancelar</button>
+          </div>
+        </div>
         <div id="map-status" class="map-status" role="status">Cargando mapa…</div>
         <div class="map-caption"><span class="live-dot"></span> Seleccioná capas para mostrar información geográfica</div>
       </div>
@@ -97,12 +136,57 @@
 
   <dialog id="facility-dialog" class="survey-dialog">
     <form id="facility-form">
-      <div class="dialog-heading"><div><p class="section-kicker">NUEVO REGISTRO</p><h2 id="dialog-title">Agregar ubicación</h2></div><button id="close-dialog" class="close-button" type="button" aria-label="Cerrar">×</button></div>
+      <div class="dialog-heading"><div><p class="section-kicker" id="dialog-kicker">NUEVO REGISTRO</p><h2 id="dialog-title">Agregar ubicación</h2></div><button id="close-dialog" class="close-button" type="button" aria-label="Cerrar">×</button></div>
       <p id="geometry-summary" class="geometry-summary"></p>
-      <label>Nombre o referencia<input id="facility-name" name="name" required maxlength="100" placeholder="Ej. Baño módulo 201"></label>
+      <div id="interpretation-card" class="interpretation-card" hidden>
+        <div class="interpretation-header">
+          <strong>Interpretación del polígono</strong>
+          <div class="interpretation-actions">
+            <button type="button" id="use-suggested-name" class="text-button" hidden>Usar nombre sugerido</button>
+            <button type="button" id="adjust-polygon" class="text-button">Ajustar polígono en mapa</button>
+          </div>
+        </div>
+        <ul id="interpretation-list" class="interpretation-list"></ul>
+        <p id="interpretation-warnings" class="interpretation-warnings" hidden></p>
+      </div>
+      <label>Nombre o referencia<input id="facility-name" name="name" required maxlength="100" placeholder="Ej. Parqueo Módulo 201"></label>
       <label>Recinto<select id="facility-site" name="site" required>
-        <option value="UV-13">Módulos · UV-13</option><option value="UV-32">Campus · UV-32</option><option value="FINOR">FINOR · Montero</option><option value="otro">Otro recinto (por validar)</option>
+        <option value="UV-13">Módulos · UV-13</option>
+        <option value="UV-32">Campus · UV-32</option>
+        <option value="FINOR">FINOR · Montero</option>
+        <option value="FICH">FICH · Camiri</option>
+        <option value="FIVC">FIVC · Vallegrande</option>
+        <option value="FINI">FINI · Yapacaní</option>
+        <option value="FAICHI">FAICHI · San Ignacio</option>
+        <option value="FINE">FINE · San Julián</option>
+        <option value="otro">Otro recinto (por validar)</option>
       </select></label>
+      <div id="parking-fields" class="parking-fields" hidden>
+        <div class="parking-fields-grid">
+          <label>Tipo de parqueo
+            <select id="facility-parking-type" name="parking_type">
+              <option value="unknown">Sin especificar</option>
+              <option value="cars">Autos</option>
+              <option value="mixed">Mixto (autos y motos)</option>
+              <option value="motorcycles">Motos</option>
+              <option value="bikes">Bicicletas</option>
+            </select>
+          </label>
+          <label>Capacidad (plazas)
+            <input id="facility-capacity" name="capacity" type="number" min="1" max="5000" step="1" placeholder="Opcional">
+          </label>
+        </div>
+        <label>Estado de verificación
+          <select id="facility-verification" name="verification">
+            <option value="No verificado en campo">Trazado en mapa (sin verificar en campo)</option>
+            <option value="Verificado en terreno">Verificado en terreno</option>
+          </select>
+        </label>
+        <div class="entrance-row">
+          <small id="entrance-summary" class="entrance-summary">Entrada: sin especificar</small>
+          <button type="button" id="pick-parking-entrance" class="text-button">Marcar entrada en mapa</button>
+        </div>
+      </div>
       <label>Accesibilidad<select id="facility-accessibility" name="accessibility"><option value="unknown">No verificada</option><option value="yes">Accesible</option><option value="no">No accesible</option></select></label>
       <label>Observaciones<textarea id="facility-notes" name="notes" rows="3" maxlength="300" placeholder="Solo información comprobada en campo"></textarea></label>
       <div class="dialog-actions"><button type="button" id="discard-facility" class="action-button secondary">Cancelar</button><button type="submit" class="action-button primary">Guardar registro</button></div>
@@ -112,7 +196,9 @@
   <script src="config.local.js"></script>
   <script src="survey-data.js"></script>
   <script src="routing.js"></script>
-  <script src="app.js"></script>
+  <script src="freehand.js"></script>
+  <script src="polygon-interpreter.js"></script>
+  <script src="app.js?v=polygon-deform-2"></script>
   <script>
     window.gm_authFailure = function () {
       const status = document.getElementById('map-status');

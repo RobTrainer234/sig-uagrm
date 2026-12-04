@@ -5,11 +5,20 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function createSurveyDataModule() {
   const CATEGORIES = new Set(['bathroom', 'parking']);
   const ACCESSIBILITY = new Set(['yes', 'no', 'unknown']);
+  const PARKING_TYPES = new Set(['cars', 'motorcycles', 'mixed', 'bikes', 'unknown']);
 
   function fail(message) { throw new Error(message); }
   function validPair(pair) {
     return Array.isArray(pair) && pair.length >= 2 && Number.isFinite(pair[0]) && Number.isFinite(pair[1]) &&
       pair[0] >= -180 && pair[0] <= 180 && pair[1] >= -90 && pair[1] <= 90;
+  }
+  function positiveFinite(value) {
+    const num = Number(value);
+    return Number.isFinite(num) && num > 0 ? num : null;
+  }
+  function positiveInt(value) {
+    const num = Number(value);
+    return Number.isInteger(num) && num > 0 ? num : null;
   }
   function normalizeGeometry(category, geometry) {
     if (!geometry || typeof geometry !== 'object') fail('A geometry is required.');
@@ -60,15 +69,44 @@
     });
     const dateFactory = options.dateFactory || (() => new Date().toISOString().slice(0, 10));
     const geometry = normalizeGeometry(input.category, input.geometry);
+    const id = typeof input.id === 'string' && input.id.trim() ? input.id.trim() : idFactory();
+    const properties = {
+      id,
+      category: input.category,
+      name,
+      site,
+      accessibility,
+      notes: String(input.notes || '').trim(),
+      survey_date: input.survey_date || dateFactory(),
+      source: typeof input.source === 'string' && input.source.trim() ? input.source.trim() : 'field-survey',
+      verification: typeof input.verification === 'string' && input.verification.trim() ? input.verification.trim() : 'field-survey'
+    };
+    if (input.category === 'parking') {
+      if (input.entrance_coordinates === null) {
+        // Explicitly omitted (e.g. remote map-drawn parking without verified entrance)
+      } else if (validPair(input.entrance_coordinates)) {
+        properties.entrance_coordinates = [input.entrance_coordinates[0], input.entrance_coordinates[1]];
+      } else {
+        properties.entrance_coordinates = [...geometry.coordinates[0][0]];
+      }
+      if (PARKING_TYPES.has(input.parking_type) && input.parking_type !== 'unknown') {
+        properties.parking_type = input.parking_type;
+      }
+      const capacity = positiveInt(input.capacity);
+      if (capacity !== null) properties.capacity = capacity;
+      const estimatedCapacity = positiveInt(input.estimated_capacity);
+      if (estimatedCapacity !== null) properties.estimated_capacity = estimatedCapacity;
+      const areaM2 = positiveFinite(input.area_m2);
+      if (areaM2 !== null) properties.area_m2 = Math.round(areaM2 * 10) / 10;
+      const perimeterM = positiveFinite(input.perimeter_m);
+      if (perimeterM !== null) properties.perimeter_m = Math.round(perimeterM * 10) / 10;
+      if (input.drawing_method === 'points' || input.drawing_method === 'freehand' || input.drawing_method === 'rectangle') {
+        properties.drawing_method = input.drawing_method;
+      }
+    }
     return validateFeature({
       type: 'Feature',
-      properties: {
-        id: idFactory(), category: input.category, name, site,
-        accessibility, notes: String(input.notes || '').trim(),
-        survey_date: input.survey_date || dateFactory(),
-        ...(input.category === 'parking' ? { entrance_coordinates: [...geometry.coordinates[0][0]] } : {}),
-        source: 'field-survey', verification: 'field-survey'
-      },
+      properties,
       geometry
     });
   }

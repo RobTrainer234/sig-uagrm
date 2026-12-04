@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Consulta SIG UAGRM</title><link rel="stylesheet" href="consulta.css"></head>
+<body>
+<main class="shell">
+<header class="hero"><div><p class="eyebrow">SIG UAGRM · VISTA DE CONSULTA</p><h1>Encontrá lo que necesitás en el campus</h1><p>Explorá edificios, baños y estacionamientos sin modificar el relevamiento.</p></div><div class="scope" id="scope">Cargando alcance de datos…</div></header>
+<section class="layout">
+<aside class="panel controls" aria-labelledby="filters-title"><h2 id="filters-title">Consultar</h2><label for="search">Edificio, facultad o servicio<input id="search" type="search" placeholder="Ej. Facultad de Ingeniería…"></label>
+<div class="chips" aria-label="Capas"><label><input id="layer-boundaries" type="checkbox" checked> Recintos</label><label><input id="layer-buildings" type="checkbox" checked> Edificios</label><label><input id="layer-labels" type="checkbox" checked> Nombres</label><label><input id="layer-pathways" type="checkbox"> Senderos</label><label><input id="layer-bathrooms" type="checkbox" checked> Baños</label><label><input id="layer-parking" type="checkbox" checked> Estacionamientos</label></div>
+<label for="access">Accesibilidad<select id="access"><option value="all">Todos los estados</option><option value="yes">Sí, accesible</option><option value="no">No accesible</option><option value="unknown">No verificada</option></select></label>
+<div class="actions"><button id="locate" class="primary" type="button">Usar mi ubicación</button><button id="interpret" type="button" hidden>Interpretar consulta</button></div><p class="hint" id="location-status">La ubicación solo se solicita al pulsar el botón. La distancia es aproximada en línea recta.</p>
+<section class="results" aria-labelledby="results-title">
+  <div class="results-head"><h2 id="results-title">Resultados</h2><span id="result-count"></span><button id="results-toggle" class="results-toggle" type="button" aria-controls="results-content" aria-expanded="true">Ocultar resultados</button></div>
+  <div id="results-content" class="results-content">
+    <p class="hint results-scope">Conteo de registros disponibles, no un total oficial.</p>
+    <div id="building-detail" class="building-detail" hidden></div>
+    <div id="results-list" class="results-list" aria-live="polite"></div>
+  </div>
+</section>
+</aside>
+<section class="map-card" aria-labelledby="map-title"><div class="map-heading"><h2 id="map-title">Mapa de consulta</h2><p class="hint" id="map-note">Elegí un edificio o servicio para ver sus datos. La asociación por contorno es referencial.</p></div><div id="map" role="application" aria-label="Mapa interactivo SIG de la UAGRM"></div><div id="map-status" class="hint" role="status">Preparando Google Maps…</div></section>
+</section>
+<footer>Consulta web de solo lectura · Los registros guardados no se comparten entre dispositivos. Verificá la accesibilidad y la ubicación en terreno.</footer>
+</main>
+<script src="config.local.js"></script><script src="survey-data.js"></script><script src="consulta-data.js"></script><script src="consulta.js"></script>
+</body></html>

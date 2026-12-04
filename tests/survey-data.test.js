@@ -54,6 +54,14 @@ test('merges imported records by id without mutating the prior collection', () =
   assert.equal(merged.features.find(item => item.properties.id === 'a').properties.name, 'Updated');
 });
 
+test('preserves the rectangle drawing method for saved parking areas', () => {
+  const feature = SurveyData.createFacility({
+    category: 'parking', name: 'Parqueo rectangular', site: 'UV-13', drawing_method: 'rectangle',
+    geometry: { type: 'Polygon', coordinates: [[[-63.2, -17.77], [-63.19, -17.77], [-63.19, -17.78], [-63.2, -17.78]]] }
+  }, options);
+  assert.equal(feature.properties.drawing_method, 'rectangle');
+});
+
 test('rejects invalid coordinates instead of accepting malformed field input', () => {
   assert.throws(() => SurveyData.createFacility({
     category: 'bathroom', name: 'Baño', site: 'UV-13',

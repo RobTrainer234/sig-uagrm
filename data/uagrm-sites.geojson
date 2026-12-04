@@ -1,0 +1,1088 @@
+{
+  "type": "FeatureCollection",
+  "name": "uagrm-sites",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "boundary",
+        "category": "boundary",
+        "site_id": "CAMPUS",
+        "source_stem": "campus_universitario",
+        "name": "Campus Universitario Central",
+        "sigla": "CAMPUS",
+        "municipality": "Santa Cruz de la Sierra",
+        "province": "Andrés Ibáñez",
+        "source": "OpenStreetMap way 165843591; contraste Bing Aerial y Google Satellite z19",
+        "verification": "VERIFICADO",
+        "method": "OSM verificado (poligono)",
+        "observation": "Geometria conservada de Fase 2. Bing y Esri concuerdan en 0.00 m y Google en 1.27 m (<3 m); G-E 4.86 m en z18 por desplazamiento de Esri.",
+        "dbf_fields": {
+          "Id": 0,
+          "NOMBRE": "Campus Universitario Central",
+          "SIGLA": "CAMPUS",
+          "MUNICIPIO": "Santa Cruz de la Sierra",
+          "PROVINCIA": "Andrés Ibáñez",
+          "SUPERFICIE": 119992.45,
+          "SUP_UTM20S": 119897.7,
+          "FUENTE": "OpenStreetMap way 165843591; contraste Bing Aerial y Google Satellite z19",
+          "ESTADO_VER": "VERIFICADO",
+          "METODO": "OSM verificado (poligono)",
+          "RESOL_MPX": 0.284,
+          "DESFASE_M": "G-B 1.27 m | B-E 0.00 m",
+          "DISCREP": "Coincide con bardas y accesos en Bing z19 y Google z19; separacion 49.60 m respecto a MODULOS sin superposicion",
+          "OBS": "Geometria conservada de Fase 2. Bing y Esri concuerdan en 0.00 m y Google en 1.27 m (<3 m); G-E 4.86 m en z18 por desplazamiento de Esri.",
+          "ID_SEDE": "CAMPUS"
+        },
+        "source_file": "campus_universitario.shp",
+        "coordinate_reference": "WGS 84 / EPSG:4326"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.193373399999984,
+              -17.779142599999943
+            ],
+            [
+              -63.19336889999994,
+              -17.77906489999998
+            ],
+            [
+              -63.19329929999998,
+              -17.778830099999936
+            ],
+            [
+              -63.19320719999996,
+              -17.778521599999976
+            ],
+            [
+              -63.193078499999956,
+              -17.778089199999954
+            ],
+            [
+              -63.19307769999995,
+              -17.778086599999938
+            ],
+            [
+              -63.192732699999965,
+              -17.776927199999932
+            ],
+            [
+              -63.19272089999998,
+              -17.776887399999964
+            ],
+            [
+              -63.19260439999994,
+              -17.776494999999954
+            ],
+            [
+              -63.192526499999985,
+              -17.776234199999976
+            ],
+            [
+              -63.192403799999965,
+              -17.775821899999983
+            ],
+            [
+              -63.19230709999994,
+              -17.77550229999997
+            ],
+            [
+              -63.19215909999997,
+              -17.775013199999933
+            ],
+            [
+              -63.19182379999995,
+              -17.775160299999982
+            ],
+            [
+              -63.191704699999946,
+              -17.775212599999975
+            ],
+            [
+              -63.19127199999997,
+              -17.775301799999966
+            ],
+            [
+              -63.19109539999994,
+              -17.775523799999974
+            ],
+            [
+              -63.191070699999955,
+              -17.77555499999994
+            ],
+            [
+              -63.19104859999999,
+              -17.775582699999973
+            ],
+            [
+              -63.19081859999994,
+              -17.77578669999997
+            ],
+            [
+              -63.190675699999986,
+              -17.77604759999997
+            ],
+            [
+              -63.190566099999955,
+              -17.776473899999928
+            ],
+            [
+              -63.190521899999965,
+              -17.776464499999975
+            ],
+            [
+              -63.19046629999997,
+              -17.776500299999952
+            ],
+            [
+              -63.190499999999986,
+              -17.77656769999993
+            ],
+            [
+              -63.190512799999965,
+              -17.776584699999944
+            ],
+            [
+              -63.19052749999997,
+              -17.776688899999954
+            ],
+            [
+              -63.190085599999975,
+              -17.777602499999944
+            ],
+            [
+              -63.19011459999996,
+              -17.77777509999993
+            ],
+            [
+              -63.19012219999996,
+              -17.77782019999995
+            ],
+            [
+              -63.19012759999998,
+              -17.777851899999973
+            ],
+            [
+              -63.190396299999975,
+              -17.77929649999993
+            ],
+            [
+              -63.190961999999956,
+              -17.77930159999994
+            ],
+            [
+              -63.191016099999956,
+              -17.77975329999998
+            ],
+            [
+              -63.191438199999936,
+              -17.77964849999995
+            ],
+            [
+              -63.191477599999985,
+              -17.779640099999938
+            ],
+            [
+              -63.191520099999934,
+              -17.779632899999967
+            ],
+            [
+              -63.192067099999974,
+              -17.77953999999994
+            ],
+            [
+              -63.19235329999998,
+              -17.77948609999993
+            ],
+            [
+              -63.193288199999984,
+              -17.779309799999965
+            ],
+            [
+              -63.193336699999975,
+              -17.779257599999937
+            ],
+            [
+              -63.19336589999995,
+              -17.779200299999957
+            ],
+            [
+              -63.193373399999984,
+              -17.779142599999943
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "boundary",
+        "category": "boundary",
+        "site_id": "MODULOS",
+        "source_stem": "modulos_universitarios",
+        "name": "Ciudad Universitaria - Módulos Universitarios",
+        "sigla": "MODULOS",
+        "municipality": "Santa Cruz de la Sierra",
+        "province": "Andrés Ibáñez",
+        "source": "OpenStreetMap relation 3366971 (parte 1); contraste Bing Aerial y Google z19",
+        "verification": "VERIFICADO",
+        "method": "OSM verificado (multipoligono, 1 parte)",
+        "observation": "Geometria conservada de Fase 2 (en Fase 2 se elimino el poligono duplicado de 119898 m2). Cumple precision <3 m en marco Bing/Google.",
+        "dbf_fields": {
+          "Id": 0,
+          "NOMBRE": "Ciudad Universitaria - Módulos Universitarios",
+          "SIGLA": "MODULOS",
+          "MUNICIPIO": "Santa Cruz de la Sierra",
+          "PROVINCIA": "Andrés Ibáñez",
+          "SUPERFICIE": 335555.39,
+          "SUP_UTM20S": 335290.58,
+          "FUENTE": "OpenStreetMap relation 3366971 (parte 1); contraste Bing Aerial y Google z19",
+          "ESTADO_VER": "VERIFICADO",
+          "METODO": "OSM verificado (multipoligono, 1 parte)",
+          "RESOL_MPX": 0.284,
+          "DESFASE_M": "G-B 1.27 m | B-E 0.00 m",
+          "DISCREP": "Coincide con muros perimetrales y Av. Busch en Bing z19 y Google z19 (<1.3 m entre Bing y Google); sin solapamiento con CAMPUS",
+          "OBS": "Geometria conservada de Fase 2 (en Fase 2 se elimino el poligono duplicado de 119898 m2). Cumple precision <3 m en marco Bing/Google.",
+          "ID_SEDE": "MODULOS"
+        },
+        "source_file": "modulos_universitarios.shp",
+        "coordinate_reference": "WGS 84 / EPSG:4326"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.19899549999997,
+              -17.772815299999934
+            ],
+            [
+              -63.198369999999954,
+              -17.77289319999994
+            ],
+            [
+              -63.19829169999997,
+              -17.772902899999963
+            ],
+            [
+              -63.197271899999976,
+              -17.773028499999953
+            ],
+            [
+              -63.197121599999946,
+              -17.77304849999996
+            ],
+            [
+              -63.19702509999996,
+              -17.77306049999993
+            ],
+            [
+              -63.19694919999995,
+              -17.773070899999937
+            ],
+            [
+              -63.19581519999997,
+              -17.773226799999975
+            ],
+            [
+              -63.19577469999996,
+              -17.773231799999962
+            ],
+            [
+              -63.19518619999997,
+              -17.773303399999975
+            ],
+            [
+              -63.194492099999934,
+              -17.773393299999952
+            ],
+            [
+              -63.19417979999997,
+              -17.773427599999934
+            ],
+            [
+              -63.19424799999996,
+              -17.773946099999932
+            ],
+            [
+              -63.19325679999997,
+              -17.773993899999937
+            ],
+            [
+              -63.193254399999944,
+              -17.77403039999996
+            ],
+            [
+              -63.193202499999984,
+              -17.774039999999957
+            ],
+            [
+              -63.193231899999944,
+              -17.77425059999996
+            ],
+            [
+              -63.193006699999955,
+              -17.774328899999944
+            ],
+            [
+              -63.192687099999944,
+              -17.773685799999953
+            ],
+            [
+              -63.19267019999995,
+              -17.773610599999927
+            ],
+            [
+              -63.19261249999994,
+              -17.77361689999998
+            ],
+            [
+              -63.19250939999995,
+              -17.77363619999994
+            ],
+            [
+              -63.19246419999996,
+              -17.77364799999998
+            ],
+            [
+              -63.19250359999995,
+              -17.773770499999955
+            ],
+            [
+              -63.19286869999996,
+              -17.774378199999944
+            ],
+            [
+              -63.19297199999994,
+              -17.774573199999963
+            ],
+            [
+              -63.19307139999995,
+              -17.77483579999995
+            ],
+            [
+              -63.19296149999997,
+              -17.77487739999998
+            ],
+            [
+              -63.192858799999954,
+              -17.775066599999946
+            ],
+            [
+              -63.192732399999954,
+              -17.775282499999946
+            ],
+            [
+              -63.19301989999997,
+              -17.776215199999967
+            ],
+            [
+              -63.19307279999998,
+              -17.776245999999958
+            ],
+            [
+              -63.193100399999935,
+              -17.776260799999932
+            ],
+            [
+              -63.19314099999997,
+              -17.776380399999937
+            ],
+            [
+              -63.193095899999946,
+              -17.776471799999968
+            ],
+            [
+              -63.19342659999995,
+              -17.777610399999958
+            ],
+            [
+              -63.19343749999996,
+              -17.777649099999962
+            ],
+            [
+              -63.193449199999975,
+              -17.77769559999996
+            ],
+            [
+              -63.193521799999985,
+              -17.777923999999928
+            ],
+            [
+              -63.19353239999998,
+              -17.777957999999956
+            ],
+            [
+              -63.193530899999985,
+              -17.777969999999982
+            ],
+            [
+              -63.19360139999998,
+              -17.778210999999942
+            ],
+            [
+              -63.194037599999945,
+              -17.778112199999953
+            ],
+            [
+              -63.19430879999999,
+              -17.779098199999964
+            ],
+            [
+              -63.19468839999996,
+              -17.779033699999957
+            ],
+            [
+              -63.19493699999998,
+              -17.778989699999954
+            ],
+            [
+              -63.195063699999935,
+              -17.778967199999954
+            ],
+            [
+              -63.19490899999994,
+              -17.778627399999948
+            ],
+            [
+              -63.19545279999994,
+              -17.778262299999938
+            ],
+            [
+              -63.195626499999946,
+              -17.778681199999937
+            ],
+            [
+              -63.195835099999954,
+              -17.778615199999933
+            ],
+            [
+              -63.19594979999994,
+              -17.77889369999997
+            ],
+            [
+              -63.19609699999995,
+              -17.778866999999934
+            ],
+            [
+              -63.19612159999997,
+              -17.778862999999944
+            ],
+            [
+              -63.19606189999996,
+              -17.77840189999995
+            ],
+            [
+              -63.19584039999995,
+              -17.777880099999948
+            ],
+            [
+              -63.196127399999966,
+              -17.777601699999934
+            ],
+            [
+              -63.196438299999954,
+              -17.778283099999953
+            ],
+            [
+              -63.196464499999934,
+              -17.778336699999954
+            ],
+            [
+              -63.196722199999954,
+              -17.77828429999994
+            ],
+            [
+              -63.19700679999994,
+              -17.77824819999995
+            ],
+            [
+              -63.19707589999996,
+              -17.778236499999934
+            ],
+            [
+              -63.19714159999995,
+              -17.778228599999977
+            ],
+            [
+              -63.19753529999997,
+              -17.778318199999944
+            ],
+            [
+              -63.19769249999996,
+              -17.778110699999957
+            ],
+            [
+              -63.19781339999997,
+              -17.77818709999997
+            ],
+            [
+              -63.198279499999956,
+              -17.777599299999963
+            ],
+            [
+              -63.19802519999996,
+              -17.77737959999996
+            ],
+            [
+              -63.19891179999996,
+              -17.77643749999993
+            ],
+            [
+              -63.19895329999997,
+              -17.774639699999966
+            ],
+            [
+              -63.19899549999997,
+              -17.772815299999934
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "boundary",
+        "category": "boundary",
+        "site_id": "FINOR",
+        "source_stem": "finor_montero",
+        "name": "Facultad Integral del Norte",
+        "sigla": "FINOR",
+        "municipality": "Montero",
+        "province": "Obispo Santistevan",
+        "source": "OSM way 1428319232 corregido sobre Bing Aerial z19 (contraste Google/Esri)",
+        "verification": "VERIFICADO",
+        "method": "OSM corregido sobre imagen z19",
+        "observation": "Tres fuentes concuerdan <2.9 m (Bing-Esri 0.29 m); cumple objetivo <=3 m respecto a la red vial y muros visibles.",
+        "dbf_fields": {
+          "Id": 0,
+          "NOMBRE": "Facultad Integral del Norte",
+          "SIGLA": "FINOR",
+          "MUNICIPIO": "Montero",
+          "PROVINCIA": "Obispo Santistevan",
+          "SUPERFICIE": 31609.66,
+          "SUP_UTM20S": 31585.01,
+          "FUENTE": "OSM way 1428319232 corregido sobre Bing Aerial z19 (contraste Google/Esri)",
+          "ESTADO_VER": "VERIFICADO",
+          "METODO": "OSM corregido sobre imagen z19",
+          "RESOL_MPX": 0.285,
+          "DESFASE_M": "B-E 0.29 m | G-B 2.28 m | G-E 2.81 m",
+          "DISCREP": "CORREGIDO borde NO (~4-5 m al norte sobre la barda real, despejando el edificio NO y el bloque principal sin invadir lotes vecinos)",
+          "OBS": "Tres fuentes concuerdan <2.9 m (Bing-Esri 0.29 m); cumple objetivo <=3 m respecto a la red vial y muros visibles.",
+          "ID_SEDE": "FINOR"
+        },
+        "source_file": "finor_montero.shp",
+        "coordinate_reference": "WGS 84 / EPSG:4326"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.26973259999994,
+              -17.338244199999963
+            ],
+            [
+              -63.26944559999998,
+              -17.338144399999976
+            ],
+            [
+              -63.269070099999965,
+              -17.338016299999936
+            ],
+            [
+              -63.26874019999997,
+              -17.337929299999928
+            ],
+            [
+              -63.26823859999996,
+              -17.33781659999994
+            ],
+            [
+              -63.26783629999994,
+              -17.33773469999994
+            ],
+            [
+              -63.267345399999954,
+              -17.33764249999996
+            ],
+            [
+              -63.26700209999996,
+              -17.338446499999975
+            ],
+            [
+              -63.26906199999996,
+              -17.339403999999945
+            ],
+            [
+              -63.26944559999998,
+              -17.338781899999958
+            ],
+            [
+              -63.26973259999994,
+              -17.338244199999963
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "boundary",
+        "category": "boundary",
+        "site_id": "FICH",
+        "source_stem": "fich_camiri",
+        "name": "Facultad Integral del Chaco",
+        "sigla": "FICH",
+        "municipality": "Camiri",
+        "province": "Cordillera",
+        "source": "OpenStreetMap way 292900117; contraste Google Satellite y Bing z19; Ley 2170",
+        "verification": "VERIFICADO",
+        "method": "OSM verificado (poligono)",
+        "observation": "Geometria OSM conservada y verificada a 0.281 m/px; transferencia historica YPFB-UAGRM respaldada por Ley N. 2170 (2001).",
+        "dbf_fields": {
+          "Id": 0,
+          "NOMBRE": "Facultad Integral del Chaco",
+          "SIGLA": "FICH",
+          "MUNICIPIO": "Camiri",
+          "PROVINCIA": "Cordillera",
+          "SUPERFICIE": 12747.05,
+          "SUP_UTM20S": 12737.81,
+          "FUENTE": "OpenStreetMap way 292900117; contraste Google Satellite y Bing z19; Ley 2170",
+          "ESTADO_VER": "VERIFICADO",
+          "METODO": "OSM verificado (poligono)",
+          "RESOL_MPX": 0.281,
+          "DESFASE_M": "G-B 1.25 m | G-E 1.77 m",
+          "DISCREP": "Coincide con calzada oeste, calles laterales y bardas en Google z19 (<2 m). Talud E arbolado (quebrada) con incertidumbre visual menor +-2-3 m",
+          "OBS": "Geometria OSM conservada y verificada a 0.281 m/px; transferencia historica YPFB-UAGRM respaldada por Ley N. 2170 (2001).",
+          "ID_SEDE": "FICH"
+        },
+        "source_file": "fich_camiri.shp",
+        "coordinate_reference": "WGS 84 / EPSG:4326"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.528175199999964,
+              -20.03174669999993
+            ],
+            [
+              -63.52765079999995,
+              -20.03201009999998
+            ],
+            [
+              -63.52761859999998,
+              -20.032141099999933
+            ],
+            [
+              -63.52758639999996,
+              -20.032327599999974
+            ],
+            [
+              -63.52756499999998,
+              -20.032398199999932
+            ],
+            [
+              -63.52754349999998,
+              -20.032730799999968
+            ],
+            [
+              -63.527634699999965,
+              -20.032750999999962
+            ],
+            [
+              -63.52757029999998,
+              -20.033113799999967
+            ],
+            [
+              -63.52751669999998,
+              -20.033154199999956
+            ],
+            [
+              -63.52750059999994,
+              -20.033259999999927
+            ],
+            [
+              -63.52742009999997,
+              -20.033315399999935
+            ],
+            [
+              -63.527409399999954,
+              -20.033426299999974
+            ],
+            [
+              -63.52750059999994,
+              -20.033506899999963
+            ],
+            [
+              -63.52750059999994,
+              -20.03388999999993
+            ],
+            [
+              -63.528026299999965,
+              -20.033915199999967
+            ],
+            [
+              -63.528175199999964,
+              -20.03174669999993
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "boundary",
+        "category": "boundary",
+        "site_id": "FIVC",
+        "source_stem": "fivc_vallegrande",
+        "name": "Facultad Integral de los Valles Cruceños",
+        "sigla": "FIVC",
+        "municipality": "Vallegrande",
+        "province": "Vallegrande",
+        "source": "OpenStreetMap relation 7913683 (anillo rellenado); contraste Google z19",
+        "verification": "VERIFICADO",
+        "method": "OSM verificado (anillo interior rellenado)",
+        "observation": "Predio principal verificado. Parcelas independientes de Albergue/Comedor al E cruzando Av. Cv 2do Anillo no se fusionan por separacion vial.",
+        "dbf_fields": {
+          "Id": 0,
+          "NOMBRE": "Facultad Integral de los Valles Cruceños",
+          "SIGLA": "FIVC",
+          "MUNICIPIO": "Vallegrande",
+          "PROVINCIA": "Vallegrande",
+          "SUPERFICIE": 43298.94,
+          "SUP_UTM20S": 43278.76,
+          "FUENTE": "OpenStreetMap relation 7913683 (anillo rellenado); contraste Google z19",
+          "ESTADO_VER": "VERIFICADO",
+          "METODO": "OSM verificado (anillo interior rellenado)",
+          "RESOL_MPX": 0.283,
+          "DESFASE_M": "G-E 2.56 m | B-E 3.13 m | G-B 4.57 m",
+          "DISCREP": "Coincide en ~1-2.5 m con bardas/cercos en Google z19 (Bing z19 desplazado 4.57 m NO). Se conserva relleno de cancha interior (6995 m2)",
+          "OBS": "Predio principal verificado. Parcelas independientes de Albergue/Comedor al E cruzando Av. Cv 2do Anillo no se fusionan por separacion vial.",
+          "ID_SEDE": "FIVC"
+        },
+        "source_file": "fivc_vallegrande.shp",
+        "coordinate_reference": "WGS 84 / EPSG:4326"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -64.10147719999998,
+              -18.487093499999958
+            ],
+            [
+              -64.10114309999994,
+              -18.487005199999942
+            ],
+            [
+              -64.10136999999997,
+              -18.486232799999982
+            ],
+            [
+              -64.10141599999997,
+              -18.486076199999957
+            ],
+            [
+              -64.10099889999998,
+              -18.485978899999964
+            ],
+            [
+              -64.10092659999998,
+              -18.485962899999947
+            ],
+            [
+              -64.10081589999999,
+              -18.48593829999993
+            ],
+            [
+              -64.09987139999998,
+              -18.485716399999944
+            ],
+            [
+              -64.09964959999996,
+              -18.487594499999943
+            ],
+            [
+              -64.09959429999998,
+              -18.488062699999944
+            ],
+            [
+              -64.10113499999994,
+              -18.488356299999964
+            ],
+            [
+              -64.10147719999998,
+              -18.487093499999958
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "boundary",
+        "category": "boundary",
+        "site_id": "FINI",
+        "source_stem": "fini_yapacani",
+        "name": "Facultad Integral de Ichilo",
+        "sigla": "FINI",
+        "municipality": "Yapacaní",
+        "province": "Ichilo",
+        "source": "OSM way 1384432603 corregido sobre Google Satellite z19; Leyes 478 y 479",
+        "verification": "VERIFICADO CON OBSERVACIONES",
+        "method": "OSM corregido sobre imagen z19",
+        "observation": "PENDIENTE: tramo SO bajo copa arborea en Area verde Arroyo Hondo (+-2-4 m) y divisoria SE exacta con Iglesia Maria Auxiliadora (Leyes 478/479 de 2013).",
+        "dbf_fields": {
+          "Id": 0,
+          "NOMBRE": "Facultad Integral de Ichilo",
+          "SIGLA": "FINI",
+          "MUNICIPIO": "Yapacaní",
+          "PROVINCIA": "Ichilo",
+          "SUPERFICIE": 27190.95,
+          "SUP_UTM20S": 27175.05,
+          "FUENTE": "OSM way 1384432603 corregido sobre Google Satellite z19; Leyes 478 y 479",
+          "ESTADO_VER": "VERIFICADO CON OBSERVACIONES",
+          "METODO": "OSM corregido sobre imagen z19",
+          "RESOL_MPX": 0.285,
+          "DESFASE_M": "G-E 0.90 m | B-E 2.91 m | G-B 4.35 m",
+          "DISCREP": "CORREGIDO desfase 5-15 m: borde NE retirado ~8 m fuera de Av. Santa Cruz; borde SO ampliado ~10-12 m incluyendo edificio techo naranja y galpon",
+          "OBS": "PENDIENTE: tramo SO bajo copa arborea en Area verde Arroyo Hondo (+-2-4 m) y divisoria SE exacta con Iglesia Maria Auxiliadora (Leyes 478/479 de 2013).",
+          "ID_SEDE": "FINI"
+        },
+        "source_file": "fini_yapacani.shp",
+        "coordinate_reference": "WGS 84 / EPSG:4326"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.87989219999997,
+              -17.395850399999972
+            ],
+            [
+              -63.87955159999996,
+              -17.395952799999975
+            ],
+            [
+              -63.879323599999964,
+              -17.39607559999996
+            ],
+            [
+              -63.87889439999998,
+              -17.396311099999934
+            ],
+            [
+              -63.878317799999934,
+              -17.396628499999963
+            ],
+            [
+              -63.87791539999995,
+              -17.39684859999994
+            ],
+            [
+              -63.877413899999965,
+              -17.397150599999975
+            ],
+            [
+              -63.877030299999944,
+              -17.39736309999995
+            ],
+            [
+              -63.87728509999994,
+              -17.397652299999947
+            ],
+            [
+              -63.87769279999998,
+              -17.397775099999933
+            ],
+            [
+              -63.878009299999974,
+              -17.397618999999963
+            ],
+            [
+              -63.87832579999997,
+              -17.39749869999997
+            ],
+            [
+              -63.878907899999945,
+              -17.397235099999932
+            ],
+            [
+              -63.87917609999994,
+              -17.397043099999962
+            ],
+            [
+              -63.88004779999994,
+              -17.396546599999965
+            ],
+            [
+              -63.88014169999997,
+              -17.396454399999982
+            ],
+            [
+              -63.87989219999997,
+              -17.395850399999972
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "boundary",
+        "category": "boundary",
+        "site_id": "FAICHI",
+        "source_stem": "faichi_san_ignacio",
+        "name": "Facultad Integral Chiquitana",
+        "sigla": "FAICHI",
+        "municipality": "San Ignacio de Velasco",
+        "province": "Velasco",
+        "source": "Digitalizado sobre Google Satellite z19; Ley N. 179 (Matricula 7.03.1.01.0003830)",
+        "verification": "VERIFICADO CON OBSERVACIONES",
+        "method": "Digitalizado sobre imagen satelital z19",
+        "observation": "PENDIENTE: borde E colindante con Plaza Universidad (250.33 m legales) sin muro continuo visible en imagen (+-3-4 m est. visual, acotado por Ley 179).",
+        "dbf_fields": {
+          "Id": 0,
+          "NOMBRE": "Facultad Integral Chiquitana",
+          "SIGLA": "FAICHI",
+          "MUNICIPIO": "San Ignacio de Velasco",
+          "PROVINCIA": "Velasco",
+          "SUPERFICIE": 40539.3,
+          "SUP_UTM20S": 40554.12,
+          "FUENTE": "Digitalizado sobre Google Satellite z19; Ley N. 179 (Matricula 7.03.1.01.0003830)",
+          "ESTADO_VER": "VERIFICADO CON OBSERVACIONES",
+          "METODO": "Digitalizado sobre imagen satelital z19",
+          "RESOL_MPX": 0.286,
+          "DESFASE_M": "G-E 0.64 m | Ley 179: 40923.62 m2",
+          "DISCREP": "AJUSTADO: se recorto ~15300 m2 de Plaza Universidad al E (55840 -> 40539 m2); concuerda <1% (-0.94%) en area y <1.9 m en lados con Ley 179 (UV 11 Mz 03)",
+          "OBS": "PENDIENTE: borde E colindante con Plaza Universidad (250.33 m legales) sin muro continuo visible en imagen (+-3-4 m est. visual, acotado por Ley 179).",
+          "ID_SEDE": "FAICHI"
+        },
+        "source_file": "faichi_san_ignacio.shp",
+        "coordinate_reference": "WGS 84 / EPSG:4326"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -60.96762479999995,
+              -16.38342199999994
+            ],
+            [
+              -60.96620859999996,
+              -16.38400869999998
+            ],
+            [
+              -60.96735119999994,
+              -16.385995299999934
+            ],
+            [
+              -60.96872989999997,
+              -16.38536229999994
+            ],
+            [
+              -60.96762479999995,
+              -16.38342199999994
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "boundary",
+        "category": "boundary",
+        "site_id": "FINE",
+        "source_stem": "fine_san_julian",
+        "name": "Facultad Integral del Noreste",
+        "sigla": "FINE",
+        "municipality": "San Julián",
+        "province": "Ñuflo de Chávez",
+        "source": "Digitalizado sobre Google Satellite z19; vias OSM y POI Google Maps UAGRM",
+        "verification": "VERIFICADO CON OBSERVACIONES",
+        "method": "Digitalizado sobre imagen satelital z19",
+        "observation": "PENDIENTE: (1) desfase inter-proveedor 5.5-8.2 m supera objetivo 3 m sin GNSS; (2) validar catastralmente si coliseo azul y parcelas NO integran el predio.",
+        "dbf_fields": {
+          "Id": 0,
+          "NOMBRE": "Facultad Integral del Noreste",
+          "SIGLA": "FINE",
+          "MUNICIPIO": "San Julián",
+          "PROVINCIA": "Ñuflo de Chávez",
+          "SUPERFICIE": 48937.36,
+          "SUP_UTM20S": 48900.18,
+          "FUENTE": "Digitalizado sobre Google Satellite z19; vias OSM y POI Google Maps UAGRM",
+          "ESTADO_VER": "VERIFICADO CON OBSERVACIONES",
+          "METODO": "Digitalizado sobre imagen satelital z19",
+          "RESOL_MPX": 0.286,
+          "DESFASE_M": "G-E 5.46 m | G-B 8.24 m | B-E 2.57 m",
+          "DISCREP": "DIGITALIZADO sobre Google z19 alineado a calles OSM y POI oficial (Barrio 6 de Agosto / Av. Marcelo Quiroga); desfase 5.5-8.2 m vs Esri/Bing",
+          "OBS": "PENDIENTE: (1) desfase inter-proveedor 5.5-8.2 m supera objetivo 3 m sin GNSS; (2) validar catastralmente si coliseo azul y parcelas NO integran el predio.",
+          "ID_SEDE": "FINE"
+        },
+        "source_file": "fine_san_julian.shp",
+        "coordinate_reference": "WGS 84 / EPSG:4326"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -62.622893799999986,
+              -16.908587799999964
+            ],
+            [
+              -62.62055219999996,
+              -16.909781099999975
+            ],
+            [
+              -62.62050929999998,
+              -16.909845299999972
+            ],
+            [
+              -62.62049849999994,
+              -16.911307999999963
+            ],
+            [
+              -62.62057359999994,
+              -16.91134139999997
+            ],
+            [
+              -62.62321829999996,
+              -16.91010959999994
+            ],
+            [
+              -62.62321289999994,
+              -16.91002489999994
+            ],
+            [
+              -62.622893799999986,
+              -16.908587799999964
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

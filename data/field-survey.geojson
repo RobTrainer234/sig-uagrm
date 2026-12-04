@@ -2,6 +2,302 @@
   "type": "FeatureCollection",
   "name": "UAGRM field-surveyed bathrooms and parking",
   "license": "Project team field data; add source/permission details before redistribution",
-  "notes": "Empty starter collection. Add only locations verified by the team; see README.md.",
-  "features": []
+  "notes": "Incluye dos baños, un perímetro de estacionamiento previo y cinco áreas de parqueo de Veterinaria en MODULOS. Los cinco grupos conservan el orden de grupo; #5 incluye un vértice aproximado del Plus Code 6RF3+QJ4 (57JR6RF3+QJ4), no GPS exacto. No se registran capacidad, acceso ni fecha de verificación para estos parqueos.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-cu-hombres-gps-01",
+        "codigo": "TEMP-SAN-001",
+        "category": "bathroom",
+        "uso_sanitario": "Hombres",
+        "name": "Baño de hombres",
+        "site": "UV-13",
+        "accessibility": "unknown",
+        "notes": "Punto compartido por el equipo mediante Google Maps. Facultad, edificio y piso no especificados.",
+        "source": "Punto compartido por el equipo mediante Google Maps",
+        "verification": "No verificado en campo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1951015,
+          -17.7764329
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-cu-mujeres-gps-01",
+        "codigo": "TEMP-SAN-002",
+        "category": "bathroom",
+        "uso_sanitario": "Mujeres",
+        "name": "Baño de mujeres",
+        "site": "UV-13",
+        "accessibility": "unknown",
+        "notes": "Punto compartido por el equipo mediante Google Maps. Facultad, edificio y piso no especificados.",
+        "source": "Punto compartido por el equipo mediante Google Maps",
+        "verification": "No verificado en campo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1950743,
+          -17.7764243
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-cu-parking-gps-01",
+        "codigo": "TEMP-PAR-001",
+        "category": "parking",
+        "name": "Estacionamiento de la facultad",
+        "site": "UV-13",
+        "accessibility": "unknown",
+        "notes": "Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.",
+        "source": "Perímetro compartido por el equipo mediante Google Maps",
+        "verification": "No verificado en campo"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1951582,
+              -17.7760776
+            ],
+            [
+              -63.1951199,
+              -17.7760626
+            ],
+            [
+              -63.19519,
+              -17.7765429
+            ],
+            [
+              -63.1952132,
+              -17.7765169
+            ],
+            [
+              -63.1951582,
+              -17.7760776
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-veterinaria-parking-01",
+        "codigo": "UAGRM-VET-PAR-001",
+        "category": "parking",
+        "name": "Parqueo Veterinaria 1",
+        "site": "UV-13",
+        "grupo": 1,
+        "accessibility": "unknown",
+        "notes": "Perímetro de parqueo de Veterinaria; coordenadas proporcionadas por el equipo. Sin capacidad, acceso ni fecha de verificación registrados.",
+        "source": "Coordenadas proporcionadas por el equipo",
+        "verification": "Orden de grupo conservado; perímetro revisado dentro de MODULOS"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1955095,
+              -17.7767722
+            ],
+            [
+              -63.1955206,
+              -17.777071
+            ],
+            [
+              -63.1955104,
+              -17.7771015
+            ],
+            [
+              -63.1954533,
+              -17.7767858
+            ],
+            [
+              -63.1955095,
+              -17.7767722
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-veterinaria-parking-02",
+        "codigo": "UAGRM-VET-PAR-002",
+        "category": "parking",
+        "name": "Parqueo Veterinaria 2",
+        "site": "UV-13",
+        "grupo": 2,
+        "accessibility": "unknown",
+        "notes": "Perímetro de parqueo de Veterinaria; coordenadas proporcionadas por el equipo. Sin capacidad, acceso ni fecha de verificación registrados.",
+        "source": "Coordenadas proporcionadas por el equipo",
+        "verification": "Orden de grupo conservado; perímetro revisado dentro de MODULOS"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1958265,
+              -17.7773787
+            ],
+            [
+              -63.1958532,
+              -17.7772878
+            ],
+            [
+              -63.1963454,
+              -17.7773223
+            ],
+            [
+              -63.1963235,
+              -17.7774732
+            ],
+            [
+              -63.1958265,
+              -17.7773787
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-veterinaria-parking-03",
+        "codigo": "UAGRM-VET-PAR-003",
+        "category": "parking",
+        "name": "Parqueo Veterinaria 3",
+        "site": "UV-13",
+        "grupo": 3,
+        "accessibility": "unknown",
+        "notes": "Perímetro de parqueo de Veterinaria; coordenadas proporcionadas por el equipo. Sin capacidad, acceso ni fecha de verificación registrados.",
+        "source": "Coordenadas proporcionadas por el equipo",
+        "verification": "Orden de grupo conservado; perímetro revisado dentro de MODULOS"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1946605,
+              -17.7773743
+            ],
+            [
+              -63.1947653,
+              -17.7772098
+            ],
+            [
+              -63.1947564,
+              -17.7772138
+            ],
+            [
+              -63.1946386,
+              -17.7773197
+            ],
+            [
+              -63.1946605,
+              -17.7773743
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-veterinaria-parking-04",
+        "codigo": "UAGRM-VET-PAR-004",
+        "category": "parking",
+        "name": "Parqueo Veterinaria 4",
+        "site": "UV-13",
+        "grupo": 4,
+        "accessibility": "unknown",
+        "notes": "Perímetro de parqueo de Veterinaria; coordenadas proporcionadas por el equipo. Sin capacidad, acceso ni fecha de verificación registrados.",
+        "source": "Coordenadas proporcionadas por el equipo",
+        "verification": "Orden de grupo conservado; perímetro revisado dentro de MODULOS"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1941924,
+              -17.7773195
+            ],
+            [
+              -63.1937462,
+              -17.777466
+            ],
+            [
+              -63.1936703,
+              -17.7770247
+            ],
+            [
+              -63.1942106,
+              -17.7769668
+            ],
+            [
+              -63.1941924,
+              -17.7773195
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-veterinaria-parking-05",
+        "codigo": "UAGRM-VET-PAR-005",
+        "category": "parking",
+        "name": "Parqueo Veterinaria 5",
+        "site": "UV-13",
+        "grupo": 5,
+        "accessibility": "unknown",
+        "notes": "Perímetro de parqueo de Veterinaria; coordenadas proporcionadas por el equipo. Sin capacidad, acceso ni fecha de verificación registrados. El cuarto vértice es un centro aproximado derivado del Plus Code abreviado 6RF3+QJ4 (código completo 57JR6RF3+QJ4), no un GPS exacto.",
+        "source": "Coordenadas proporcionadas por el equipo",
+        "verification": "Orden de grupo conservado; perímetro revisado dentro de MODULOS"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1970475,
+              -17.7762332
+            ],
+            [
+              -63.1976324,
+              -17.7767959
+            ],
+            [
+              -63.1976172,
+              -17.7761682
+            ],
+            [
+              -63.195921875,
+              -17.7756125
+            ],
+            [
+              -63.1970475,
+              -17.7762332
+            ]
+          ]
+        ]
+      }
+    }
+  ]
 }
