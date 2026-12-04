@@ -13,6 +13,8 @@ Prototipo web adaptable a celular para consultar el plano SIG de la UAGRM y leva
 
 Los perímetros y edificios de la GDB son fuente SIG UAGRM, pero no constituyen por sí solos un catastro oficial; validarlos con la universidad y en terreno antes de presentarlos como definitivos. Los senderos internos siguen siendo OSM y solo cubren UV-13/UV-32; no hay cobertura de rutas para las nuevas sedes. Como diagnóstico, los polígonos de Veterinaria intersectan o tocan huellas de edificios oficiales en los recuentos 6, 13, 9, 18 y 18 para los grupos 1–5 respectivamente; la geometría entregada por el equipo se conserva sin corregir y requiere revisión visual/catastral.
 
+La base incluye además 22 estacionamientos trazados sobre el mapa, sin verificación en campo. Si ya tenés un relevamiento guardado, podés ver la base actualizada desde una ventana privada. Para incorporarla a tu relevamiento, exportá primero un respaldo y después usá **Importar y combinar** con `data/field-survey.geojson`; se reemplazan los registros con IDs coincidentes.
+
 ## Configurar Google Maps
 
 1. En Google Cloud, habilitá **Maps JavaScript API** y configurá la facturación. Revisá los precios y límites gratuitos vigentes: <https://developers.google.com/maps/billing-and-pricing/pricing>.

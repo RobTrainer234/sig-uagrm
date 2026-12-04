@@ -7,6 +7,8 @@ const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'web', 'editor', 'index.html'), 'utf8');
 const app = fs.readFileSync(path.join(root, 'web', 'editor', 'app.js'), 'utf8');
+const seedParking = JSON.parse(fs.readFileSync(path.join(root, 'data', 'field-survey.geojson'), 'utf8'))
+  .features.filter(feature => feature.properties.category === 'parking');
 
 function makeElement(id, extra = {}) {
   const listeners = {};
@@ -339,11 +341,11 @@ test('loadAllData and selector clicks work with local startup stubs and retain s
   assert.ok(inventoryNames.includes('Baño de mujeres'));
   const bathrooms = added.filter(feature => feature.properties?.category === 'bathroom');
   const parking = added.filter(feature => feature.properties?.category === 'parking');
-  assert.equal(parking.length, 6);
+  assert.deepEqual(parking.map(feature => feature.properties.id), seedParking.map(feature => feature.properties.id));
   assert.equal(parking[0].properties.site, 'UV-13');
   assert.equal(Object.hasOwn(parking[0].properties, 'entrance_coordinates'), false);
   assert.match(parking[0].properties.notes, /entrada permanece sin especificar/);
-  assert.deepEqual(parking.slice(1).map(feature => feature.properties.name), [
+  assert.deepEqual(parking.filter(feature => feature.properties.id.startsWith('uagrm-veterinaria-parking-')).map(feature => feature.properties.name), [
     'Parqueo Veterinaria 1', 'Parqueo Veterinaria 2', 'Parqueo Veterinaria 3',
     'Parqueo Veterinaria 4', 'Parqueo Veterinaria 5'
   ]);
@@ -395,10 +397,11 @@ test('startup adds both seed batches to an existing survey once without overwrit
 
   let bathrooms = runtime.added.filter(feature => feature.properties?.category === 'bathroom');
   assert.equal(bathrooms.length, 2);
-  assert.equal(runtime.added.filter(feature => feature.properties?.category === 'parking').length, 6);
+  assert.equal(runtime.added.filter(feature => feature.properties?.category === 'parking').length, seedParking.length);
   assert.equal(bathrooms.filter(feature => feature.properties.id === 'uagrm-cu-hombres-gps-01').length, 1);
   assert.equal(bathrooms.find(feature => feature.properties.id === 'uagrm-cu-hombres-gps-01').properties.name, 'Baño editado');
-  assert.equal(runtime.elements.get('inventory-body').children.length, 7);
+  const visibleParkingCount = seedParking.filter(feature => feature.properties.id !== 'uagrm-veterinaria-parking-05').length;
+  assert.equal(runtime.elements.get('inventory-body').children.length, visibleParkingCount + 2);
   assert.equal(runtime.writes.length, 0);
 
   const femaleRow = runtime.elements.get('inventory-body').children.find(row => row.children[0]?.textContent === 'Baño de mujeres');
@@ -413,7 +416,7 @@ test('startup adds both seed batches to an existing survey once without overwrit
   bathrooms = reloaded.added.filter(feature => feature.properties?.category === 'bathroom');
   assert.equal(bathrooms.length, 1);
   assert.equal(bathrooms[0].properties.name, 'Baño editado');
-  assert.equal(reloaded.elements.get('inventory-body').children.length, 6);
+  assert.equal(reloaded.elements.get('inventory-body').children.length, visibleParkingCount + 1);
   assert.equal(new Set(reloaded.added.filter(feature => feature.properties?.id).map(feature => feature.properties.id)).size,
     reloaded.added.filter(feature => feature.properties?.id).length);
 });

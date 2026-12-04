@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "name": "UAGRM field-surveyed bathrooms and parking",
   "license": "Project team field data; add source/permission details before redistribution",
-  "notes": "Incluye dos baños, un perímetro de estacionamiento previo y cinco áreas de parqueo de Veterinaria en MODULOS. Los cinco grupos conservan el orden de grupo; #5 incluye un vértice aproximado del Plus Code 6RF3+QJ4 (57JR6RF3+QJ4), no GPS exacto. No se registran capacidad, acceso ni fecha de verificación para estos parqueos.",
+  "notes": "Incluye dos baños, un perímetro de estacionamiento previo, cinco áreas de parqueo de Veterinaria en MODULOS y 22 estacionamientos adicionales trazados sobre el mapa y no verificados en campo. Los cinco grupos de Veterinaria conservan el orden de grupo; #5 incluye un vértice aproximado del Plus Code 6RF3+QJ4 (57JR6RF3+QJ4), no GPS exacto. No se registran capacidad, acceso ni fecha de verificación para estos cinco parqueos.",
   "features": [
     {
       "type": "Feature",
@@ -298,6 +298,116 @@
           ]
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"01a07fe4-3b33-453d-a95d-87650f8e1288","category":"parking","name":"Parqueo general Modulos","site":"UV-13","accessibility":"yes","notes":"","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.19772343824925,-17.77624650032983],[-63.197108318533445,-17.77624650032983],[-63.197108318533445,-17.776886739594485],[-63.19772343824925,-17.776886739594485],[-63.19772343824925,-17.77624650032983]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"f987acd1-8058-4755-8084-17d90e10b6e7","category":"parking","name":"Estacionamiento de la facultad Medicina","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.19830363947162,-17.77544092389041],[-63.19785302819341,-17.77545719336317],[-63.197874486029235,-17.775912591688364],[-63.19833046156177,-17.775883644653405],[-63.19830363947162,-17.77544092389041]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"309cbaf0-ed88-403e-a34d-c0a6b38cd3c1","category":"parking","name":"Estacionamiento Edificio estacionamiento","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.1974910660132,-17.77620456872781],[-63.19738198945869,-17.77620456872781],[-63.19738198945869,-17.77624202956967],[-63.1974910660132,-17.77624202956967],[-63.1974910660132,-17.77620456872781]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"32d387a9-2975-4185-a787-1e6af7172fba","category":"parking","name":"Estacionamiento Medicina","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.197762164901874,-17.77576316940951],[-63.197707626706475,-17.775746141684664],[-63.19758424509179,-17.77601773352129],[-63.197630736660145,-17.776051788878622],[-63.197702262288445,-17.775903647970395],[-63.1977389191177,-17.775832131625915],[-63.197762164901874,-17.77576316940951]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"a007e8f4-b22d-42ff-9221-4ab2a9239c7e","category":"parking","name":"Estacionamiento Medicina","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.197749266034144,-17.774512633453117],[-63.197360345726985,-17.774531364091317],[-63.197359451548174,-17.77458585312092],[-63.19775641848238,-17.77456456835363],[-63.197749266034144,-17.774512633453117]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"91e0d0b7-6f0f-4cf9-8e5e-9a3ca1ac2005","category":"parking","name":"Estacionamiento Medicina","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.19884583640537,-17.774699870600212],[-63.19877431085892,-17.77470412755649],[-63.198797556561246,-17.775191973722357],[-63.1988699762865,-17.775178351483486],[-63.198862823756414,-17.774928894552296],[-63.19884583640537,-17.774699870600212]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"531fcd4b-ba14-4def-bb18-ef29c5278e18","category":"parking","name":"Estacionamiento Medicina","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.198935376893616,-17.77376146436499],[-63.19871007141822,-17.77376146436499],[-63.19871007141822,-17.77408026498112],[-63.198935376893616,-17.77408026498112],[-63.198935376893616,-17.77376146436499]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"364b47d0-59c1-48bc-9344-4d170547ec2f","category":"parking","name":"Estacionamiento de Post Grado","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.1982258536879,-17.773028316868782],[-63.1975329496651,-17.773119416506592],[-63.197545466695075,-17.773230098218292],[-63.197901306315245,-17.773185825549632],[-63.198244629151006,-17.7731466612192],[-63.1982258536879,-17.773028316868782]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"5abdd7f8-401e-49bf-94a3-050b3708b306","category":"parking","name":"Estacionamiento de Cs. Economicas","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.19594958059571,-17.77480570761757],[-63.19527545244529,-17.77487117156412],[-63.195313003371496,-17.77543308798868],[-63.19597819120719,-17.775373490854037],[-63.19594958059571,-17.77480570761757]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"8d593567-ee64-4dbe-a8b0-e463ffde1939","category":"parking","name":"Estacionamiento de Cs. Economicas","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.19589084253791,-17.775641340861284],[-63.1953508243471,-17.775675396329326],[-63.1953490363169,-17.775767345990463],[-63.1958890545077,-17.775733290539954],[-63.19589084253791,-17.775641340861284]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"a06c1b80-a862-4874-949a-d02ea33144e0","category":"parking","name":"Estacionamiento de F. Tecnologia","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.194784755090836,-17.774484120088914],[-63.19323980286197,-17.77460577593344],[-63.19324516728,-17.774690915045706],[-63.19478296706063,-17.774580234199643],[-63.194784755090836,-17.774484120088914]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"9e626c32-cbd6-458a-b384-ffe6d78aa7ed","category":"parking","name":"Estacionamiento de F. Tecnologia","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.194888467227315,-17.77437249464219],[-63.19328450623641,-17.77446785056656],[-63.193280929848584,-17.77456150360554],[-63.194888467227315,-17.77443890321965],[-63.194888467227315,-17.77437249464219]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"b3eec574-b2e5-40da-ad6a-c132a81419f6","category":"parking","name":"Estacionamiento de F. Tecnologia","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.193080223415826,-17.77501714252103],[-63.192745841467776,-17.775301506282215],[-63.19291035006908,-17.775861718570617],[-63.19334665628711,-17.77571528025042],[-63.193080223415826,-17.77501714252103]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"24a0bddb-3615-4f05-bb0f-b899c9561aba","category":"parking","name":"Estacionamiento de F. Tecnologia","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.194085157863164,-17.77571087218829],[-63.193893827008004,-17.77572789987753],[-63.19389561503821,-17.775833471779563],[-63.19408873408728,-17.775830066134738],[-63.194085157863164,-17.77571087218829]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"aea3dedd-3be5-4155-b080-ca244b869f31","category":"parking","name":"Estacionamiento Campus","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.1924125144898,-17.776954311851153],[-63.19203253482479,-17.77730167450354],[-63.192116577319354,-17.777372338895024],[-63.192501921402396,-17.77705903154539],[-63.1924125144898,-17.776954311851153]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"3b7b336f-7db8-4a26-9660-4c4fb40f70ea","category":"parking","name":"Estacionamiento Campus","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.192047739216875,-17.777164546242552],[-63.19175806064327,-17.77711857177734],[-63.19173660297115,-17.77728288789309],[-63.19201287049968,-17.777325456777636],[-63.192047739216875,-17.777164546242552]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"52a86aa5-3aae-4ea4-b80b-fd18f0c6c3a6","category":"parking","name":"Estacionamiento Campus","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.192385803926136,-17.776164393982164],[-63.19172240412065,-17.776041794695857],[-63.191677700746204,-17.776182273037726],[-63.192344676693956,-17.77632019712049],[-63.192385803926136,-17.776164393982164]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"c65e06b4-c9db-49c3-8fb9-0d60f24a3d03","category":"parking","name":"Estacionamiento Campus","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.19144763387763,-17.775778876903274],[-63.191191929842404,-17.77565542594045],[-63.19110431112372,-17.775835919708157],[-63.191334981099004,-17.775951708045614],[-63.19144763387763,-17.775778876903274]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"a30bd39b-4a01-4acf-9992-43fee29a728a","category":"parking","name":"Estacionamiento Campus","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.19131799382981,-17.77596192466117],[-63.19112040445967,-17.775874611158514],[-63.191195506312084,-17.77595038442234],[-63.1912348452685,-17.7760329687023],[-63.19120355293913,-17.776102782224534],[-63.19115437899805,-17.77617514987026],[-63.191206235148144,-17.776206651008334],[-63.19131799382981,-17.77596192466117]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"e961a585-7c6e-4111-82a5-d2d787cb2ba0","category":"parking","name":"Estacionamiento Campus","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.19137231809398,-17.778355111720977],[-63.191045088757875,-17.778321814993667],[-63.19105224120611,-17.778500603310256],[-63.191034359921815,-17.778589146081345],[-63.19089846111345,-17.778563604916865],[-63.190764350662704,-17.778532955514677],[-63.190758986244674,-17.778599362546117],[-63.1913562250036,-17.77869812164944],[-63.19137231809398,-17.778355111720977]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"0d09cd91-c8a0-44eb-8a2c-eecba21c9ee4","category":"parking","name":"Estacionamiento Campus","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.19234493630165,-17.779314011213756],[-63.191574248299275,-17.77929263387979],[-63.19156530749342,-17.779580396332936],[-63.19195512197939,-17.779537827907635],[-63.19235387710751,-17.77946801580538],[-63.19234493630165,-17.779314011213756]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id":"f7e46e0f-3c69-4817-9f09-729e9414a435","category":"parking","name":"Estacionamiento Campus","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
+      "geometry": {"type":"Polygon","coordinates":[[[-63.19174673379578,-17.775237294897096],[-63.19136407208546,-17.775305405902717],[-63.1912639361731,-17.775390544681713],[-63.19140519907208,-17.775456952880898],[-63.1916233521811,-17.775564227612076],[-63.19158222486706,-17.775654474584258],[-63.19159116567292,-17.77577026300029],[-63.19188799685847,-17.775668096708895],[-63.19174673379578,-17.775237294897096]]]}
     }
   ]
 }
