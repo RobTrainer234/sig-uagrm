@@ -1,26 +1,134 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Consulta SIG UAGRM</title><link rel="stylesheet" href="consulta.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Consulta SIG UAGRM</title>
+  <link rel="stylesheet" href="consulta.css">
+</head>
 <body>
 <main class="shell">
-<header class="hero"><div><p class="eyebrow">SIG UAGRM · VISTA DE CONSULTA</p><h1>Encontrá lo que necesitás en el campus</h1><p>Explorá edificios, baños y estacionamientos sin modificar el relevamiento.</p></div><div class="scope" id="scope">Cargando alcance de datos…</div></header>
-<section class="layout">
-<aside class="panel controls" aria-labelledby="filters-title"><h2 id="filters-title">Consultar</h2><label for="search">Edificio, facultad o servicio<input id="search" type="search" placeholder="Ej. Facultad de Ingeniería…"></label>
-<div class="chips" aria-label="Capas"><label><input id="layer-boundaries" type="checkbox" checked> Recintos</label><label><input id="layer-buildings" type="checkbox" checked> Edificios</label><label><input id="layer-labels" type="checkbox" checked> Nombres</label><label><input id="layer-pathways" type="checkbox"> Senderos</label><label><input id="layer-bathrooms" type="checkbox" checked> Baños</label><label><input id="layer-parking" type="checkbox" checked> Estacionamientos</label></div>
-<label for="access">Accesibilidad<select id="access"><option value="all">Todos los estados</option><option value="yes">Sí, accesible</option><option value="no">No accesible</option><option value="unknown">No verificada</option></select></label>
-<div class="actions"><button id="locate" class="primary" type="button">Usar mi ubicación</button><button id="interpret" type="button" hidden>Interpretar consulta</button></div><p class="hint" id="location-status">La ubicación solo se solicita al pulsar el botón. La distancia es aproximada en línea recta.</p>
-<section class="results" aria-labelledby="results-title">
-  <div class="results-head"><h2 id="results-title">Resultados</h2><span id="result-count"></span><button id="results-toggle" class="results-toggle" type="button" aria-controls="results-content" aria-expanded="true">Ocultar resultados</button></div>
-  <div id="results-content" class="results-content">
-    <p class="hint results-scope">Conteo de registros disponibles, no un total oficial.</p>
-    <div id="building-detail" class="building-detail" hidden></div>
-    <div id="results-list" class="results-list" aria-live="polite"></div>
-  </div>
-</section>
-</aside>
-<section class="map-card" aria-labelledby="map-title"><div class="map-heading"><h2 id="map-title">Mapa de consulta</h2><p class="hint" id="map-note">Elegí un edificio o servicio para ver sus datos. La asociación por contorno es referencial.</p></div><div id="map" role="application" aria-label="Mapa interactivo SIG de la UAGRM"></div><div id="map-status" class="hint" role="status">Preparando Google Maps…</div></section>
-</section>
-<footer>Consulta web de solo lectura · Los registros guardados no se comparten entre dispositivos. Verificá la accesibilidad y la ubicación en terreno.</footer>
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">SIG UAGRM · VISTA DE CONSULTA</p>
+      <h1>Encuentra servicios y edificios en el campus</h1>
+      <p>Explora baños, estacionamientos y rutas peatonales sin modificar el relevamiento.</p>
+    </div>
+    <div class="scope" id="scope">Cargando alcance de datos…</div>
+  </header>
+
+  <section class="layout">
+    <aside class="panel controls" aria-labelledby="filters-title">
+      <div class="panel-head">
+        <h2 id="filters-title">Consultar</h2>
+      </div>
+
+      <div class="category-tabs" role="group" aria-label="Categoría de servicio">
+        <button type="button" class="category-tab is-active" data-category="all" aria-pressed="true">Todos</button>
+        <button type="button" class="category-tab" data-category="bathroom" aria-pressed="false">Baños</button>
+        <button type="button" class="category-tab" data-category="parking" aria-pressed="false">Estacionamientos</button>
+      </div>
+
+      <form id="search-form" class="search-form" role="search">
+        <label class="search-field" for="search">Edificio, facultad o servicio</label>
+        <div class="search-box">
+          <input id="search" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-suggestions" placeholder="Ej. Facultad de Ingeniería, FICCT…">
+          <button id="search-submit" class="search-submit" type="submit" aria-label="Buscar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <ul id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Sugerencias de búsqueda" hidden></ul>
+        </div>
+      </form>
+
+      <div class="filter-grid">
+        <label for="site-filter">Recinto
+          <select id="site-filter">
+            <option value="all">Todos los recintos</option>
+            <option value="MODULOS">Módulos (UV-13)</option>
+            <option value="CAMPUS">Campus (UV-32)</option>
+            <option value="FINOR">FINOR · Montero</option>
+            <option value="FICH">FICH · Camiri</option>
+            <option value="FIVC">FIVC · Vallegrande</option>
+            <option value="FINI">FINI · Yapacaní</option>
+            <option value="FAICHI">FAICHI · San Ignacio</option>
+            <option value="FINE">FINE · San Julián</option>
+          </select>
+        </label>
+        <label for="access">Accesibilidad
+          <select id="access">
+            <option value="all">Todos los estados</option>
+            <option value="yes">Sí, accesible</option>
+            <option value="no">No accesible</option>
+            <option value="unknown">No verificada</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="locate" class="primary" type="button">Usar mi ubicación</button>
+        <button id="pick-origin" class="secondary" type="button" aria-pressed="false">Elegir inicio en mapa</button>
+        <button id="clear-route" class="ghost" type="button" hidden>Quitar ruta</button>
+        <button id="interpret" class="secondary" type="button" hidden>Interpretar consulta</button>
+      </div>
+      <p class="hint status-banner" id="location-status" role="status" aria-live="polite">La ubicación solo se solicita al pulsar «Usar mi ubicación». También puedes elegir tu punto de partida en el mapa.</p>
+
+      <details class="layers-group">
+        <summary>Capas visibles en el mapa</summary>
+        <div class="chips" aria-label="Capas">
+          <label><input id="layer-boundaries" type="checkbox" checked> Recintos</label>
+          <label><input id="layer-buildings" type="checkbox" checked> Edificios</label>
+          <label><input id="layer-labels" type="checkbox" checked> Nombres</label>
+          <label><input id="layer-pathways" type="checkbox"> Senderos</label>
+          <label><input id="layer-bathrooms" type="checkbox" checked> Baños</label>
+          <label><input id="layer-parking" type="checkbox" checked> Estacionamientos</label>
+        </div>
+      </details>
+
+      <section id="results" class="results" aria-labelledby="results-title">
+        <div class="results-head">
+          <h2 id="results-title">Resultados</h2>
+          <span id="result-count"></span>
+          <button id="results-toggle" class="results-toggle" type="button" aria-controls="results-content" aria-expanded="true">Ocultar resultados</button>
+        </div>
+        <div id="results-content" class="results-content">
+          <p class="hint results-scope">Conteo de registros disponibles, no un total oficial.</p>
+          <div id="building-detail" class="building-detail" hidden></div>
+          <div id="results-list" class="results-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </aside>
+    <section class="map-card" aria-labelledby="map-title">
+      <div class="map-heading">
+        <h2 id="map-title">Mapa de consulta</h2>
+        <p class="hint" id="map-note">Selecciona un edificio o servicio para ver sus datos y trazar una ruta peatonal.</p>
+      </div>
+      <div class="map-stage">
+        <div id="map" role="application" aria-label="Mapa interactivo SIG de la UAGRM"></div>
+        <div id="basemap-switcher" class="basemap-switcher" role="group" aria-label="Fondo del mapa">
+          <button type="button" class="basemap-btn is-active" data-basemap="gis" aria-pressed="true">Capas SIG</button>
+          <button type="button" class="basemap-btn" data-basemap="roadmap" aria-pressed="false">Calles</button>
+          <button type="button" class="basemap-btn" data-basemap="satellite" aria-pressed="false">Satélite</button>
+        </div>
+        <div class="map-legend" aria-label="Leyenda del mapa">
+          <span class="legend-item"><span class="legend-swatch is-bathroom" aria-hidden="true"></span>Baño</span>
+          <span class="legend-item"><span class="legend-swatch is-parking" aria-hidden="true"></span>Parqueo</span>
+          <span class="legend-item"><span class="legend-swatch is-building" aria-hidden="true"></span>Edificio</span>
+          <span class="legend-item"><span class="legend-swatch is-route" aria-hidden="true"></span>Ruta peatonal</span>
+        </div>
+      </div>
+      <div id="map-status" class="hint map-status" role="status">Preparando Google Maps…</div>
+    </section>
+  </section>
+
+  <footer>Consulta web de solo lectura · Los registros guardados no se comparten entre dispositivos. Verifica la accesibilidad y el recorrido en terreno.</footer>
 </main>
-<script src="config.local.js"></script><script src="survey-data.js?v=bathroom-floors-2"></script><script src="consulta-data.js"></script><script src="consulta.js?v=bathroom-floors-2"></script>
-</body></html>
+<script src="config.local.js"></script>
+<script src="survey-data.js?v=bathroom-floors-2"></script>
+<script src="routing.js"></script>
+<script src="consulta-data.js"></script>
+<script src="consulta.js?v=consulta-routing-1"></script>
+</body>
+</html>
