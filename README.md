@@ -40,6 +40,20 @@ cp config.example.js config.local.js
 python server.py
 ```
 
+La organización rápida del clon es:
+
+```text
+web/
+├── editor/   # index.html, styles.css y app.js
+├── consulta/ # consulta.html, consulta.css, consulta.js y consulta-data.js
+└── shared/   # survey-data.js, routing.js, freehand.js y polygon-interpreter.js
+data/         # GeoJSON derivados publicados
+server.py     # servidor loopback con manifiesto explícito
+scripts/      # conversiones y herramientas
+tests/        # pruebas Node y Python
+```
+Los nombres HTTP históricos se mantienen: `/` y `/consulta.html` siguen siendo las entradas, y los scripts/estilos continúan solicitándose con sus nombres públicos anteriores. `server.py` los mapea al árbol `web/` sin servir directorios genéricos.
+
 Abrí [Consulta web](http://localhost:8765/consulta.html) para buscar servicios, o [Relevamiento](http://localhost:8765/) para editar tus datos. También podés usar [Consulta en 127.0.0.1](http://127.0.0.1:8765/consulta.html) y [Relevamiento en 127.0.0.1](http://127.0.0.1:8765/). Usá el mismo host en ambos para conservar los registros de ese navegador. El servidor escucha solo en esta computadora; no publica los relevamientos ni los sincroniza con otros dispositivos.
 
 Si vas a configurar GPT de forma opcional, consultá [Servidor local y clave privada](docs/consulta-servidor.md). No sirvas la raíz del proyecto con un servidor estático genérico: `server.py` limita los archivos publicados y no expone el archivo de credenciales.
@@ -88,5 +102,5 @@ python -m unittest tests/test_uagrm_sites.py
 node --test tests/site-selector.test.js
 node --test tests/survey-data.test.js
 node --test tests/routing.test.js
-node --check app.js
+node --check web/editor/app.js
 ```

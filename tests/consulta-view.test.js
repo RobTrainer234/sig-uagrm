@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const html = fs.readFileSync('consulta.html', 'utf8');
-const js = fs.readFileSync('consulta.js', 'utf8');
+const html = fs.readFileSync('web/consulta/consulta.html', 'utf8');
+const js = fs.readFileSync('web/consulta/consulta.js', 'utf8');
 
 test('consultation view is read-only and uses safe DOM APIs', () => {
   assert.match(html, /lang="es"/);
@@ -19,7 +19,7 @@ test('the map-and-results artboard uses a 380px desktop sidebar and keeps the ma
   assert.match(sidebar, /id="results-list"/);
   assert.doesNotMatch(sidebar, /id="map"/);
   assert.match(html, /<\/aside>\s*<section class="map-card"/);
-  assert.match(fs.readFileSync('consulta.css', 'utf8'), /grid-template-columns:\s*380px/);
+  assert.match(fs.readFileSync('web/consulta/consulta.css', 'utf8'), /grid-template-columns:\s*380px/);
 });
 
 test('mobile consultation exposes a keyboard-accessible collapsible results sheet', () => {
@@ -27,11 +27,11 @@ test('mobile consultation exposes a keyboard-accessible collapsible results shee
   assert.match(html, /id="results-content"/);
   assert.match(js, /results-toggle/);
   assert.match(js, /aria-expanded/);
-  assert.match(fs.readFileSync('consulta.css', 'utf8'), /\.results\.is-collapsed/);
+  assert.match(fs.readFileSync('web/consulta/consulta.css', 'utf8'), /\.results\.is-collapsed/);
 });
 
 test('consultation surfaces use local design tokens without external font or UI dependencies', () => {
-  const css = fs.readFileSync('consulta.css', 'utf8');
+  const css = fs.readFileSync('web/consulta/consulta.css', 'utf8');
   assert.match(css, /--primary:\s*#005440/i);
   assert.match(css, /--secondary:\s*#a73918/i);
   assert.match(css, /Manrope.*system-ui|system-ui.*Manrope/i);

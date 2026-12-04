@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const ConsultaData = require('../consulta-data.js');
+const ConsultaData = require('../web/consulta/consulta-data.js');
 
 const building = { type: 'Feature', properties: { building_id: 'FICCT-1', name: 'Facultad de Ingeniería en Ciencias de la Computación y Telecomunicaciones' }, geometry: { type: 'Polygon', coordinates: [[[-63.2, -17.78], [-63.19, -17.78], [-63.19, -17.77], [-63.2, -17.77], [-63.2, -17.78]]] } };
 const bathroom = (id, coords, accessibility = 'unknown') => ({ type: 'Feature', properties: { id, category: 'bathroom', name: id, site: 'MODULOS', accessibility }, geometry: { type: 'Point', coordinates: coords } });

@@ -1,4 +1,5 @@
 import json
+import shutil
 import threading
 import unittest
 from http.client import HTTPConnection
@@ -13,10 +14,14 @@ class ConsultaServerHTTPTests(unittest.TestCase):
     def setUp(self):
         self.temp = TemporaryDirectory()
         root = Path(self.temp.name)
-        for name in server.STATIC_ALLOWLIST | server.DATA_ALLOWLIST:
+        for name in server.STATIC_ALLOWLIST:
+            path = root / server.STATIC_MANIFEST[name]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(name, encoding='utf-8')
+        for name in server.DATA_ALLOWLIST:
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text('{}' if path.suffix == '.json' else name, encoding='utf-8')
+            path.write_text('{}', encoding='utf-8')
         self.root = root
         self.server = server.create_server('127.0.0.1', 0, root=root)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
@@ -36,6 +41,16 @@ class ConsultaServerHTTPTests(unittest.TestCase):
         payload = response.read()
         connection.close()
         return response.status, dict(response.getheaders()), payload
+
+    def test_legacy_urls_resolve_to_the_organized_layout(self):
+        self.assertEqual(server.STATIC_MANIFEST['index.html'], 'web/editor/index.html')
+        self.assertEqual(server.STATIC_MANIFEST['consulta.html'], 'web/consulta/consulta.html')
+        self.assertEqual(server.STATIC_MANIFEST['survey-data.js'], 'web/shared/survey-data.js')
+        for url_name, relative_path in server.STATIC_MANIFEST.items():
+            self.assertTrue((self.root / relative_path).is_file(), relative_path)
+            status, _, payload = self.request('GET', '/' + url_name)
+            self.assertEqual(status, 200, url_name)
+            self.assertEqual(payload.decode(), url_name)
 
     def test_root_is_the_same_editor_asset_as_index(self):
         root_status, _, root_payload = self.request('GET', '/')
@@ -58,10 +73,23 @@ class ConsultaServerHTTPTests(unittest.TestCase):
     def test_allowlisted_symlink_to_private_in_root_file_is_not_served(self):
         private = self.root / 'private-fixture.txt'
         private.write_text('synthetic private fixture', encoding='utf-8')
-        allowed = self.root / 'index.html'
+        allowed = self.root / server.STATIC_MANIFEST['index.html']
         allowed.unlink()
         try:
             allowed.symlink_to(private)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest(f'symlink unavailable: {error}')
+        status, _, _ = self.request('GET', '/index.html')
+        self.assertEqual(status, 404)
+
+    def test_allowlisted_symlink_component_to_private_directory_is_not_served(self):
+        private = self.root / 'private-web'
+        private.mkdir()
+        (private / 'index.html').write_text('private component target', encoding='utf-8')
+        editor = self.root / 'web' / 'editor'
+        shutil.rmtree(editor)
+        try:
+            editor.symlink_to(private, target_is_directory=True)
         except (OSError, NotImplementedError) as error:
             self.skipTest(f'symlink unavailable: {error}')
         status, _, _ = self.request('GET', '/index.html')

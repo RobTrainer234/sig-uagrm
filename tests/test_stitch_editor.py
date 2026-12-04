@@ -2,12 +2,13 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+EDITOR = ROOT / "web" / "editor"
 
 
 class StitchEditorStructure(unittest.TestCase):
     def test_editor_identity_public_link_and_critical_controls_remain(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
-        css = (ROOT / "styles.css").read_text(encoding="utf-8")
+        html = (EDITOR / "index.html").read_text(encoding="utf-8")
+        css = (EDITOR / "styles.css").read_text(encoding="utf-8")
 
         self.assertIn("EDITOR DE RELEVAMIENTO", html)
         self.assertIn("Editor SIG UAGRM", html)

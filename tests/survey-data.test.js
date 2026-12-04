@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const SurveyData = require('../survey-data.js');
+const SurveyData = require('../web/shared/survey-data.js');
 
 const options = { idFactory: () => 'survey-1', dateFactory: () => '2026-10-01' };
 

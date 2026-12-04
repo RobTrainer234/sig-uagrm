@@ -6,7 +6,17 @@ El servidor genérico de archivos estático debe reemplazarse por `server.py`. A
 python server.py
 ```
 
-Escucha únicamente en `127.0.0.1:8765` y conserva el editor en `/`. La lista de recursos y los seis GeoJSON publicados están codificados en `server.py`; no hay listado de directorios. El servidor rechaza hosts ajenos, traversal (incluido codificado en la consulta), dotfiles, rutas de `levantamiento`, `docs`, `scripts` y `tests`, y escapes mediante symlink.
+Escucha únicamente en `127.0.0.1:8765` y conserva el editor en `/`. La organización del clon separa las vistas web:
+
+```text
+web/editor/   index.html · styles.css · app.js
+web/consulta/ consulta.html · consulta.css · consulta.js · consulta-data.js
+web/shared/   survey-data.js · routing.js · freehand.js · polygon-interpreter.js
+data/         GeoJSON derivados
+server.py     manifiesto URL → ruta física
+```
+
+La lista de recursos y los seis GeoJSON publicados están codificados en `server.py`; no hay listado de directorios. Los nombres públicos heredados (`/index.html`, `/consulta.html`, `/app.js`, etc.) se conservan mediante un manifiesto explícito que apunta a `web/`; no se cambia el origen, `localStorage` ni el comportamiento de `/` y `/consulta.html`. El servidor rechaza hosts ajenos, traversal (incluido codificado en la consulta), dotfiles, rutas de `levantamiento`, `docs`, `scripts` y `tests`, y escapes mediante symlink. Se valida cada componente resuelto, por lo que una carpeta o archivo symlink tampoco puede apuntar a material privado o fuera del repositorio.
 
 ## GPT privado opcional
 

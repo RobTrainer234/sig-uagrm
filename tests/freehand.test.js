@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const Freehand = require('../freehand.js');
+const Freehand = require('../web/shared/freehand.js');
 
 test('freehand closes a sampled contour and rejects degenerate strokes', () => {
   const stroke = Freehand.finishStroke([

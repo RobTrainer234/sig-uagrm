@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
-const appCode = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const appCode = fs.readFileSync(path.join(root, 'web', 'editor', 'app.js'), 'utf8');
 
 function makeElement(id, extra = {}) {
   const listeners = {};
@@ -112,9 +112,9 @@ function makeParkingRuntime() {
         SymbolPath: { CIRCLE: 0 }
       }
     },
-    SurveyData: require(path.join(root, 'survey-data.js')),
-    Freehand: require(path.join(root, 'freehand.js')),
-    PolygonInterpreter: require(path.join(root, 'polygon-interpreter.js')),
+    SurveyData: require(path.join(root, 'web', 'shared', 'survey-data.js')),
+    Freehand: require(path.join(root, 'web', 'shared', 'freehand.js')),
+    PolygonInterpreter: require(path.join(root, 'web', 'shared', 'polygon-interpreter.js')),
     window: {},
     crypto: { randomUUID: () => 'parking-vm-1' }
   };

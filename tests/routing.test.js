@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const Routing = require('../routing.js');
+const Routing = require('../web/shared/routing.js');
 
 const paths = {
   type: 'FeatureCollection',

@@ -2,8 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const PolygonInterpreter = require('../polygon-interpreter.js');
-const SurveyData = require('../survey-data.js');
+const PolygonInterpreter = require('../web/shared/polygon-interpreter.js');
+const SurveyData = require('../web/shared/survey-data.js');
 
 const root = path.join(__dirname, '..');
 const sites = JSON.parse(fs.readFileSync(path.join(root, 'data/uagrm-sites.geojson'), 'utf8')).features;

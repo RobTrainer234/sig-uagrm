@@ -5,8 +5,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'web', 'editor', 'index.html'), 'utf8');
+const app = fs.readFileSync(path.join(root, 'web', 'editor', 'app.js'), 'utf8');
 
 function makeElement(id, extra = {}) {
   const listeners = {};
@@ -84,7 +84,7 @@ function makeRuntime(savedSurvey = null, projectionReady = true, projectionFailu
     confirm() { return true; },
     document: { getElementById(id) { return elements.get(id) || makeElement(id); }, querySelectorAll(selector) { return selector === '.site-button' ? sites : []; }, createElement() { const element = makeElement(`created-${created.length}`); created.push(element); return element; }, createElementNS(namespaceURI, tagName) { const element = makeElement(`created-${created.length}`, { namespaceURI, tagName }); created.push(element); return element; } },
     google: { maps: { LatLngBounds: boundsClass, Map: function () { return map; }, MapTypeId: { ROADMAP: 'roadmap', SATELLITE: 'satellite' }, InfoWindow: function () {}, OverlayView, Point: function (x, y) { this.x = x; this.y = y; }, Marker: function () {}, Polygon: function (options) { Object.assign(this, options); this.setMap = function () {}; }, Polyline: function () {}, Rectangle: function (options) { Object.assign(this, options); this.listeners = {}; this.addListener = (name, handler) => { this.listeners[name] = handler; }; this.getBounds = () => ({ getSouthWest: () => ({ lat: () => this.bounds.south, lng: () => this.bounds.west }), getNorthEast: () => ({ lat: () => this.bounds.north, lng: () => this.bounds.east }) }); this.setMap = function () {}; }, SymbolPath: { CIRCLE: 0 } } },
-    SurveyData: require(path.join(root, 'survey-data.js')), Freehand: require(path.join(root, 'freehand.js')),
+    SurveyData: require(path.join(root, 'web', 'shared', 'survey-data.js')), Freehand: require(path.join(root, 'web', 'shared', 'freehand.js')),
     window: {}, crypto: { randomUUID: () => 'test-id' }
   };
   context.window = context;

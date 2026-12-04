@@ -17,11 +17,24 @@ from typing import Any
 from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
 
-STATIC_ALLOWLIST = frozenset({
-    'index.html', 'styles.css', 'app.js', 'config.local.js', 'survey-data.js',
-    'routing.js', 'freehand.js', 'polygon-interpreter.js', 'consulta.html',
-    'consulta.css', 'consulta.js', 'consulta-data.js',
-})
+# Public URL names remain stable while the browser assets live under web/.
+# Keep this manifest explicit: the server must never become a generic directory
+# server, and config.local.js remains an optional root-level local file.
+STATIC_MANIFEST = {
+    'index.html': 'web/editor/index.html',
+    'styles.css': 'web/editor/styles.css',
+    'app.js': 'web/editor/app.js',
+    'config.local.js': 'config.local.js',
+    'survey-data.js': 'web/shared/survey-data.js',
+    'routing.js': 'web/shared/routing.js',
+    'freehand.js': 'web/shared/freehand.js',
+    'polygon-interpreter.js': 'web/shared/polygon-interpreter.js',
+    'consulta.html': 'web/consulta/consulta.html',
+    'consulta.css': 'web/consulta/consulta.css',
+    'consulta.js': 'web/consulta/consulta.js',
+    'consulta-data.js': 'web/consulta/consulta-data.js',
+}
+STATIC_ALLOWLIST = frozenset(STATIC_MANIFEST)
 DATA_ALLOWLIST = frozenset({
     'data/uagrm-campus.geojson', 'data/uagrm-other-sites.geojson',
     'data/uagrm-pathways.geojson', 'data/field-survey.geojson',
@@ -148,13 +161,17 @@ class ConsultaHandler(BaseHTTPRequestHandler):
         if relative not in STATIC_ALLOWLIST and relative not in DATA_ALLOWLIST:
             self._send(404, b'not found')
             return
-        requested = self.server.root / relative
+        mapped = STATIC_MANIFEST.get(relative, relative if relative in DATA_ALLOWLIST else None)
+        if mapped is None:
+            self._send(404, b'not found')
+            return
+        requested = self.server.root / mapped
         try:
-            # Every component must be the literal allowlisted path. Resolving
-            # only for containment would still serve an in-root private file
-            # through an allowlisted symlink.
+            # Check every component, including the mapped path, before reading.
+            # This rejects aliases to private material even when they resolve
+            # inside the repository; containment alone is not sufficient.
             current = self.server.root
-            for component in Path(relative).parts:
+            for component in Path(mapped).parts:
                 current = current / component
                 if current.is_symlink():
                     raise OSError('symlink is not an allowlisted file')
