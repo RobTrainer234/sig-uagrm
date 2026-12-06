@@ -22,6 +22,8 @@ La lista de recursos y los seis GeoJSON publicados están codificados en `server
 
 La configuración del navegador solo recibe `{ "gptEnabled": true|false }`. La clave se lee únicamente en el servidor desde `OPENAI_API_KEY` o desde el archivo local `.env`; nunca se imprime ni se entrega al navegador. Usa un endpoint HTTPS oficial fijo y límites de tiempo, tamaño, concurrencia, tasa y respuesta.
 
+El modelo predeterminado es `gpt-6-luna`. Para usar otro modelo compatible con Chat Completions, configura `OPENAI_MODEL` como variable de entorno del proceso antes de iniciar el servidor.
+
 No se distribuye un archivo de credenciales. Con el servidor seguro en uso, creá un archivo local llamado `.env` junto a `server.py`, escribí lo siguiente y pegá tu clave después del signo igual. No compartas el archivo, no pegues la clave en el chat y reiniciá `server.py` al terminar.
 
 ```dotenv

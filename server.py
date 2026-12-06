@@ -43,7 +43,7 @@ DATA_ALLOWLIST = frozenset({
 MAX_BODY_BYTES = 4096
 MAX_REPLY_CHARS = 1200
 OPENAI_ENDPOINT = 'https://api.openai.com/v1/chat/completions'
-DEFAULT_MODEL = 'gpt-4o-mini'
+DEFAULT_MODEL = 'gpt-6-luna'
 REQUEST_TIMEOUT_SECONDS = 8
 MAX_CONCURRENT_GPT = 4
 RATE_LIMIT = 20
@@ -64,11 +64,11 @@ def _valid_result(value: Any) -> dict[str, str] | None:
         return None
     if not isinstance(value['query'], str) or len(value['query']) > 200:
         return None
-    if value['category'] not in {'all', 'bathroom', 'parking'}:
+    if value['category'] not in ('all', 'bathroom', 'parking'):
         return None
-    if value['accessibility'] not in {'all', 'yes', 'no', 'unknown'}:
+    if value['accessibility'] not in ('all', 'yes', 'no', 'unknown'):
         return None
-    if value['scope'] not in {'all', 'nearby'}:
+    if value['scope'] not in ('all', 'nearby'):
         return None
     return value
 
@@ -88,12 +88,27 @@ def _env_key(root: Path) -> str:
 
 
 def call_openai(query: str, key: str, model: str = DEFAULT_MODEL) -> dict[str, str] | None:
-    instruction = ('Return JSON only with keys query, category, accessibility, scope. '
-                   'category must be all, bathroom, or parking; accessibility all, yes, no, or unknown; '
-                   'scope all or nearby. query is a short search term. Do not provide facts.')
-    body = json.dumps({'model': model, 'temperature': 0, 'max_tokens': 120,
-                       'messages': [{'role': 'system', 'content': instruction},
-                                    {'role': 'user', 'content': query}]}).encode()
+    instruction = ('Classify the campus search. Return only a JSON object with keys query, category, accessibility, scope. '
+                   'Category: all, bathroom, or parking. Accessibility: all by default; use yes, no, or unknown '
+                   'only if the user requests that specific filter. Unknown means the user wants records whose '
+                   'accessibility is not verified; it does not mean the request omits accessibility. '
+                   'Scope: all by default; use nearby only when the user asks to search relative to their location '
+                   'or a chosen starting point. A named place is a search term and does not by itself require GPS. '
+                   'The query value must be only the place name or keywords, or an empty string if no place is named. '
+                   'Do not repeat facility types, accessibility filters, or question words in query. Do not provide facts. '
+                   'Example: "¿Dónde puedo dejar el auto en Veterinaria?" -> '
+                   '{"query":"Veterinaria","category":"parking","accessibility":"all","scope":"all"}. '
+                   'Example: "Quiero un baño accesible cerca de mí" -> '
+                   '{"query":"","category":"bathroom","accessibility":"yes","scope":"nearby"}.')
+    payload = {'model': model, 'max_completion_tokens': 120,
+               'response_format': {'type': 'json_object'},
+               'messages': [{'role': 'system', 'content': instruction},
+                            {'role': 'user', 'content': query}]}
+    if model == 'gpt-6-luna':
+        payload['reasoning_effort'] = 'none'
+    elif not model.startswith(('gpt-5', 'gpt-6')):
+        payload['temperature'] = 0
+    body = json.dumps(payload).encode()
     request = Request(OPENAI_ENDPOINT, data=body, method='POST', headers={
         'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'})
     try:
@@ -111,11 +126,14 @@ def call_openai(query: str, key: str, model: str = DEFAULT_MODEL) -> dict[str, s
 class ConsultaHandler(BaseHTTPRequestHandler):
     server_version = 'ConsultaServer/1.0'
 
-    def _send(self, status: int, body: bytes, content_type: str = 'text/plain; charset=utf-8') -> None:
+    def _send(self, status: int, body: bytes, content_type: str = 'text/plain; charset=utf-8', *,
+              consulta_source: str | None = None) -> None:
         self.send_response(status)
         self.send_header('Content-Type', content_type)
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
+        if consulta_source:
+            self.send_header('X-Consulta-Source', consulta_source)
         self.end_headers()
         self.wfile.write(body)
 
@@ -226,7 +244,8 @@ class ConsultaHandler(BaseHTTPRequestHandler):
                 result = _valid_result(call_openai(query, key, os.environ.get('OPENAI_MODEL', DEFAULT_MODEL)))
             finally:
                 self.server.gpt_slots.release()
-        self._send(200, json.dumps(result or _fallback(query), separators=(',', ':')).encode(), 'application/json')
+        self._send(200, json.dumps(result or _fallback(query), separators=(',', ':')).encode(), 'application/json',
+                   consulta_source='gpt' if result is not None else 'local')
 
     def log_message(self, *_args: Any) -> None:
         return

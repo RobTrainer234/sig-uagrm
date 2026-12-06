@@ -60,6 +60,10 @@ Abrí [Consulta web](http://localhost:8765/consulta.html) para buscar servicios,
 
 Si vas a configurar GPT de forma opcional, consultá [Servidor local y clave privada](docs/consulta-servidor.md). No sirvas la raíz del proyecto con un servidor estático genérico: `server.py` limita los archivos publicados y no expone el archivo de credenciales.
 
+## App móvil para Android
+
+La [app Flutter de Consulta](mobile/README.md) incluye búsqueda de baños y parqueos, rutas a pie y consulta espacial de **100 m, 300 m, 500 m o 1 km**. El fondo SIG, la búsqueda local y el cálculo de rutas funcionan con las capas empaquetadas. El instructivo móvil indica cómo generar esas capas desde `data/` y compilar el APK.
+
 ## Relevar baños y estacionamientos
 
 - **Baño:** pulsá `Marcar baño`, tocá el mapa en la entrada y completá nombre/referencia, recinto, accesibilidad y observaciones verificadas. Opcionalmente, indicá la **Cantidad de pisos del edificio**. La ficha cuenta un baño por piso: si ingresás `3`, muestra `3 baños`. La cantidad de pisos se incluye en el GeoJSON.

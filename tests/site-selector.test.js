@@ -451,7 +451,7 @@ test('loadAllData and selector clicks work with local startup stubs and retain s
   assert.equal(fits.slice(1).every(({ bounds }) => !bounds.isEmpty()), true);
 });
 
-test('startup adds both seed batches to an existing survey once without overwriting or persisting on load', async () => {
+test('startup adds seed batches to an existing survey once without overwriting or persisting on load', async () => {
   const existing = {
     type: 'FeatureCollection',
     features: [
@@ -471,12 +471,12 @@ test('startup adds both seed batches to an existing survey once without overwrit
   await vm.runInContext('initMap()', runtime.context);
 
   let bathrooms = runtime.added.filter(feature => feature.properties?.category === 'bathroom');
-  assert.equal(bathrooms.length, 2);
+  assert.equal(bathrooms.length, 59);
   assert.equal(runtime.added.filter(feature => feature.properties?.category === 'parking').length, seedParking.length);
   assert.equal(bathrooms.filter(feature => feature.properties.id === 'uagrm-cu-hombres-gps-01').length, 1);
   assert.equal(bathrooms.find(feature => feature.properties.id === 'uagrm-cu-hombres-gps-01').properties.name, 'Baño editado');
   const visibleParkingCount = seedParking.filter(feature => feature.properties.id !== 'uagrm-veterinaria-parking-05').length;
-  assert.equal(runtime.elements.get('inventory-body').children.length, visibleParkingCount + 2);
+  assert.equal(runtime.elements.get('inventory-body').children.length, visibleParkingCount + 59);
   assert.equal(runtime.writes.length, 0);
 
   const femaleRow = runtime.elements.get('inventory-body').children.find(row => row.children[0]?.textContent === 'Baño de mujeres');
@@ -489,9 +489,9 @@ test('startup adds both seed batches to an existing survey once without overwrit
   const reloaded = makeRuntime(savedAfterDelete);
   await vm.runInContext('initMap()', reloaded.context);
   bathrooms = reloaded.added.filter(feature => feature.properties?.category === 'bathroom');
-  assert.equal(bathrooms.length, 1);
-  assert.equal(bathrooms[0].properties.name, 'Baño editado');
-  assert.equal(reloaded.elements.get('inventory-body').children.length, visibleParkingCount + 1);
+  assert.equal(bathrooms.length, 58);
+  assert.equal(bathrooms.find(feature => feature.properties.id === 'uagrm-cu-hombres-gps-01').properties.name, 'Baño editado');
+  assert.equal(reloaded.elements.get('inventory-body').children.length, visibleParkingCount + 58);
   assert.equal(new Set(reloaded.added.filter(feature => feature.properties?.id).map(feature => feature.properties.id)).size,
     reloaded.added.filter(feature => feature.properties?.id).length);
 });
@@ -507,8 +507,9 @@ test('v1 migration adds only parking and does not resurrect a bathroom deleted u
   };
   const runtime = makeRuntime(legacy);
   await vm.runInContext('initMap()', runtime.context);
-  assert.equal(runtime.added.filter(feature => feature.properties?.category === 'bathroom').length, 1);
-  assert.equal(runtime.added.filter(feature => feature.properties?.category === 'parking').length, 1);
+  assert.equal(runtime.added.filter(feature => feature.properties?.category === 'bathroom').length, 58);
+  assert.equal(runtime.added.filter(feature => feature.properties?.category === 'parking').length, 14);
+  assert.equal(runtime.added.some(feature => feature.properties?.id === 'uagrm-cu-mujeres-gps-01'), false);
   assert.equal(runtime.writes.length, 0);
   const parkingRow = runtime.elements.get('inventory-body').children.find(row => row.children[0]?.textContent === 'Estacionamiento de la facultad');
   assert.ok(parkingRow);
@@ -516,10 +517,11 @@ test('v1 migration adds only parking and does not resurrect a bathroom deleted u
   runtime.elements.get('inventory-body').dispatch('click', { target: { closest: () => deleteButton } });
   const saved = runtime.getStoredSurvey();
   assert.equal(saved.field_seed_revision, 'bathroom-parking-veterinaria-v3');
+  assert.equal(saved.regional_seed_revision, 3);
   assert.equal(saved.features.some(feature => feature.properties.id === 'uagrm-cu-parking-gps-01'), false);
   const reloaded = makeRuntime(saved);
   await vm.runInContext('initMap()', reloaded.context);
-  assert.equal(reloaded.added.filter(feature => feature.properties?.category === 'parking').length, 0);
+  assert.equal(reloaded.added.filter(feature => feature.properties?.category === 'parking').length, 13);
 });
 
 test('bathroom-parking-v2 migration adds only new veterinary parking and preserves deletions', async () => {
@@ -533,7 +535,7 @@ test('bathroom-parking-v2 migration adds only new veterinary parking and preserv
   };
   const runtime = makeRuntime(saved);
   await vm.runInContext('initMap()', runtime.context);
-  const parking = runtime.added.filter(feature => feature.properties?.category === 'parking');
+  const parking = runtime.added.filter(feature => feature.properties?.category === 'parking' && !feature.properties.source_batch);
   assert.equal(parking.length, 5);
   assert.deepEqual(parking.map(feature => feature.properties.id), [
     'uagrm-veterinaria-parking-01', 'uagrm-veterinaria-parking-02',
@@ -558,7 +560,7 @@ test('hides pending veterinary parking from presentation while retaining saved g
   await vm.runInContext('initMap()', runtime.context);
   assert.ok(runtime.added.some(feature => feature.properties?.id === 'uagrm-veterinaria-parking-05'));
   assert.equal(runtime.elements.get('inventory-body').children.some(row => row.children[0]?.textContent === 'Parqueo Veterinaria 5'), false);
-  assert.equal(runtime.elements.get('parking-count').textContent, '0 relevados');
+  assert.equal(runtime.elements.get('parking-count').textContent, '13 relevados');
   const hiddenStyle = runtime.map.data.style({ getProperty: key => ({ id: 'uagrm-veterinaria-parking-05', category: 'parking' }[key]), getGeometry: () => ({ getType: () => 'Polygon' }) });
   assert.equal(hiddenStyle.visible, false);
   runtime.elements.get('inventory-body').dispatch('click', { target: { closest: () => ({ dataset: { action: 'route', recordId: 'uagrm-veterinaria-parking-05' } }) } });

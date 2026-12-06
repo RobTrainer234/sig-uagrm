@@ -7,7 +7,12 @@
   const UagrmRouting = root.UagrmRouting || (typeof require === 'function' ? require('../shared/routing.js') : null);
 
   const STORAGE_KEY = 'uagrm-field-survey-v1';
-  const HIDDEN_BASEMAP = [{ featureType: 'all', elementType: 'all', stylers: [{ visibility: 'off' }] }];
+  const SIG_MAP_TYPE = 'consulta-sig';
+  const ROUTE_STREET_STYLES = [
+    { featureType: 'poi.business', stylers: [{ visibility: 'off' }] },
+    { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+    { featureType: 'road', elementType: 'geometry', stylers: [{ saturation: -65 }, { lightness: 12 }] }
+  ];
   const ACCESS_LABEL = { yes: 'Sí, accesible', no: 'No accesible', unknown: 'No verificada' };
 
   const state = {
@@ -20,29 +25,35 @@
     pickingOrigin: false,
     pendingRouteTarget: null,
     activeRouteTarget: null,
-    lastRoute: null,
     routePolyline: null,
+    routeCasing: null,
+    routeDestinationMarker: null,
+    routeReturnBasemap: null,
+    routeStreetStyle: false,
     selected: null,
     selectedBuilding: null,
     highlightedRecordId: null,
     category: 'all',
     site: 'all',
     basemap: 'gis',
+    satelliteLoadTimer: null,
     suggestions: [],
     activeSuggestionIndex: -1,
     map: null,
     dataLayer: null,
     mapFeatures: new Map(),
     labels: new Map(),
+    markerMode: 'selected',
     layers: {
       boundaries: true,
       buildings: true,
-      labels: true,
       pathways: false,
       bathrooms: true,
       parking: true
     },
     intent: { category: 'all', accessibility: 'all', scope: 'all' },
+    aiPlan: null,
+    aiRequest: null,
     gptEnabled: false
   };
 
@@ -61,7 +72,8 @@
       if (!saved) return { records: ConsultaData.visibleRecords(seed.features || []), scope: 'base local' };
       const parsed = JSON.parse(saved);
       const valid = SurveyData ? SurveyData.validateCollection(parsed) : parsed;
-      return { records: ConsultaData.visibleRecords(valid.features || []), scope: 'guardados en este navegador' };
+      const merged = SurveyData ? SurveyData.migrateRegionalFacilities(valid, seed) : valid;
+      return { records: ConsultaData.visibleRecords(merged.features || []), scope: 'guardados en este navegador' };
     } catch (error) {
       return { records: ConsultaData.visibleRecords(seed.features || []), scope: 'base local (guardado no válido)' };
     }
@@ -118,8 +130,8 @@
         fillColor: isHighlighted ? '#005440' : '#0f6e56',
         fillOpacity: 1,
         strokeColor: '#ffffff',
-        strokeWeight: 2.5,
-        scale: isHighlighted ? 8.5 : 6.5
+        strokeWeight: 2,
+        scale: isHighlighted ? 6 : 4
       };
     }
     return {
@@ -127,8 +139,8 @@
       fillColor: isHighlighted ? '#7d280e' : '#a73918',
       fillOpacity: 1,
       strokeColor: '#ffffff',
-      strokeWeight: 2.5,
-      scale: isHighlighted ? 8.5 : 7
+      strokeWeight: 1.5,
+      scale: isHighlighted ? 6 : 4
     };
   }
 
@@ -137,17 +149,21 @@
     const id = feature.getProperty('__consultaId');
     const recordId = feature.getProperty('id');
     const isHighlighted = Boolean(recordId && recordId === state.highlightedRecordId);
+    const routing = Boolean(state.routePolyline);
     if (!layerVisible(kind) || !facilityMatchesActiveFilters(feature)) return { visible: false };
+    if (routing && state.basemap === 'roadmap') return { visible: false };
+    if (routing && ['bathroom', 'parking', 'pathway'].includes(kind)) return { visible: false };
     if (kind === 'boundary') {
-      return { fillColor: '#72a982', fillOpacity: 0.1, strokeColor: '#005440', strokeWeight: 2.5, clickable: false, zIndex: 1 };
+      return { fillColor: '#72a982', fillOpacity: routing ? 0 : 0.1, strokeColor: '#005440', strokeOpacity: routing ? 0.3 : 1, strokeWeight: routing ? 1 : 2.5, clickable: true, zIndex: 1 };
     }
     if (kind === 'building') {
       const selected = id === state.selected;
       return {
         fillColor: selected ? '#2b5d73' : '#7594ad',
-        fillOpacity: selected ? 0.82 : 0.58,
+        fillOpacity: routing ? 0.14 : selected ? 0.82 : 0.58,
         strokeColor: selected ? '#133a4c' : '#466780',
-        strokeWeight: selected ? 3 : 1,
+        strokeOpacity: routing ? 0.35 : 1,
+        strokeWeight: !routing && selected ? 3 : 1,
         clickable: true,
         zIndex: 3
       };
@@ -163,9 +179,9 @@
       if (geometryType === 'Point') return { icon: markerIcon(kind, isHighlighted), clickable: true, zIndex: isHighlighted ? 12 : 8 };
       return {
         fillColor: isHighlighted ? '#a73918' : '#d4653b',
-        fillOpacity: isHighlighted ? 0.62 : 0.44,
+        fillOpacity: isHighlighted ? 0.48 : 0.23,
         strokeColor: '#a73918',
-        strokeWeight: isHighlighted ? 3 : 2,
+        strokeWeight: isHighlighted ? 2 : 1,
         clickable: true,
         zIndex: isHighlighted ? 6 : 4
       };
@@ -193,13 +209,20 @@
     };
   }
 
+  function buildingName(feature) {
+    const { name, building_id: id } = feature.properties || {};
+    return name || (id ? `Edificio ${id}` : 'Edificio sin nombre');
+  }
+
   function addLabel(feature) {
-    const name = feature.properties?.name;
+    const isSite = ConsultaData.featureKind(feature) === 'boundary';
+    const siteId = feature.properties?.site_id;
+    const name = isSite ? feature.properties?.name || ConsultaData.siteLabel(siteId) : buildingName(feature);
     const point = coordinatesOf(feature);
     if (!name || !point) return;
     const id = keyFor(feature);
     const marker = new google.maps.Marker({
-      map: state.layers.labels && state.layers.buildings ? state.map : null,
+      map: null,
       position: { lng: point[0], lat: point[1] },
       label: labelStyle(name),
       title: name,
@@ -211,13 +234,14 @@
         handleLatLngOriginPick(event?.latLng || marker.getPosition());
         return;
       }
-      selectBuilding(feature);
+      if (isSite) selectSite(siteId);
+      else selectBuilding(feature);
     });
-    state.labels.set(id, marker);
+    state.labels.set(id, { marker, isSite, siteId });
   }
 
   function refreshLabelStyles() {
-    state.labels.forEach(marker => {
+    state.labels.forEach(({ marker }) => {
       const title = typeof marker.getTitle === 'function' ? marker.getTitle() : '';
       if (title && typeof marker.setLabel === 'function') marker.setLabel(labelStyle(title));
     });
@@ -232,12 +256,22 @@
       button.classList.toggle('is-active', active);
     });
     if (!state.map) return;
-    if (mode === 'gis') {
-      state.map.setOptions({ mapTypeId: 'roadmap', styles: HIDDEN_BASEMAP, backgroundColor: '#eef3f0' });
-    } else if (mode === 'roadmap') {
-      state.map.setOptions({ mapTypeId: 'roadmap', styles: [] });
-    } else {
-      state.map.setOptions({ mapTypeId: 'satellite', styles: [] });
+    const useRouteStyles = state.routeReturnBasemap !== null && mode === 'roadmap';
+    if (useRouteStyles !== state.routeStreetStyle) {
+      state.map.setOptions({ styles: useRouteStyles ? ROUTE_STREET_STYLES : null });
+      state.routeStreetStyle = useRouteStyles;
+    }
+    const type = mode === 'gis' ? SIG_MAP_TYPE : mode;
+    if (state.map.getMapTypeId() !== type) {
+      clearTimeout(state.satelliteLoadTimer);
+      const status = $('basemap-status');
+      status.textContent = mode === 'satellite' ? 'Cargando imágenes satelitales…' : '';
+      if (mode === 'satellite') {
+        state.satelliteLoadTimer = setTimeout(() => {
+          status.textContent = 'Las imágenes satelitales tardan en cargar. Puedes seguir usando Capas SIG o Calles.';
+        }, 10000);
+      }
+      state.map.setMapTypeId(type);
     }
     refreshLabelStyles();
   }
@@ -268,17 +302,18 @@
       zIndex: 16,
       icon: {
         path: google.maps.SymbolPath.CIRCLE,
-        fillColor: '#1e5f74',
+        fillColor: '#1769dc',
         fillOpacity: 1,
         strokeColor: '#ffffff',
         strokeWeight: 3,
-        scale: 7.5
+        scale: 6
       }
     });
   }
 
   function setOriginPickMode(active) {
     state.pickingOrigin = Boolean(active);
+    if (state.routePolyline) $('location-status').hidden = !state.pickingOrigin;
     const button = $('pick-origin');
     if (button) {
       button.setAttribute('aria-pressed', String(state.pickingOrigin));
@@ -323,20 +358,68 @@
     if ($('map-status')) $('map-status').textContent = message;
   }
 
-  function clearRoutePolyline() {
-    if (state.routePolyline) {
-      state.routePolyline.setMap(null);
-      state.routePolyline = null;
+  function clearRouteOverlays() {
+    for (const key of ['routePolyline', 'routeCasing', 'routeDestinationMarker']) {
+      state[key]?.setMap(null);
+      state[key] = null;
     }
   }
 
+  function showRouteCard(details) {
+    const visible = Boolean(details);
+    if (!visible && state.routeReturnBasemap !== null) {
+      const previous = state.routeReturnBasemap;
+      state.routeReturnBasemap = null;
+      setBasemap(previous);
+    }
+    $('route-card').hidden = !visible;
+    $('clear-route').hidden = !visible;
+    $('map-stage').classList.toggle('is-routing', visible);
+    $('map-status').hidden = visible;
+    $('location-status').hidden = visible && !state.pickingOrigin;
+    if (!visible) return;
+    $('route-mode').textContent = details.mode;
+    $('route-destination').textContent = details.destination;
+    $('route-metrics').textContent = details.metrics;
+    $('route-note').textContent = details.note || '';
+    $('route-note').hidden = !details.note;
+  }
+
+  function drawRouteOverlays(coordinates, destination, targetName, reference = false) {
+    if (!state.map) return;
+    if (state.routeReturnBasemap === null) {
+      state.routeReturnBasemap = state.basemap;
+      setBasemap('roadmap');
+    }
+    const path = coordinates.map(([lng, lat]) => ({ lat, lng }));
+    const options = { map: state.map, path, geodesic: true, clickable: false };
+    if (!reference) {
+      state.routeCasing = new google.maps.Polyline({ ...options, strokeColor: '#1b2c89', strokeOpacity: 1, strokeWeight: 7, zIndex: 13 });
+    }
+    const lineStyle = reference ? {
+      strokeOpacity: 0, strokeWeight: 4,
+      icons: [{ icon: { path: 'M 0,-1 0,1', strokeOpacity: 1, strokeColor: '#b45309', scale: 4 }, offset: '0', repeat: '14px' }]
+    } : { strokeColor: '#3b60ef', strokeOpacity: 1, strokeWeight: 5 };
+    state.routePolyline = new google.maps.Polyline({ ...options, ...lineStyle, zIndex: 14 });
+    state.routeDestinationMarker = new google.maps.Marker({
+      map: state.map,
+      position: { lng: destination[0], lat: destination[1] },
+      title: `Llegada: ${targetName}`,
+      clickable: false,
+      zIndex: 17
+    });
+    renderOriginMarker();
+    const bounds = new google.maps.LatLngBounds();
+    path.forEach(point => bounds.extend(point));
+    if (!bounds.isEmpty()) state.map.fitBounds(bounds, 72);
+  }
+
   function clearRoute() {
-    clearRoutePolyline();
+    clearRouteOverlays();
+    showRouteCard(null);
     state.activeRouteTarget = null;
     state.pendingRouteTarget = null;
-    state.lastRoute = null;
     setOriginPickMode(false);
-    if ($('clear-route')) $('clear-route').hidden = true;
     const msg = state.origin
       ? 'Ruta quitada. Tu punto de partida sigue disponible para otro recorrido.'
       : 'Ruta quitada.';
@@ -357,13 +440,22 @@
     if (!bounds.isEmpty()) state.map.fitBounds(bounds, 32);
   }
 
+  function selectSite(siteValue) {
+    state.site = ConsultaData.normalizeSiteKey(siteValue) || 'all';
+    if ($('site-filter')) $('site-filter').value = state.site;
+    state.selected = null;
+    state.selectedBuilding = null;
+    $('building-detail').hidden = true;
+    applyQuery({ focusBuilding: false });
+    fitSiteBounds(state.site);
+  }
+
   function initMap() {
     const controlPos = google.maps.ControlPosition;
     state.map = new google.maps.Map($('map'), {
       center: { lat: -17.7762, lng: -63.194 },
       zoom: 15,
-      mapTypeId: 'roadmap',
-      styles: state.basemap === 'gis' ? HIDDEN_BASEMAP : [],
+      mapTypeId: SIG_MAP_TYPE,
       backgroundColor: '#eef3f0',
       mapTypeControl: false,
       streetViewControl: false,
@@ -372,6 +464,18 @@
       zoomControlOptions: controlPos ? { position: controlPos.RIGHT_BOTTOM } : undefined,
       clickableIcons: false,
       gestureHandling: 'greedy'
+    });
+    // SIG is a tile-free map type, so its styling cannot carry over to Google imagery.
+    state.map.mapTypes.set(SIG_MAP_TYPE, {
+      tileSize: new google.maps.Size(256, 256),
+      minZoom: 0,
+      maxZoom: 22,
+      getTile: (_coord, _zoom, ownerDocument) => ownerDocument.createElement('div')
+    });
+    state.map.addListener('tilesloaded', () => {
+      if (state.basemap !== 'satellite' || state.map.getMapTypeId() !== 'satellite') return;
+      clearTimeout(state.satelliteLoadTimer);
+      $('basemap-status').textContent = '';
     });
     setBasemap(state.basemap);
 
@@ -394,14 +498,17 @@
       if (!item) return;
       const kind = ConsultaData.featureKind(item.source);
       if (kind === 'building') selectBuilding(item.source);
+      else if (kind === 'boundary') selectSite(item.source.properties?.site_id);
       else if (kind === 'bathroom' || kind === 'parking') focusRecordFromMap(item.source);
     });
 
     const pathwayFeatures = state.pathways.features || [];
     [...state.sites, ...state.buildings, ...pathwayFeatures, ...state.records].forEach(feature => {
       addFeature(feature);
-      if (ConsultaData.featureKind(feature) === 'building') addLabel(feature);
+      const kind = ConsultaData.featureKind(feature);
+      if (kind === 'building' || kind === 'boundary') addLabel(feature);
     });
+    refreshMap();
 
     if (state.site !== 'all') {
       fitSiteBounds(state.site);
@@ -421,7 +528,12 @@
   function refreshMap() {
     if (!state.map || !state.dataLayer) return;
     state.dataLayer.setStyle(styleFeature);
-    state.labels.forEach(marker => marker.setMap(state.layers.labels && state.layers.buildings ? state.map : null));
+    state.labels.forEach(({ marker, isSite, siteId }, id) => {
+      const visible = !state.routePolyline && state.markerMode !== 'none' && (isSite
+        ? state.layers.boundaries && (state.markerMode === 'all' || (!state.selected && state.site === siteId))
+        : state.layers.buildings && (state.markerMode === 'all' || id === state.selected));
+      marker.setMap(visible ? state.map : null);
+    });
   }
 
   function focusFeature(feature) {
@@ -457,6 +569,7 @@
   }
 
   function requestRoute(feature) {
+    if (feature.properties?.operational_status === 'out_of_service') return;
     const targetName = feature.properties?.name || labelFor(feature);
     state.highlightedRecordId = feature.properties?.id || null;
     if (!state.origin) {
@@ -490,76 +603,39 @@
         buildings: state.buildings,
         bridgeGapMeters: 22
       });
-      clearRoutePolyline();
+      clearRouteOverlays();
       state.activeRouteTarget = feature;
-      state.lastRoute = route;
-      if (state.map) {
-        state.routePolyline = new google.maps.Polyline({
-          map: state.map,
-          path: route.coordinates.map(([lng, lat]) => ({ lat, lng })),
-          geodesic: true,
-          strokeColor: '#005440',
-          strokeOpacity: 0.94,
-          strokeWeight: 5,
-          clickable: false,
-          zIndex: 14
-        });
-        renderOriginMarker();
-        const routeBounds = new google.maps.LatLngBounds();
-        route.coordinates.forEach(([lng, lat]) => routeBounds.extend({ lat, lng }));
-        if (!routeBounds.isEmpty()) state.map.fitBounds(routeBounds, 56);
-      }
-      if ($('clear-route')) $('clear-route').hidden = false;
+      drawRouteOverlays(route.coordinates, destination, targetName);
       const distanceMeters = Math.round(route.distanceMeters);
       const walkingMinutes = Math.max(1, Math.round(distanceMeters / 72));
       const summary = `Ruta peatonal hacia ${targetName}: ${distanceMeters} m · aprox. ${walkingMinutes} min a pie.`;
+      showRouteCard({ mode: 'Ruta a pie', destination: targetName, metrics: `${distanceMeters} m · ${walkingMinutes} min aprox.` });
       setStatusBanner(summary, 'route');
       if ($('map-status')) $('map-status').textContent = summary;
       refreshCurrentView();
       refreshMap();
     } catch (error) {
-      clearRoutePolyline();
-      state.lastRoute = null;
+      clearRouteOverlays();
       const isDisconnected = /no connected path/i.test(String(error?.message || ''));
       let destination = null;
       try { destination = UagrmRouting ? UagrmRouting.representativeCoordinate(feature) : null; } catch (_) { destination = null; }
       const canDrawReference = Boolean(state.origin && destination);
       let referenceText = '';
+      const reason = isDisconnected
+        ? 'No hay conexión peatonal interna continua en los senderos mapeados.'
+        : 'El punto de inicio o el destino está a más de 150 m de los senderos internos mapeados.';
       if (canDrawReference) {
         const straightMeters = Math.round(ConsultaData.distanceMeters(state.origin, destination) || 0);
-        const straightMinutes = Math.max(1, Math.round(straightMeters / 72));
-        referenceText = ` Se muestra una línea de referencia en línea recta: ${straightMeters} m · aprox. ${straightMinutes} min a pie.`;
+        referenceText = ` Se muestra una línea de referencia en línea recta: ${straightMeters} m.`;
         state.activeRouteTarget = feature;
-        if (state.map) {
-          const path = [
-            { lng: state.origin[0], lat: state.origin[1] },
-            { lng: destination[0], lat: destination[1] }
-          ];
-          state.routePolyline = new google.maps.Polyline({
-            map: state.map,
-            path,
-            geodesic: true,
-            strokeColor: '#a73918',
-            strokeOpacity: 0,
-            strokeWeight: 4,
-            clickable: false,
-            zIndex: 14,
-            icons: [{ icon: { path: 'M 0,-1 0,1', strokeOpacity: 0.95, strokeColor: '#a73918', scale: 4 }, offset: '0', repeat: '14px' }]
-          });
-          renderOriginMarker();
-          const referenceBounds = new google.maps.LatLngBounds();
-          path.forEach(point => referenceBounds.extend(point));
-          if (!referenceBounds.isEmpty()) state.map.fitBounds(referenceBounds, 72);
-        }
-        if ($('clear-route')) $('clear-route').hidden = false;
+        drawRouteOverlays([state.origin, destination], destination, targetName, true);
+        showRouteCard({ mode: 'Referencia en línea recta', destination: targetName, metrics: `${straightMeters} m en línea recta`, note: reason });
       } else {
         state.activeRouteTarget = null;
-        if ($('clear-route')) $('clear-route').hidden = true;
+        showRouteCard(null);
         focusFeature(feature);
       }
-      const warning = isDisconnected
-        ? `No hay conexión peatonal interna continua hasta ${targetName} en los senderos mapeados (puede requerir cruce externo).${referenceText || ' Se centró el destino en el mapa.'}`
-        : `El punto de inicio o el destino (${targetName}) está a más de 150 m de los senderos internos mapeados.${referenceText || ' Se centró el destino en el mapa.'}`;
+      const warning = `${reason}${referenceText || ' Se centró el destino en el mapa.'}`;
       setStatusBanner(warning, 'warning');
       if ($('map-status')) $('map-status').textContent = warning;
       refreshCurrentView();
@@ -573,19 +649,26 @@
 
   function effectiveAccessibility() {
     const selectedAccess = $('access') ? $('access').value : 'all';
-    return selectedAccess === 'all' ? state.intent.accessibility : selectedAccess;
+    return selectedAccess === 'all' && !state.aiPlan ? state.intent.accessibility : selectedAccess;
   }
 
-  function selectBuilding(building) {
+  function selectBuilding(building, { contextOnly = false } = {}) {
     state.selected = keyFor(building);
     state.selectedBuilding = building;
+    const detail = $('building-detail');
+    if (contextOnly) {
+      detail.hidden = true;
+      $('map-note').textContent = 'Servicios encontrados en el SIG para el edificio seleccionado.';
+      if (!state.routePolyline) focusFeature(building);
+      refreshMap();
+      return;
+    }
     const associated = buildingRecords(building);
     $('map-note').textContent = 'Asociación espacial referencial por geometría; no prueba pertenencia institucional.';
-    const detail = $('building-detail');
     while (detail.firstChild) detail.removeChild(detail.firstChild);
     detail.hidden = false;
     const title = document.createElement('strong');
-    title.textContent = building.properties?.name || 'Edificio sin nombre';
+    title.textContent = buildingName(building);
     detail.appendChild(title);
     const info = document.createElement('p');
     info.textContent = `${associated.length} registro(s) asociado(s) espacialmente. Conteo disponible en la aplicación; no es un total oficial.`;
@@ -598,7 +681,7 @@
       origin: state.origin
     });
     renderResults(items);
-    focusFeature(building);
+    if (!state.routePolyline) focusFeature(building);
     refreshMap();
   }
 
@@ -682,20 +765,11 @@
         }
       }
 
-      if (item.distanceMeters != null) {
+      if (item.distanceMeters != null && !isRouted) {
         const distanceLine = document.createElement('p');
         distanceLine.className = 'result-distance';
         distanceLine.textContent = `≈ ${Math.round(item.distanceMeters)} m en línea recta`;
         article.appendChild(distanceLine);
-      }
-
-      if (isRouted && state.lastRoute) {
-        const routeMeters = Math.round(state.lastRoute.distanceMeters);
-        const routeMins = Math.max(1, Math.round(routeMeters / 72));
-        const routeLine = document.createElement('p');
-        routeLine.className = 'result-route-summary';
-        routeLine.textContent = `Ruta peatonal: ${routeMeters} m · aprox. ${routeMins} min a pie`;
-        article.appendChild(routeLine);
       }
 
       if (p.notes) {
@@ -711,7 +785,8 @@
       const routeButton = document.createElement('button');
       routeButton.type = 'button';
       routeButton.className = 'btn-route primary';
-      routeButton.textContent = 'Cómo llegar';
+      routeButton.disabled = p.operational_status === 'out_of_service';
+      routeButton.textContent = routeButton.disabled ? 'Fuera de servicio' : 'Cómo llegar';
       routeButton.addEventListener('click', () => requestRoute(item.feature));
       actions.appendChild(routeButton);
 
@@ -728,6 +803,10 @@
   }
 
   function refreshCurrentView() {
+    if (state.aiPlan) {
+      applyQuery();
+      return;
+    }
     if (state.selectedBuilding && !$('building-detail')?.hidden) {
       const associated = buildingRecords(state.selectedBuilding);
       const items = ConsultaData.queryRecords(associated, {
@@ -743,12 +822,13 @@
     applyQuery();
   }
 
-  function applyQuery() {
+  function applyQuery({ focusBuilding = true } = {}) {
     const query = $('search').value.trim();
-    const found = ConsultaData.searchText(state.records, state.buildings, query, { site: state.site });
-    state.intent = found.plan || ConsultaData.normalizeQueryIntent(query);
+    const found = ConsultaData.searchText(state.records, state.buildings, state.aiPlan?.query ?? query, { site: state.site });
+    state.intent = state.aiPlan ?? found.plan;
 
-    if (found.buildings.length !== 1) {
+    const scope = found.buildings.length && !state.aiPlan ? 'all' : state.intent.scope;
+    if (found.buildings.length !== 1 || scope === 'nearby') {
       state.selected = null;
       state.selectedBuilding = null;
       $('building-detail').hidden = true;
@@ -767,11 +847,11 @@
       });
     }
 
-    const scope = found.buildings.length ? 'all' : state.intent.scope;
     const nearbyWithoutOrigin = scope === 'nearby' && !state.origin;
+    const access = effectiveAccessibility();
     const items = ConsultaData.queryRecords(candidateRecords, {
       category: state.category,
-      accessibility: effectiveAccessibility(),
+      accessibility: access,
       site: state.site,
       scope,
       origin: state.origin
@@ -781,15 +861,26 @@
       setStatusBanner('Para buscar servicios cercanos, activa «Usar mi ubicación» o elige un inicio en el mapa.', 'info');
     }
 
-    renderResults(
-      items,
-      nearbyWithoutOrigin
-        ? 'La consulta de proximidad requiere un punto de partida. Puedes usar tu ubicación o elegir inicio en el mapa.'
-        : undefined
-    );
+    const emptyMessage = nearbyWithoutOrigin
+      ? 'Para ver servicios cercanos, usa tu ubicación o elige un inicio en el mapa.'
+      : state.aiPlan && access !== 'all' ? 'No hay registros con ese filtro de accesibilidad. Puedes seleccionar «Todos los estados» para ampliar la búsqueda.' : undefined;
+    if (state.aiPlan) {
+      const building = found.buildings.length === 1 ? found.buildings[0] : null;
+      const place = building
+        ? (ConsultaData.queryPlan(state.aiPlan.query).text === 'ficct' ? 'FICCT' : buildingName(building))
+        : state.site !== 'all' ? ConsultaData.siteLabel(state.site) : '';
+      const type = state.category === 'bathroom' ? ['baño', 'baños'] : state.category === 'parking' ? ['parqueo', 'parqueos'] : ['servicio', 'servicios'];
+      const count = items.length;
+      const context = place ? ` para ${place}` : '';
+      const message = count
+        ? `${count} ${count === 1 ? `registro de ${type[0]}` : `registros de ${type[1]}`}${context}.`
+        : emptyMessage || `No encontramos registros de ${type[1]}${context}.`;
+      aiStatus(message, count ? 'success' : 'info', count > 0);
+    }
+    renderResults(items, emptyMessage);
     refreshMap();
-    if (found.buildings.length === 1) {
-      selectBuilding(found.buildings[0]);
+    if (focusBuilding && found.buildings.length === 1 && scope !== 'nearby') {
+      selectBuilding(found.buildings[0], { contextOnly: Boolean(state.aiPlan) });
     } else if (query && state.map && !state.routePolyline) {
       if (items.length === 1) {
         state.highlightedRecordId = items[0].properties?.id || null;
@@ -846,6 +937,7 @@
 
   function selectSuggestion(item) {
     if (!item) return;
+    resetAiSearch();
     hideSuggestions();
     if (item.type === 'query') {
       $('search').value = item.query;
@@ -936,6 +1028,7 @@
   }
 
   function commitSearch() {
+    resetAiSearch();
     hideSuggestions();
     const nextIntent = ConsultaData.normalizeQueryIntent($('search').value);
     state.intent = nextIntent;
@@ -943,34 +1036,75 @@
     applyQuery();
   }
 
+  function aiStatus(message, tone = 'info', hasResults = false) {
+    const status = $('ai-status');
+    status.textContent = message;
+    status.hidden = !message;
+    const feedback = $('ai-feedback');
+    feedback.hidden = !message;
+    feedback.dataset.tone = tone;
+    $('ai-results-link').hidden = !hasResults;
+  }
+
+  function resetAiSearch() {
+    if (state.aiPlan) {
+      syncCategoryTabs('all');
+      $('access').value = 'all';
+    }
+    state.aiPlan = null;
+    state.aiRequest?.abort();
+    state.aiRequest = null;
+    $('interpret').disabled = false;
+    aiStatus('');
+  }
+
   async function interpret() {
     const query = $('search').value.trim();
-    if (!query) return;
+    if (!state.gptEnabled || state.aiRequest) return;
+    if (!query || [...query].length > 1000) {
+      aiStatus(query ? 'Escribe una consulta de hasta 1000 caracteres.' : 'Escribe qué quieres encontrar en el campus.');
+      $('search').focus();
+      return;
+    }
+    hideSuggestions();
+    const request = new AbortController();
+    const timeout = setTimeout(() => request.abort(), 12000);
+    state.aiRequest = request;
+    $('interpret').disabled = true;
+    aiStatus('Buscando en el SIG…');
     try {
       const response = await fetch('/api/consulta/interpretar', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: query })
+        body: JSON.stringify({ query }),
+        signal: request.signal
       });
-      if (!response.ok) throw new Error('interpretation unavailable');
+      if (!response.ok || response.headers.get('X-Consulta-Source') !== 'gpt') throw new Error('interpretation unavailable');
       const result = await response.json();
+      if (state.aiRequest !== request) return;
       if (
+        typeof result?.query !== 'string' || [...result.query].length > 200 ||
         !['all', 'bathroom', 'parking'].includes(result.category) ||
         !['all', 'yes', 'no', 'unknown'].includes(result.accessibility) ||
         !['all', 'nearby'].includes(result.scope)
       ) {
         throw new Error('malformed interpretation');
       }
-      state.intent = result;
+      state.aiPlan = result;
       syncCategoryTabs(result.category);
-      if (result.query) $('search').value = result.query;
       $('access').value = result.accessibility;
       applyQuery();
-    } catch (error) {
-      const fallback = ConsultaData.normalizeQueryIntent(query);
-      state.intent = fallback;
-      if (fallback.category !== 'all') syncCategoryTabs(fallback.category);
-      applyQuery();
+    } catch {
+      if (state.aiRequest !== request) return;
+      state.aiRequest = null;
+      commitSearch();
+      aiStatus('GPT no está disponible en este momento. Se muestran los resultados de la búsqueda local.');
+    } finally {
+      clearTimeout(timeout);
+      if (state.aiRequest === request) {
+        state.aiRequest = null;
+        $('interpret').disabled = false;
+      }
     }
   }
 
@@ -1043,6 +1177,7 @@
 
   function bindEvents() {
     $('search').addEventListener('input', () => {
+      resetAiSearch();
       renderSuggestions($('search').value);
     });
 
@@ -1116,15 +1251,13 @@
     });
 
     if ($('site-filter')) {
-      $('site-filter').addEventListener('change', event => {
-        state.site = event.target.value || 'all';
-        state.selected = null;
-        state.selectedBuilding = null;
-        if ($('building-detail')) $('building-detail').hidden = true;
-        applyQuery();
-        fitSiteBounds(state.site);
-      });
+      $('site-filter').addEventListener('change', event => selectSite(event.target.value));
     }
+
+    $('marker-mode')?.addEventListener('change', event => {
+      state.markerMode = event.target.value;
+      refreshMap();
+    });
 
     $('access').addEventListener('change', () => {
       refreshCurrentView();
@@ -1158,15 +1291,25 @@
     }
 
     $('interpret').addEventListener('click', interpret);
+    $('ai-results-link').addEventListener('click', event => {
+      event.preventDefault();
+      const toggle = $('results-toggle');
+      if (toggle.getAttribute('aria-expanded') === 'false') toggle.click();
+      $('results').scrollIntoView?.({ block: 'start' });
+    });
 
     document.querySelectorAll('[data-basemap]').forEach(button => {
-      button.addEventListener('click', () => setBasemap(button.dataset.basemap));
+      button.addEventListener('click', () => {
+        const mode = button.dataset.basemap;
+        if (state.routeReturnBasemap !== null) state.routeReturnBasemap = mode;
+        setBasemap(mode);
+        if (state.routePolyline) refreshMap();
+      });
     });
 
     [
       ['layer-boundaries', 'boundaries'],
       ['layer-buildings', 'buildings'],
-      ['layer-labels', 'labels'],
       ['layer-pathways', 'pathways'],
       ['layer-bathrooms', 'bathrooms'],
       ['layer-parking', 'parking']

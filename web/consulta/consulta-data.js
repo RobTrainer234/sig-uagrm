@@ -130,12 +130,12 @@
     'hay', 'cuantos', 'cuantas', 'cuanto', 'cuanta', 'por', 'favor'
   ]);
   const ACCESS_STOPWORDS = new Set([
-    'accesible', 'inaccesible', 'accesibilidad', 'acceso', 'con', 'sin',
+    'accesible', 'accesibles', 'inaccesible', 'inaccesibles', 'accesibilidad', 'acceso', 'con', 'sin',
     'verificada', 'verificado', 'verificacion', 'verificar', 'desconocida', 'desconocido'
   ]);
 
   function queryPlan(query) {
-    const raw = String(query || '').toLocaleLowerCase().replace(/[¿?¡!.,]/g, ' ');
+    const raw = String(query || '').toLocaleLowerCase().replace(/\bf\s*\.\s*i\s*\.\s*c\s*\.\s*c\s*\.\s*t\b/g, 'ficct').replace(/[¿?¡!.,]/g, ' ');
     const text = raw
       .split(/\s+/)
       .filter(Boolean)

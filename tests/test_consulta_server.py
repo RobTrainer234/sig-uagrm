@@ -133,14 +133,23 @@ class ConsultaServerHTTPTests(unittest.TestCase):
         status, _, _ = self.request('GET', '/index.html', headers={'Host': 'evil.example'})
         self.assertEqual(status, 400)
 
+    def test_valid_provider_result_keeps_the_contract_and_labels_its_source(self):
+        plan = {'query': '', 'category': 'parking', 'accessibility': 'unknown', 'scope': 'nearby'}
+        with patch.object(server, '_env_key', return_value='test-only-key'), patch.object(
+                server, 'call_openai', return_value=plan):
+            status, headers, payload = self.request('POST', '/api/consulta/interpretar',
+                b'{"query":"parking"}', {'Content-Type': 'application/json'})
+        self.assertEqual((status, headers['X-Consulta-Source'], json.loads(payload)), (200, 'gpt', plan))
+
     def test_invalid_provider_shape_uses_fallback_without_leaking_provider_text(self):
         with patch.dict('os.environ', {'OPENAI_API_KEY': 'test-only-key'}, clear=False), patch.object(
-                server, 'call_openai', return_value={'query': 'FAKE_TOKEN', 'category': 'wrong'}):
-            status, _, payload = self.request(
+                server, 'call_openai', return_value={'query': 'FAKE_TOKEN', 'category': [], 'accessibility': 'all', 'scope': 'all'}):
+            status, headers, payload = self.request(
                 'POST', '/api/consulta/interpretar', b'{"query":"parking"}',
                 {'Content-Type': 'application/json', 'Content-Length': '19'})
         result = json.loads(payload)
         self.assertEqual(status, 200)
+        self.assertEqual(headers['X-Consulta-Source'], 'local')
         self.assertEqual(result['category'], 'parking')
         self.assertNotIn('FAKE_TOKEN', payload.decode())
 

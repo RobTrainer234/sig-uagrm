@@ -209,7 +209,8 @@ function readStoredSurvey(fallback) {
     const seeded = SurveyData.validateCollection(fallback);
     const saved = localStorage.getItem(STORAGE_KEY);
     if (!saved) return seeded;
-    return migrateFieldSeed(SurveyData.validateCollection(JSON.parse(saved)), seeded);
+    const upgraded = migrateFieldSeed(SurveyData.validateCollection(JSON.parse(saved)), seeded);
+    return SurveyData.migrateRegionalFacilities(upgraded, seeded);
   } catch (error) {
     console.warn('Stored survey data is invalid or local storage is unavailable.', error);
     showStatus('No se pudo leer el relevamiento guardado; se cargó el archivo base vacío.', 'error');
