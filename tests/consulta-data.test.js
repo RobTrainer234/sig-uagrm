@@ -38,6 +38,7 @@ test('interprets a natural Spanish bathroom question deterministically', () => {
 
 test('FICCT alias matches only the established source building name', () => {
   assert.equal(ConsultaData.searchText([], [building], 'FICCT').buildings.length, 1);
+  assert.equal(ConsultaData.searchText([], [building], 'Baños accesibles de F.I.C.C.T.').buildings.length, 1);
   assert.equal(ConsultaData.searchText([], [{ ...building, properties: { ...building.properties, name: 'Otro edificio' } }], 'FICCT').buildings.length, 0);
 });
 

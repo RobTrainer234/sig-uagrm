@@ -41,6 +41,11 @@
           </button>
           <ul id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Sugerencias de búsqueda" hidden></ul>
         </div>
+        <button id="interpret" class="ai-search-button" type="button" hidden><span aria-hidden="true">✦</span> Buscar con IA</button>
+        <div id="ai-feedback" class="ai-feedback" hidden>
+          <p id="ai-status" role="status"></p>
+          <a id="ai-results-link" href="#results" hidden>Ver resultados ↓</a>
+        </div>
       </form>
 
       <div class="filter-grid">
@@ -70,8 +75,6 @@
       <div class="actions">
         <button id="locate" class="primary" type="button">Usar mi ubicación</button>
         <button id="pick-origin" class="secondary" type="button" aria-pressed="false">Elegir inicio en mapa</button>
-        <button id="clear-route" class="ghost" type="button" hidden>Quitar ruta</button>
-        <button id="interpret" class="secondary" type="button" hidden>Interpretar consulta</button>
       </div>
       <p class="hint status-banner" id="location-status" role="status" aria-live="polite">La ubicación solo se solicita al pulsar «Usar mi ubicación». También puedes elegir tu punto de partida en el mapa.</p>
 
@@ -80,11 +83,17 @@
         <div class="chips" aria-label="Capas">
           <label><input id="layer-boundaries" type="checkbox" checked> Recintos</label>
           <label><input id="layer-buildings" type="checkbox" checked> Edificios</label>
-          <label><input id="layer-labels" type="checkbox" checked> Nombres</label>
           <label><input id="layer-pathways" type="checkbox"> Senderos</label>
           <label><input id="layer-bathrooms" type="checkbox" checked> Baños</label>
           <label><input id="layer-parking" type="checkbox" checked> Estacionamientos</label>
         </div>
+        <label class="marker-mode" for="marker-mode">Pines rojos y nombres
+          <select id="marker-mode">
+            <option value="selected" selected>Solo selección</option>
+            <option value="all">Mostrar todos</option>
+            <option value="none">Ocultar todos</option>
+          </select>
+        </label>
       </details>
 
       <section id="results" class="results" aria-labelledby="results-title">
@@ -105,7 +114,16 @@
         <h2 id="map-title">Mapa de consulta</h2>
         <p class="hint" id="map-note">Selecciona un edificio o servicio para ver sus datos y trazar una ruta peatonal.</p>
       </div>
-      <div class="map-stage">
+      <div id="route-card" class="route-card" hidden>
+        <div class="route-copy" role="status">
+          <div id="route-mode" class="route-mode"></div>
+          <strong id="route-destination"></strong>
+          <div id="route-metrics" class="route-metrics"></div>
+          <p id="route-note" class="hint" hidden></p>
+        </div>
+        <button id="clear-route" class="secondary" type="button" hidden>Quitar ruta</button>
+      </div>
+      <div id="map-stage" class="map-stage">
         <div id="map" role="application" aria-label="Mapa interactivo SIG de la UAGRM"></div>
         <div id="basemap-switcher" class="basemap-switcher" role="group" aria-label="Fondo del mapa">
           <button type="button" class="basemap-btn is-active" data-basemap="gis" aria-pressed="true">Capas SIG</button>
@@ -120,6 +138,7 @@
         </div>
       </div>
       <div id="map-status" class="hint map-status" role="status">Preparando Google Maps…</div>
+      <div id="basemap-status" class="hint" role="status"></div>
     </section>
   </section>
 

@@ -135,6 +135,25 @@
     added.features.forEach(feature => byId.set(feature.properties.id, feature));
     return { ...current, ...added, type: 'FeatureCollection', features: [...byId.values()] };
   }
+  function migrateRegionalFacilities(saved, seed) {
+    const revision = seed.regional_seed_revision;
+    const current = saved.regional_seed_revision || 0;
+    const batches = new Map([['regional-facilities-v1', 1], ['shared-bathrooms-v2', 2], ['shared-bathrooms-v3', 3]]);
+    if (![1, 2, 3].includes(revision) || current >= revision) return saved;
+    const byId = new Map(saved.features.map(feature => [feature.properties.id, feature]));
+    for (const feature of seed.features) {
+      const p = feature.properties;
+      const batch = batches.get(p.source_batch) ?? 0;
+      if (batch <= current || batch > revision) continue;
+      const existing = byId.get(p.id);
+      if (!existing) byId.set(p.id, feature);
+      else if (p.source_site && existing.properties.site === p.source_site &&
+        JSON.stringify(existing.geometry) === JSON.stringify(feature.geometry)) {
+        byId.set(p.id, { ...existing, properties: { ...existing.properties, site: p.site } });
+      }
+    }
+    return { ...saved, features: [...byId.values()], regional_seed_revision: revision };
+  }
   function emptyCollection() {
     return {
       type: 'FeatureCollection',
@@ -144,5 +163,5 @@
       features: []
     };
   }
-  return { createFacility, validateFeature, validateCollection, mergeCollections, emptyCollection, parseBuildingFloorCount, bathroomFloorSummary };
+  return { createFacility, validateFeature, validateCollection, mergeCollections, migrateRegionalFacilities, emptyCollection, parseBuildingFloorCount, bathroomFloorSummary };
 });

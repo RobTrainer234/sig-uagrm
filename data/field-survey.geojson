@@ -2,7 +2,8 @@
   "type": "FeatureCollection",
   "name": "UAGRM field-surveyed bathrooms and parking",
   "license": "Project team field data; add source/permission details before redistribution",
-  "notes": "Incluye dos baños, un perímetro de estacionamiento previo, cinco áreas de parqueo de Veterinaria en MODULOS y 22 estacionamientos adicionales trazados sobre el mapa y no verificados en campo. Los cinco grupos de Veterinaria conservan el orden de grupo; #5 incluye un vértice aproximado del Plus Code 6RF3+QJ4 (57JR6RF3+QJ4), no GPS exacto. No se registran capacidad, acceso ni fecha de verificación para estos cinco parqueos.",
+  "notes": "Incluye dos baños, un perímetro de estacionamiento previo, cinco áreas de parqueo de Veterinaria en MODULOS y 22 estacionamientos adicionales trazados sobre el mapa y no verificados en campo. Los cinco grupos de Veterinaria conservan el orden de grupo; #5 incluye un vértice aproximado del Plus Code 6RF3+QJ4 (57JR6RF3+QJ4), no GPS exacto. No se registran capacidad, acceso ni fecha de verificación para estos cinco parqueos. Incluye además los baños y parqueos de las exportaciones de recintos regionales del equipo.",
+  "regional_seed_revision": 3,
   "features": [
     {
       "type": "Feature",
@@ -408,6 +409,2021 @@
       "type": "Feature",
       "properties": {"id":"f7e46e0f-3c69-4817-9f09-729e9414a435","category":"parking","name":"Estacionamiento Campus","site":"UV-13","accessibility":"yes","notes":"Perímetro compartido por el equipo mediante Google Maps. La entrada permanece sin especificar; la ruta usa un destino aproximado dentro del polígono.","survey_date":"2026-12-04","source":"Trazado sobre mapa","verification":"No verificado en campo"},
       "geometry": {"type":"Polygon","coordinates":[[[-63.19174673379578,-17.775237294897096],[-63.19136407208546,-17.775305405902717],[-63.1912639361731,-17.775390544681713],[-63.19140519907208,-17.775456952880898],[-63.1916233521811,-17.775564227612076],[-63.19158222486706,-17.775654474584258],[-63.19159116567292,-17.77577026300029],[-63.19188799685847,-17.775668096708895],[-63.19174673379578,-17.775237294897096]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bcce0464-8a04-460c-8254-c098657a818d",
+        "category": "bathroom",
+        "name": "Carrera Ingenieria Agricola",
+        "site": "FINOR",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 3,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.26838501194176,
+          -17.33898889212836
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "c43339ac-02b4-44b2-aac1-8ea2d950cd9a",
+        "category": "bathroom",
+        "name": "Carrera de Derecho",
+        "site": "FINOR",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 3,
+        "source_site": "UV-13",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.26934121945557,
+          -17.338594601706916
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "e05fdfe2-a500-4276-89b5-b6ae767fe29a",
+        "category": "bathroom",
+        "name": "Carrera de Ingenieria Comercial",
+        "site": "FINOR",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 3,
+        "source_site": "UV-13",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.268865127355426,
+          -17.338465304988173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "6f11e94d-85b4-4e05-b361-1f0f290fcbb7",
+        "category": "bathroom",
+        "name": "Carrera de Enfermeria",
+        "site": "FINOR",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 4,
+        "source_site": "UV-13",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.26903008320984,
+          -17.338124780520754
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "9536095e-648f-4245-8be5-efe071be5727",
+        "category": "parking",
+        "name": "Carrera de Enfermeria",
+        "site": "FINOR",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "Trazado sobre mapa",
+        "verification": "No verificado en campo",
+        "parking_type": "cars",
+        "estimated_capacity": 10,
+        "area_m2": 272.3,
+        "perimeter_m": 65.8,
+        "drawing_method": "rectangle",
+        "source_site": "UV-13",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.26949893751608,
+              -17.33815883697684
+            ],
+            [
+              -63.26937287369238,
+              -17.338128112939376
+            ],
+            [
+              -63.26930045404898,
+              -17.33828429340982
+            ],
+            [
+              -63.26941042461859,
+              -17.33832013808919
+            ],
+            [
+              -63.26948016205298,
+              -17.338230526377615
+            ],
+            [
+              -63.26949893751608,
+              -17.33815883697684
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d6209f36-6502-4779-b94a-16cbed8aae0b",
+        "category": "parking",
+        "name": "Carrera de Ingenieria Comercial",
+        "site": "FINOR",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "Trazado sobre mapa",
+        "verification": "No verificado en campo",
+        "parking_type": "motorcycles",
+        "estimated_capacity": 6,
+        "area_m2": 150.1,
+        "perimeter_m": 50.4,
+        "drawing_method": "rectangle",
+        "source_site": "UV-13",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.26860870143827,
+              -17.338563802761833
+            ],
+            [
+              -63.268473249883016,
+              -17.338558682100572
+            ],
+            [
+              -63.268458497733434,
+              -17.338644453157755
+            ],
+            [
+              -63.268458497733434,
+              -17.338645733322494
+            ],
+            [
+              -63.26846654436048,
+              -17.338644453157755
+            ],
+            [
+              -63.26853762289937,
+              -17.338653414310677
+            ],
+            [
+              -63.26859529039319,
+              -17.338666215956938
+            ],
+            [
+              -63.26860870143827,
+              -17.338563802761833
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "84a5793e-3cfd-4e6e-9076-6d137ec0f29c",
+        "category": "bathroom",
+        "name": "Modulo E001",
+        "site": "FICH",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 4,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52796362601503,
+          -20.031954017064965
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "46985d4a-a361-4187-9cd8-a0e992572744",
+        "category": "parking",
+        "name": "P02",
+        "site": "FICH",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "Trazado sobre mapa",
+        "verification": "No verificado en campo",
+        "parking_type": "cars",
+        "capacity": 1,
+        "estimated_capacity": 9,
+        "area_m2": 237.8,
+        "perimeter_m": 65.5,
+        "drawing_method": "rectangle",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.52775173150285,
+              -20.033062786756492
+            ],
+            [
+              -63.52764310203775,
+              -20.033056486950795
+            ],
+            [
+              -63.527651148664795,
+              -20.033253040769445
+            ],
+            [
+              -63.52774904929384,
+              -20.03326060052679
+            ],
+            [
+              -63.52775173150285,
+              -20.0331610636926
+            ],
+            [
+              -63.52775173150285,
+              -20.033062786756492
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "02e8701b-39fc-4db4-bdef-ed79f5672682",
+        "category": "parking",
+        "name": "P01",
+        "site": "FICH",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "Trazado sobre mapa",
+        "verification": "No verificado en campo",
+        "parking_type": "motorcycles",
+        "capacity": 1,
+        "estimated_capacity": 2,
+        "area_m2": 55.6,
+        "perimeter_m": 30.5,
+        "drawing_method": "rectangle",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.528060185539566,
+              -20.03324926089063
+            ],
+            [
+              -63.52798106037363,
+              -20.03324548101173
+            ],
+            [
+              -63.52798508368715,
+              -20.033271940162127
+            ],
+            [
+              -63.52797971926912,
+              -20.033312258858924
+            ],
+            [
+              -63.52800520025476,
+              -20.03331099889981
+            ],
+            [
+              -63.528056162226044,
+              -20.03330973894067
+            ],
+            [
+              -63.528060185539566,
+              -20.03324926089063
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "72884487-ff06-470d-8d8f-f32e1286c445",
+        "category": "bathroom",
+        "name": "Modulo E002",
+        "site": "FICH",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 4,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.527914363741594,
+          -20.03219226576891
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ba5e328d-49b3-47f0-9f3c-64e7d98aa29f",
+        "category": "bathroom",
+        "name": "Modulo E003",
+        "site": "FICH",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52789424717398,
+          -20.032605534760116
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d0a23666-4bfa-4de1-bf3c-79f6f9c6321a",
+        "category": "bathroom",
+        "name": "Modulo E004",
+        "site": "FICH",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 6,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.528077924259044,
+          -20.03301015323968
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "daba2222-bc70-4bb0-a096-194c45881635",
+        "category": "bathroom",
+        "name": "Modulo E006",
+        "site": "FICH",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.527804048429104,
+          -20.03297596911492
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "5195e838-dcc0-4ce2-b94b-a5c0345c0c3d",
+        "category": "bathroom",
+        "name": "Modulo E005",
+        "site": "FICH",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 6,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52791794726769,
+          -20.032954517487777
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ae36a1f0-9340-4016-9555-0e9d8bf93522",
+        "category": "bathroom",
+        "name": "Modulo E009",
+        "site": "FICH",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.528037147023255,
+          -20.033362642160185
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dbbf011c-504b-4173-a1ff-d6831b4215da",
+        "category": "bathroom",
+        "name": "Modulo E007",
+        "site": "FICH",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52786254447293,
+          -20.03338347457637
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cbb79b99-63c7-44c9-b7dd-ae41f246dd97",
+        "category": "bathroom",
+        "name": "Modulo E008",
+        "site": "FICH",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.527638538862035,
+          -20.033391683107396
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "20642448-446d-48d0-a4fc-aec759d74aff",
+        "category": "bathroom",
+        "name": "Modulo E010",
+        "site": "FICH",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 6,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52770372259698,
+          -20.03369733309041
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "7f47d292-119c-4315-b713-9abeafaa5574",
+        "category": "bathroom",
+        "name": "Modulo E001 FIVC",
+        "site": "FIVC",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.10092203608166,
+          -18.48596811454837
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "16c4fe57-6e02-40ca-a8da-7997e72a35ff",
+        "category": "bathroom",
+        "name": "Modulo E002 FIVC",
+        "site": "FIVC",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.10112186065327,
+          -18.486240302067685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "9d9db489-cf1a-471f-9921-0bdce5d69a35",
+        "category": "bathroom",
+        "name": "Modulo E003 FIVC",
+        "site": "FIVC",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 4,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.10113796993487,
+          -18.48653279373108
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "a2806299-d226-46cf-b40b-30bc4cf16833",
+        "category": "bathroom",
+        "name": "Modulo E004 FIVC",
+        "site": "FIVC",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.09977431131533,
+          -18.48746307527414
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ad3efdf1-38e0-42ea-b208-811e4240dee2",
+        "category": "bathroom",
+        "name": "Modulo E005 FIVC",
+        "site": "FIVC",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.10013775063685,
+          -18.487803942583508
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "90f7b05f-5220-447b-baa2-14b5530dd783",
+        "category": "bathroom",
+        "name": "Modulo E006",
+        "site": "FIVC",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.10120921329036,
+          -18.487938494099193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "7122df3e-5aeb-4229-97eb-9138a0820e01",
+        "category": "bathroom",
+        "name": "Modulo E007 FIVC",
+        "site": "FIVC",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.10103084639087,
+          -18.487974742979798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b28f0711-3ee6-47ca-9e65-0295d7023f77",
+        "category": "parking",
+        "name": "P01 FIVC",
+        "site": "FIVC",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "Trazado sobre mapa",
+        "verification": "No verificado en campo",
+        "parking_type": "cars",
+        "estimated_capacity": 7,
+        "area_m2": 180.2,
+        "perimeter_m": 63.7,
+        "drawing_method": "rectangle",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -64.10099409877598,
+              -18.486045497359104
+            ],
+            [
+              -64.10089083372891,
+              -18.48605058497796
+            ],
+            [
+              -64.100906926983,
+              -18.486274440057876
+            ],
+            [
+              -64.10093106686413,
+              -18.486251545801764
+            ],
+            [
+              -64.10094850122273,
+              -18.48623246725266
+            ],
+            [
+              -64.10096325337231,
+              -18.486190494437167
+            ],
+            [
+              -64.1009793466264,
+              -18.486139618283403
+            ],
+            [
+              -64.10099409877598,
+              -18.486045497359104
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "c9b56fa8-556d-4371-a99a-199341b52210",
+        "category": "parking",
+        "name": "P02 FIVC",
+        "site": "FIVC",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "Trazado sobre mapa",
+        "verification": "No verificado en campo",
+        "parking_type": "cars",
+        "estimated_capacity": 25,
+        "area_m2": 660.7,
+        "perimeter_m": 101.9,
+        "drawing_method": "rectangle",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -64.10117237727653,
+              -18.486792369662137
+            ],
+            [
+              -64.10091756742011,
+              -18.486728774690917
+            ],
+            [
+              -64.10085185329925,
+              -18.48693355041391
+            ],
+            [
+              -64.10110934536468,
+              -18.48698315443421
+            ],
+            [
+              -64.10115762512694,
+              -18.486901752957433
+            ],
+            [
+              -64.10117237727653,
+              -18.486792369662137
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "8f580230-fd62-40f2-9999-61736f0ed544",
+        "category": "parking",
+        "name": "P03 FIVC",
+        "site": "FIVC",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "Trazado sobre mapa",
+        "verification": "No verificado en campo",
+        "parking_type": "cars",
+        "estimated_capacity": 17,
+        "area_m2": 448,
+        "perimeter_m": 84.9,
+        "drawing_method": "rectangle",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -64.10058244226404,
+              -18.487622350826
+            ],
+            [
+              -64.10036786554285,
+              -18.487622350826
+            ],
+            [
+              -64.10036786554285,
+              -18.487800415757448
+            ],
+            [
+              -64.10058244226404,
+              -18.487800415757448
+            ],
+            [
+              -64.10058244226404,
+              -18.487622350826
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "7661914e-605c-40a2-a4a9-8a24b873ded7",
+        "category": "bathroom",
+        "name": "Modulo E001 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 1,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.8798412879831,
+          -17.396253813855655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "76bca169-b316-4611-ac13-1e40ff0ac88d",
+        "category": "bathroom",
+        "name": "Modulo E002 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.878985928945895,
+          -17.396494206252004
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "425799e7-1005-4f55-9773-1fe85760cdb8",
+        "category": "bathroom",
+        "name": "Modulo E003 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.878908113344295,
+          -17.39661390413776
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "04e6d891-cb36-4379-a624-94bf13f7f9c2",
+        "category": "bathroom",
+        "name": "Modulo E004 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.878788944169806,
+          -17.39664327692303
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "11d4d641-e399-437b-8dfd-9889c669c6db",
+        "category": "bathroom",
+        "name": "Modulo E005 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87857847721973,
+          -17.396726806038373
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "48fbd29b-9dd2-4cd0-af43-15ae3e589f52",
+        "category": "bathroom",
+        "name": "Modulo E006 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87833055532524,
+          -17.396781235080184
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "4ee73e22-a8d2-42ab-b550-729c7f88c5e3",
+        "category": "bathroom",
+        "name": "Modulo E007 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.878861528634424,
+          -17.396874884704584
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "555b89bf-e3cc-4852-83cc-8eb240d68815",
+        "category": "bathroom",
+        "name": "Modulo E008 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87864097958136,
+          -17.397074696451295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "861fe00e-b5f4-4ea0-830a-4c61ca66b55c",
+        "category": "bathroom",
+        "name": "Modulo E009 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87769405678789,
+          -17.397122794322904
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ecf2e90a-0393-4e86-bb47-ff4c997028e4",
+        "category": "bathroom",
+        "name": "Modulo E010 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87872427882689,
+          -17.397217314608852
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "401a85d9-37c7-4474-a628-8bc3a87e73b2",
+        "category": "bathroom",
+        "name": "Modulo E011 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.878308392149044,
+          -17.397373447850246
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cdc53f5c-54d2-4e9d-9eff-a1165b21db2e",
+        "category": "bathroom",
+        "name": "Modulo E013 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.878014690261914,
+          -17.39747518829589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "129f3226-279c-4013-aa12-716934de71c3",
+        "category": "parking",
+        "name": "P02 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "Trazado sobre mapa",
+        "verification": "No verificado en campo",
+        "parking_type": "cars",
+        "estimated_capacity": 17,
+        "area_m2": 435.2,
+        "perimeter_m": 90.9,
+        "drawing_method": "rectangle",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.879156293399696,
+              -17.396824468404915
+            ],
+            [
+              -63.87897926760471,
+              -17.396714409163916
+            ],
+            [
+              -63.87901681853092,
+              -17.396995955927476
+            ],
+            [
+              -63.879208596475486,
+              -17.39696140248438
+            ],
+            [
+              -63.879156293399696,
+              -17.396824468404915
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "2d5282d4-6330-4f0c-9352-e6294343bd88",
+        "category": "parking",
+        "name": "P01 FINI",
+        "site": "FINI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "Trazado sobre mapa",
+        "verification": "No verificado en campo",
+        "parking_type": "cars",
+        "estimated_capacity": 64,
+        "area_m2": 1657,
+        "perimeter_m": 172.7,
+        "drawing_method": "rectangle",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.87794697137218,
+              -17.397161220645977
+            ],
+            [
+              -63.87777128668171,
+              -17.397235446471615
+            ],
+            [
+              -63.877588896468694,
+              -17.397321190060307
+            ],
+            [
+              -63.877641199544485,
+              -17.397427409674112
+            ],
+            [
+              -63.87776592226368,
+              -17.39759889663122
+            ],
+            [
+              -63.87792014928203,
+              -17.39756434330206
+            ],
+            [
+              -63.87788930387836,
+              -17.397488837856333
+            ],
+            [
+              -63.878040848687704,
+              -17.39740565385461
+            ],
+            [
+              -63.87817898245197,
+              -17.39734550539903
+            ],
+            [
+              -63.87811729164463,
+              -17.397232886960897
+            ],
+            [
+              -63.87806230635982,
+              -17.397200893073784
+            ],
+            [
+              -63.87794697137218,
+              -17.397161220645977
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b1def05b-4ab5-4b87-ab9a-5d8e31b85e44",
+        "category": "bathroom",
+        "name": "Modulo E001 FAICHI",
+        "site": "FAICHI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.96700254563137,
+          -16.384179843953717
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d8c03a62-f4a4-4559-a732-0de15ca67b38",
+        "category": "bathroom",
+        "name": "Modulo E002 FAICHI",
+        "site": "FAICHI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.96756653185669,
+          -16.3843962709196
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "83bfe251-9c59-49e8-9fbc-5f1ddf69b2b0",
+        "category": "bathroom",
+        "name": "Modulo E005 FAICHI",
+        "site": "FAICHI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.967135187600256,
+          -16.384715358213537
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "27eb62e6-2530-439f-8005-376b76b43c3d",
+        "category": "bathroom",
+        "name": "Modulo E003 FAICHI",
+        "site": "FAICHI",
+        "accessibility": "yes",
+        "notes": "NINGUNA",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.96772527358353,
+          -16.384522361928845
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "8a3071d3-4fe6-4682-b5a1-705ff6f94685",
+        "category": "bathroom",
+        "name": "Modulo E004 FAICHI",
+        "site": "FAICHI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.9677011337024,
+          -16.384738517754855
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "9d67e118-4cd7-4bc1-8279-25c8735ea81e",
+        "category": "bathroom",
+        "name": "Modulo E006 FAICHI",
+        "site": "FAICHI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.967726382085324,
+          -16.384840214384973
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "0274ee90-b528-4b59-94c9-7ba6025918c8",
+        "category": "parking",
+        "name": "P01 FAICHI",
+        "site": "FAICHI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "Trazado sobre mapa",
+        "verification": "No verificado en campo",
+        "parking_type": "cars",
+        "estimated_capacity": 15,
+        "area_m2": 401.7,
+        "perimeter_m": 83.9,
+        "drawing_method": "rectangle",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -60.9674565764367,
+              -16.384280547273683
+            ],
+            [
+              -60.967392203420346,
+              -16.38425867432221
+            ],
+            [
+              -60.967330512613,
+              -16.384263820899253
+            ],
+            [
+              -60.96729027947778,
+              -16.38428440720604
+            ],
+            [
+              -60.96727820953721,
+              -16.384346166113346
+            ],
+            [
+              -60.9672943027913,
+              -16.384378332203156
+            ],
+            [
+              -60.967276868432705,
+              -16.384401491784523
+            ],
+            [
+              -60.96724736413354,
+              -16.384423364719964
+            ],
+            [
+              -60.96730503162736,
+              -16.384494130082494
+            ],
+            [
+              -60.967408296674435,
+              -16.38445295751106
+            ],
+            [
+              -60.96738952121133,
+              -16.384424651363158
+            ],
+            [
+              -60.96747535189981,
+              -16.384375758916168
+            ],
+            [
+              -60.9674565764367,
+              -16.384280547273683
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "1b40dc11-7232-47a9-ac6f-437ba2a87ecf",
+        "category": "parking",
+        "name": "P02  FAICHI",
+        "site": "FAICHI",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "Trazado sobre mapa",
+        "verification": "No verificado en campo",
+        "parking_type": "cars",
+        "estimated_capacity": 42,
+        "area_m2": 1102.4,
+        "perimeter_m": 139.8,
+        "drawing_method": "rectangle",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -60.96793714010456,
+              -16.38410512918676
+            ],
+            [
+              -60.96784728610256,
+              -16.384164314861096
+            ],
+            [
+              -60.96775340878704,
+              -16.384245373472897
+            ],
+            [
+              -60.967892883655814,
+              -16.384483402534844
+            ],
+            [
+              -60.96794921004513,
+              -16.384608206845733
+            ],
+            [
+              -60.96799078428486,
+              -16.38457218086729
+            ],
+            [
+              -60.968044428465156,
+              -16.384514281959426
+            ],
+            [
+              -60.96813025915363,
+              -16.384426790243765
+            ],
+            [
+              -60.96793714010456,
+              -16.38410512918676
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "951d0d02-5030-4a4a-8a2f-dfdcfd237bb4",
+        "category": "bathroom",
+        "name": "Modulo E001 FINE",
+        "site": "FINE",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.62218919441473,
+          -16.90928078617119
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "64867497-5011-4e05-bdbc-cf6d9f76f78e",
+        "category": "bathroom",
+        "name": "Modulo E003 FINE",
+        "site": "FINE",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.62223844912586,
+          -16.90960937288866
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "9cd3c5dc-39c0-4033-8227-47619d70d60f",
+        "category": "bathroom",
+        "name": "Modulo E002 FINE",
+        "site": "FINE",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.62138898004191,
+          -16.909578165268123
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "e1858d03-4e1f-4e44-b9fa-1f41793e7f7f",
+        "category": "bathroom",
+        "name": "Modulo E004 FINE",
+        "site": "FINE",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.62102368161692,
+          -16.90975753759557
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d5f5a4cc-769f-485e-9000-e6eff1e214e2",
+        "category": "bathroom",
+        "name": "Modulo E006 FINE",
+        "site": "FINE",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.62089238975721,
+          -16.91021333977266
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "883f99d9-c179-4ec1-99f0-4551ae1d72d3",
+        "category": "bathroom",
+        "name": "Modulo E008 FINE",
+        "site": "FINE",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 6,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.62130071465139,
+          -16.910497222698364
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "a10c839b-7dec-4393-af2f-16049ccd6c43",
+        "category": "bathroom",
+        "name": "Modulo E007 FINE",
+        "site": "FINE",
+        "accessibility": "yes",
+        "notes": "Ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.62216304484968,
+          -16.910447822742757
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "a29b3747-5d10-441b-8a00-b0c60b244f3b",
+        "category": "bathroom",
+        "name": "Modulo E005 FINE",
+        "site": "FINE",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "field-survey",
+        "verification": "field-survey",
+        "building_floor_count": 2,
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.62201686445837,
+          -16.910169386387178
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "0644e64d-a6cf-4214-b6f4-6787a7a521d3",
+        "category": "parking",
+        "name": "P01 FINE",
+        "site": "FINE",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "Trazado sobre mapa",
+        "verification": "No verificado en campo",
+        "parking_type": "cars",
+        "estimated_capacity": 29,
+        "area_m2": 747.9,
+        "perimeter_m": 110.8,
+        "drawing_method": "rectangle",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -62.62183947188919,
+              -16.909889574535537
+            ],
+            [
+              -62.621804603171995,
+              -16.90984209910069
+            ],
+            [
+              -62.62175364120071,
+              -16.909835683500475
+            ],
+            [
+              -62.62169195039337,
+              -16.909872893978715
+            ],
+            [
+              -62.621653058362654,
+              -16.909890857655224
+            ],
+            [
+              -62.62162355406349,
+              -16.90990882133004
+            ],
+            [
+              -62.6215712509877,
+              -16.90993063436142
+            ],
+            [
+              -62.62153235895698,
+              -16.90994988115173
+            ],
+            [
+              -62.621494808030775,
+              -16.909979392893053
+            ],
+            [
+              -62.62153370006149,
+              -16.9100320007683
+            ],
+            [
+              -62.62156588656967,
+              -16.910091024220595
+            ],
+            [
+              -62.621689268184355,
+              -16.910064078733793
+            ],
+            [
+              -62.62176571114128,
+              -16.910079476155293
+            ],
+            [
+              -62.62189713938301,
+              -16.91000762151086
+            ],
+            [
+              -62.62183947188919,
+              -16.909889574535537
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "278e6639-d6a5-42ef-b755-d56784b6b421",
+        "category": "parking",
+        "name": "P02 FINE",
+        "site": "FINE",
+        "accessibility": "yes",
+        "notes": "ninguna",
+        "survey_date": "2026-12-04",
+        "source": "Trazado sobre mapa",
+        "verification": "No verificado en campo",
+        "parking_type": "cars",
+        "estimated_capacity": 12,
+        "area_m2": 315,
+        "perimeter_m": 80.5,
+        "drawing_method": "rectangle",
+        "source_batch": "regional-facilities-v1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -62.62104721009362,
+              -16.910476106127227
+            ],
+            [
+              -62.62080178796876,
+              -16.910519732056166
+            ],
+            [
+              -62.62084872662652,
+              -16.91061981503146
+            ],
+            [
+              -62.62091846406091,
+              -16.91062879683433
+            ],
+            [
+              -62.62092785179246,
+              -16.91058902027548
+            ],
+            [
+              -62.62098149597276,
+              -16.910582604700696
+            ],
+            [
+              -62.621029775735025,
+              -16.91059928519471
+            ],
+            [
+              -62.62109146654237,
+              -16.910564641090115
+            ],
+            [
+              -62.62104721009362,
+              -16.910476106127227
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-bathroom-shared-vet-behind-01",
+        "category": "bathroom",
+        "name": "Baño detrás de Veterinaria",
+        "site": "UV-13",
+        "accessibility": "unknown",
+        "source": "Punto de Google Maps compartido por el usuario",
+        "source_batch": "shared-bathrooms-v2"
+      },
+      "geometry": { "type": "Point", "coordinates": [-63.1952745, -17.7775833] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-bathroom-shared-vet-faculty-01",
+        "category": "bathroom",
+        "name": "Baños de la Facultad de Veterinaria",
+        "site": "UV-13",
+        "accessibility": "unknown",
+        "source": "Punto de Google Maps compartido por el usuario",
+        "source_batch": "shared-bathrooms-v2"
+      },
+      "geometry": { "type": "Point", "coordinates": [-63.1950405, -17.7776216] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-bathroom-shared-vet-library-01",
+        "category": "bathroom",
+        "name": "Baño de la biblioteca de Veterinaria",
+        "site": "UV-13",
+        "accessibility": "unknown",
+        "source": "Punto de Google Maps compartido por el usuario",
+        "source_batch": "shared-bathrooms-v2"
+      },
+      "geometry": { "type": "Point", "coordinates": [-63.1942374, -17.7766049] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-bathroom-shared-vet-faculty-02",
+        "category": "bathroom",
+        "name": "Baño de la Facultad de Veterinaria",
+        "site": "UV-13",
+        "accessibility": "unknown",
+        "source": "Punto de Google Maps compartido por el usuario",
+        "source_batch": "shared-bathrooms-v2"
+      },
+      "geometry": { "type": "Point", "coordinates": [-63.1951467, -17.776799] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-bathroom-shared-reference-01",
+        "category": "bathroom",
+        "name": "Baño — referencia por confirmar",
+        "site": "UV-13",
+        "accessibility": "unknown",
+        "notes": "Ubicación compartida sin nombre de edificio ni referencia.",
+        "source": "Punto de Google Maps compartido por el usuario",
+        "source_batch": "shared-bathrooms-v2"
+      },
+      "geometry": { "type": "Point", "coordinates": [-63.1953295, -17.777016] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-bathroom-shared-comercial-01",
+        "category": "bathroom",
+        "name": "Baño de Comercial",
+        "site": "UV-13",
+        "accessibility": "unknown",
+        "operational_status": "out_of_service",
+        "notes": "Reportado fuera de servicio.",
+        "source": "Punto de Google Maps compartido por el usuario",
+        "source_batch": "shared-bathrooms-v2"
+      },
+      "geometry": { "type": "Point", "coordinates": [-63.1962856, -17.7767269] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-bathroom-shared-modulos-e083-01",
+        "category": "bathroom",
+        "name": "Baños del edificio E083",
+        "site": "UV-13",
+        "accessibility": "unknown",
+        "building_floor_count": 5,
+        "notes": "Nombre del edificio por confirmar. Los 5 pisos se asignaron por orden de los enlaces; pendiente de confirmación.",
+        "source": "Punto de Google Maps compartido por el usuario",
+        "source_batch": "shared-bathrooms-v3"
+      },
+      "geometry": { "type": "Point", "coordinates": [-63.197008, -17.7766454] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-bathroom-shared-modulos-reference-02",
+        "category": "bathroom",
+        "name": "Baños de Módulos — referencia por confirmar",
+        "site": "UV-13",
+        "accessibility": "unknown",
+        "building_floor_count": 4,
+        "notes": "Los 4 pisos se asignaron por orden de los enlaces; pendiente de confirmación.",
+        "source": "Punto de Google Maps compartido por el usuario",
+        "source_batch": "shared-bathrooms-v3"
+      },
+      "geometry": { "type": "Point", "coordinates": [-63.1971194, -17.7761774] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-bathroom-shared-modulo-255-01",
+        "category": "bathroom",
+        "name": "Baños del Módulo 255",
+        "site": "UV-13",
+        "accessibility": "unknown",
+        "building_floor_count": 3,
+        "notes": "Se reportaron baños en 3 pisos. La capa de edificios registra 4 niveles para el Módulo 255.",
+        "source": "Punto de Google Maps compartido por el usuario",
+        "source_batch": "shared-bathrooms-v3"
+      },
+      "geometry": { "type": "Point", "coordinates": [-63.196769, -17.776133] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uagrm-bathroom-shared-tecnologia-01",
+        "category": "bathroom",
+        "name": "Baños de Tecnología",
+        "site": "UV-13",
+        "accessibility": "unknown",
+        "building_floor_count": 2,
+        "source": "Punto de Google Maps compartido por el usuario",
+        "source_batch": "shared-bathrooms-v3"
+      },
+      "geometry": { "type": "Point", "coordinates": [-63.1956497, -17.7755074] }
     }
   ]
 }

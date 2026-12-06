@@ -46,8 +46,8 @@ test('consultation surfaces use local design tokens without external font or UI 
 test('GPS is requested only from an explicit action and interpreter sends query only', () => {
   assert.match(js, /getCurrentPosition/);
   assert.match(js, /api\/consulta\/interpretar/);
-  assert.match(js, /JSON\.stringify\(\{ query: query \}\)/);
-  const payloadLine = js.split('\n').find(line => line.includes('JSON.stringify({ query: query })'));
+  assert.match(js, /JSON\.stringify\(\{ query \}\)/);
+  const payloadLine = js.split('\n').find(line => line.includes('JSON.stringify({ query })'));
   assert.ok(payloadLine);
   assert.doesNotMatch(payloadLine, /latitude|longitude|records|coordinates/);
 });
@@ -86,7 +86,7 @@ test('exposes segmented category tabs, site filter selector, basemap switcher an
     assert.match(html, new RegExp(`<option value="${site}">`));
   }
 
-  const mapStage = html.match(/<div class="map-stage">[\s\S]*?<\/section>/)?.[0];
+  const mapStage = html.match(/<div id="map-stage" class="map-stage">[\s\S]*?<\/section>/)?.[0];
   assert.ok(mapStage);
   assert.match(mapStage, /id="map"/);
   for (const mode of ['gis', 'roadmap', 'satellite']) {
@@ -183,11 +183,20 @@ function bootConsultaVm(customFixtures = {}, extraSandbox = {}) {
     locate: makeNode('button', 'locate'),
     'pick-origin': makeNode('button', 'pick-origin', { attrs: { 'aria-pressed': 'false' } }),
     'clear-route': makeNode('button', 'clear-route', { hidden: true }),
+    'route-card': makeNode('div', 'route-card', { hidden: true }),
+    'route-mode': makeNode('div', 'route-mode'),
+    'route-destination': makeNode('strong', 'route-destination'),
+    'route-metrics': makeNode('div', 'route-metrics'),
+    'route-note': makeNode('p', 'route-note'),
+    'map-stage': makeNode('div', 'map-stage'),
     interpret: makeNode('button', 'interpret', { hidden: true }),
+    'ai-status': makeNode('p', 'ai-status', { hidden: true }),
+    'ai-feedback': makeNode('div', 'ai-feedback', { hidden: true }),
+    'ai-results-link': makeNode('a', 'ai-results-link', { hidden: true }),
     'location-status': makeNode('p', 'location-status'),
     'layer-boundaries': makeNode('input', 'layer-boundaries', { checked: true }),
     'layer-buildings': makeNode('input', 'layer-buildings', { checked: true }),
-    'layer-labels': makeNode('input', 'layer-labels', { checked: true }),
+    'marker-mode': makeNode('select', 'marker-mode', { value: 'selected' }),
     'layer-pathways': makeNode('input', 'layer-pathways', { checked: false }),
     'layer-bathrooms': makeNode('input', 'layer-bathrooms', { checked: true }),
     'layer-parking': makeNode('input', 'layer-parking', { checked: true }),
@@ -200,6 +209,7 @@ function bootConsultaVm(customFixtures = {}, extraSandbox = {}) {
     map: makeNode('div', 'map'),
     'map-note': makeNode('p', 'map-note'),
     'map-status': makeNode('div', 'map-status'),
+    'basemap-status': makeNode('div', 'basemap-status'),
     scope: makeNode('div', 'scope')
   };
 
@@ -218,6 +228,8 @@ function bootConsultaVm(customFixtures = {}, extraSandbox = {}) {
 
   const fitBoundsCalls = [];
   const mapOptionUpdates = [];
+  const mapTypeUpdates = [];
+  const registeredMapTypes = new Map();
   const polylines = [];
   const markers = [];
   const mapListeners = {};
@@ -259,6 +271,9 @@ function bootConsultaVm(customFixtures = {}, extraSandbox = {}) {
   }
   class GoogleMap {
     constructor(el, opts) { this.el = el; this.opts = opts; }
+    mapTypes = registeredMapTypes;
+    getMapTypeId() { return this.opts.mapTypeId; }
+    setMapTypeId(id) { mapTypeUpdates.push(id); this.opts.mapTypeId = id; }
     setOptions(opts) { mapOptionUpdates.push(opts); Object.assign(this.opts, opts); }
     fitBounds(bounds, pad) { fitBoundsCalls.push({ points: bounds.points, pad }); }
     panTo(pos) { this.center = pos; }
@@ -324,10 +339,14 @@ function bootConsultaVm(customFixtures = {}, extraSandbox = {}) {
     UagrmRouting,
     CSS: { escape: v => v },
     URL,
+    AbortController,
+    setTimeout,
+    clearTimeout,
     fetch: url => Promise.resolve({ ok: true, json: () => Promise.resolve(fixtures[url]) }),
     google: {
       maps: {
         Map: GoogleMap,
+        Size: class { constructor(width, height) { Object.assign(this, { width, height }); } },
         Data: DataLayer,
         Marker,
         Polyline,
@@ -360,6 +379,8 @@ function bootConsultaVm(customFixtures = {}, extraSandbox = {}) {
     basemapButtons,
     fitBoundsCalls,
     mapOptionUpdates,
+    mapTypeUpdates,
+    registeredMapTypes,
     polylines,
     markers,
     mapListeners,
@@ -369,6 +390,73 @@ function bootConsultaVm(customFixtures = {}, extraSandbox = {}) {
   };
 }
 
+test('GPT search keeps the prompt and applies a nearby plan with no text term', async () => {
+  const { ids, categoryButtons, sandbox, mapListeners } = bootConsultaVm({}, {
+    async fetch(url, options) {
+      if (url === '/api/consulta/config') return { ok: true, json: async () => ({ gptEnabled: true }) };
+      if (url === '/api/consulta/interpretar') {
+        assert.deepEqual(JSON.parse(options.body), { query: 'Algo para dejar el coche a unos pasos' });
+        return { ok: true, headers: new Headers({ 'X-Consulta-Source': 'gpt' }), json: async () => ({
+          query: '', category: 'parking', accessibility: 'unknown', scope: 'nearby'
+        }) };
+      }
+      return fallbackFetch(url);
+    }
+  });
+  function fallbackFetch(url) {
+    return { ok: true, json: async () => ({ type: 'FeatureCollection', features: url.includes('field-survey') ? [{
+      type: 'Feature', properties: { id: 'parking', category: 'parking', name: 'Parqueo de prueba', site: 'MODULOS', accessibility: 'unknown' },
+      geometry: { type: 'Point', coordinates: [-63.195, -17.776] }
+    }] : [] }) };
+  }
+  await new Promise(resolve => setImmediate(resolve));
+  sandbox.initConsultaMap();
+  assert.equal(ids.interpret.hidden, false);
+  ids.search.value = 'Algo para dejar el coche a unos pasos';
+  ids.interpret.click();
+  assert.equal(ids.interpret.disabled, true);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(ids['ai-status'].textContent, /servicios cercanos/);
+  assert.equal(ids['ai-results-link'].hidden, true);
+  assert.equal(ids.search.value, 'Algo para dejar el coche a unos pasos');
+  assert.equal(categoryButtons[2].getAttribute('aria-pressed'), 'true');
+  assert.equal(ids.access.value, 'unknown');
+  assert.match(ids['location-status'].textContent, /servicios cercanos/);
+  ids['pick-origin'].click();
+  mapListeners.click({ latLng: { lat: () => -17.776, lng: () => -63.195 } });
+  assert.match(ids['result-count'].textContent, /^1 /);
+  assert.match(ids['ai-status'].textContent, /1 registro de parqueo/);
+  assert.equal(ids['ai-results-link'].hidden, false);
+  ids.search.value = 'otra búsqueda';
+  ids.search.dispatch('input');
+  assert.equal(ids['ai-status'].hidden, true);
+  assert.equal(ids.access.value, 'all');
+});
+
+test('server fallback is shown as local and cannot overwrite the current search', async () => {
+  let respond;
+  const { ids } = bootConsultaVm({}, {
+    async fetch(url) {
+      if (url === '/api/consulta/config') return { ok: true, json: async () => ({ gptEnabled: true }) };
+      if (url === '/api/consulta/interpretar') return new Promise(resolve => { respond = resolve; });
+      return { ok: true, json: async () => ({ features: [] }) };
+    }
+  });
+  await new Promise(resolve => setImmediate(resolve));
+  ids.search.value = 'baños';
+  ids.interpret.click();
+  respond({ ok: true, headers: new Headers({ 'X-Consulta-Source': 'local' }) });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(ids['ai-status'].textContent, /búsqueda local/);
+  ids.interpret.click();
+  ids.search.value = 'nueva consulta';
+  ids.search.dispatch('input');
+  respond({ ok: true, headers: new Headers({ 'X-Consulta-Source': 'gpt' }), json: async () => ({ query: '', category: 'bathroom', accessibility: 'no', scope: 'all' }) });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(ids['ai-status'].hidden, true);
+  assert.equal(ids.access.value, 'all');
+});
+
 test('interactive consultation flow handles category tabs, site fitBounds, basemap switching and map-picked walking route', async () => {
   const {
     sandbox,
@@ -377,6 +465,8 @@ test('interactive consultation flow handles category tabs, site fitBounds, basem
     basemapButtons,
     fitBoundsCalls,
     mapOptionUpdates,
+    mapTypeUpdates,
+    registeredMapTypes,
     polylines,
     markers,
     mapListeners
@@ -405,37 +495,54 @@ test('interactive consultation flow handles category tabs, site fitBounds, basem
   assert.equal(ids['results-list'].children.length, 2);
   assert.ok(fitBoundsCalls.length > fitsBeforeSite);
 
-  // Basemap switcher -> satellite & roadmap
+  // Satellite loads on a separate map type while the GIS layers and camera stay in place.
+  const fitsBeforeBasemap = fitBoundsCalls.length;
+  assert.equal(typeof registeredMapTypes.get('consulta-sig').getTile, 'function');
   basemapButtons[2].click();
   assert.equal(basemapButtons[2].getAttribute('aria-pressed'), 'true');
-  assert.equal(mapOptionUpdates.at(-1).mapTypeId, 'satellite');
+  assert.equal(mapTypeUpdates.at(-1), 'satellite');
+  assert.match(ids['basemap-status'].textContent, /Cargando imágenes satelitales/);
+  mapListeners.tilesloaded();
+  assert.equal(ids['basemap-status'].textContent, '');
   basemapButtons[1].click();
-  assert.equal(mapOptionUpdates.at(-1).mapTypeId, 'roadmap');
-  assert.equal(mapOptionUpdates.at(-1).styles.length, 0);
+  assert.equal(mapTypeUpdates.at(-1), 'roadmap');
+  basemapButtons[0].click();
+  assert.equal(mapTypeUpdates.at(-1), 'consulta-sig');
+  assert.equal(fitBoundsCalls.length, fitsBeforeBasemap);
 
   // Click "Cómo llegar" on first card without origin -> activates origin pick mode, then map click computes route
   const firstCard = ids['results-list'].children[0];
   const actionsRow = firstCard.children.find(ch => ch.classList.contains('result-actions'));
   const routeBtn = actionsRow.children[0];
   assert.equal(routeBtn.textContent, 'Cómo llegar');
+  basemapButtons[2].click();
   routeBtn.click();
   assert.equal(ids['pick-origin'].getAttribute('aria-pressed'), 'true');
 
   mapListeners.click({ latLng: { lat: () => -17.7768, lng: () => -63.1958 } });
   assert.equal(ids['pick-origin'].getAttribute('aria-pressed'), 'false');
-  assert.equal(polylines.length, 1);
-  assert.equal(polylines[0].strokeColor, '#005440');
-  assert.equal(polylines[0].clickable, false);
+  assert.equal(polylines.length, 2);
+  assert.equal(polylines[1].strokeColor, '#3b60ef');
+  assert.equal(mapTypeUpdates.at(-1), 'roadmap');
+  assert.equal(basemapButtons[1].getAttribute('aria-pressed'), 'true');
+  assert.equal(polylines[1].clickable, false);
   const originMarker = markers.find(m => m.title === 'Punto de partida');
   assert.ok(originMarker);
   assert.equal(originMarker.clickable, false);
   assert.equal(ids['clear-route'].hidden, false);
+  const arrivalMarker = markers.find(m => m.title === 'Llegada: Baño Módulos');
+  assert.ok(arrivalMarker?.map);
+  assert.equal(ids['route-card'].hidden, false);
+  assert.match(ids['route-metrics'].textContent, /m · .*min aprox/);
   assert.match(ids['location-status'].textContent, /Ruta peatonal hacia Baño Módulos:.*min a pie/);
 
   // Clear route hides button and detaches polyline
   ids['clear-route'].click();
   assert.equal(ids['clear-route'].hidden, true);
-  assert.equal(polylines[0].map, null);
+  assert.equal(ids['route-card'].hidden, true);
+  assert.equal(mapTypeUpdates.at(-1), 'satellite');
+  assert.ok(polylines.every(line => line.map === null));
+  assert.equal(arrivalMarker.map, null);
 
   // Provincial FINOR facility without pathways within 150 m shows clear fallback message
   ids['site-filter'].value = 'FINOR';
@@ -448,10 +555,14 @@ test('interactive consultation flow handles category tabs, site fitBounds, basem
   assert.equal(ids['clear-route'].hidden, false);
   assert.match(ids['location-status'].textContent, /punto de inicio o el destino.*150 m/i);
   assert.match(ids['location-status'].textContent, /línea de referencia en línea recta/i);
+  assert.match(ids['route-metrics'].textContent, /m en línea recta/);
   const referenceLine = polylines[polylines.length - 1];
   assert.equal(referenceLine.clickable, false);
   assert.equal(referenceLine.strokeOpacity, 0);
   assert.equal(referenceLine.icons?.[0]?.icon?.path, 'M 0,-1 0,1');
+  basemapButtons[0].click();
+  ids['clear-route'].click();
+  assert.equal(basemapButtons[0].getAttribute('aria-pressed'), 'true');
 });
 
 test('handles layer checkbox independence, GPS pending route, disconnected pathways and multi-building search transitions', async () => {
@@ -565,7 +676,7 @@ test('handles layer checkbox independence, GPS pending route, disconnected pathw
   assert.equal(typeof gpsCallback, 'function');
   gpsCallback({ coords: { longitude: -63.1958, latitude: -17.7768, accuracy: 12 } });
   assert.equal(ids['pick-origin'].getAttribute('aria-pressed'), 'false');
-  assert.equal(polylines.length, 1);
+  assert.equal(polylines.length, 2);
   assert.equal(ids['clear-route'].hidden, false);
   assert.match(ids['location-status'].textContent, /Ruta peatonal hacia Baño Módulos/);
 
